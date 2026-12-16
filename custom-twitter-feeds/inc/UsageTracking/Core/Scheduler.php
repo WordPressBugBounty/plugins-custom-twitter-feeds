@@ -71,7 +71,7 @@ class Scheduler {
 		if ( ! isset( $schedules['weekly'] ) ) {
 			$schedules['weekly'] = array(
 				'interval' => 604800,
-				'display'  => __( 'Once Weekly', 'custom-twitter-feeds' ),
+				'display'  => did_action( 'init' ) ? __( 'Once Weekly', 'custom-twitter-feeds' ) : 'Once Weekly',
 			);
 		}
 		return $schedules;

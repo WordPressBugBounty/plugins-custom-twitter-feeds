@@ -83,7 +83,7 @@ class CTF_Global_Settings_Service
 	/**
 	 * Apply a partial update to the plugin-wide settings.
 	 *
-	 * Mirrors what CTF_Global_Settings::ctf_save_settings() persists for the
+	 * Mirrors what the shared sb-common Settings page save persists for the
 	 * same keys (the allowlist keys ARE the ctf_options keys), then clears the
 	 * persistent cache the way every settings save does. The cron-schedule keys
 	 * are read-only here (the free plugin sells faster refreshes as Pro), so this

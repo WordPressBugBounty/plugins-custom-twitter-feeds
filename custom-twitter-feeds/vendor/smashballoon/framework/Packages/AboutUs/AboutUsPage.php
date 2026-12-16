@@ -63,7 +63,7 @@ class AboutUsPage
         $version = $this->config['plugin_version'];
         wp_enqueue_style('sb-about-us-style', $asset_url . 'about-us.css', [], $version);
         wp_enqueue_script('sb-about-us-script', $asset_url . 'about-us.js', [], $version, \true);
-        wp_localize_script('sb-about-us-script', 'sb_about_us', ['ajax_url' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('sb_about_us_nonce'), 'i18n' => ['installing' => __('Installing...', 'sb-common'), 'activating' => __('Activating...', 'sb-common'), 'activated' => __('Activated', 'sb-common'), 'installed' => __('Installed', 'sb-common'), 'active' => __('Active', 'sb-common'), 'install' => __('Install', 'sb-common'), 'activate' => __('Activate', 'sb-common'), 'failed' => __('Failed', 'sb-common'), 'retry' => __('Retry', 'sb-common')]]);
+        wp_localize_script('sb-about-us-script', 'sb_about_us', ['ajax_url' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('sb_about_us_nonce'), 'i18n' => ['installing' => __('Installing…', 'sb-common'), 'activating' => __('Activating…', 'sb-common'), 'activated' => __('Activated', 'sb-common'), 'installed' => __('Installed', 'sb-common'), 'active' => __('Active', 'sb-common'), 'install' => __('Install', 'sb-common'), 'activate' => __('Activate', 'sb-common'), 'failed' => __('Something went wrong. Please try again.', 'sb-common'), 'retry' => __('Retry', 'sb-common')]]);
     }
     /**
      * Render the About Us page.

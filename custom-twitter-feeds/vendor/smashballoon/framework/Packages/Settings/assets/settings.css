@@ -1,0 +1,2895 @@
+/* Settings shell. Ported from the SBR-83 plugin mockups and tokens.css; scoped to #sb-settings. */
+#sb-settings {
+	--font-wp: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,"Open Sans","Helvetica Neue",sans-serif;
+	--sb-blue: var(--sb-color-wp-blue-500);
+	--sb-color-bg-canvas: var(--sb-color-gray-100);
+	--sb-color-bg-surface: var(--sb-color-white);
+	--sb-color-black: #000;
+	--sb-color-border-default: var(--sb-color-gray-300);
+	--sb-color-border-subtle: var(--sb-color-gray-200);
+	--sb-color-emerald-100: #d0fae5;
+	--sb-color-emerald-500: #00bc7d;
+	--sb-color-emerald-700: #007a55;
+	--sb-color-emerald-800: #006045;
+	--sb-color-feedback-error-fg: var(--sb-color-red-800);
+	--sb-color-feedback-warning-bg: var(--sb-color-yellow-50);
+	--sb-color-fg-default: var(--sb-color-gray-900);
+	--sb-color-fg-subtle: var(--sb-color-gray-600);
+	--sb-color-focus-ring: var(--sb-color-wp-light-blue-600);
+	--sb-color-gray-100: #f3f4f6;
+	--sb-color-gray-200: #e5e7eb;
+	--sb-color-gray-300: #d1d5dc;
+	--sb-color-gray-50: #f9fafb;
+	--sb-color-gray-600: #4a5565;
+	--sb-color-gray-700: #364153;
+	--sb-color-gray-800: #1e2939;
+	--sb-color-gray-900: #101828;
+	--sb-color-link-default: var(--sb-color-wp-blue-500);
+	--sb-color-link-hover: var(--sb-color-wp-blue-600);
+	--sb-color-peach-100: #ffe1e0;
+	--sb-color-peach-700: #cc3f3a;
+	--sb-color-peach-800: #790b1e;
+	--sb-color-red-200: #ffc9c9;
+	--sb-color-red-400: #ff6467;
+	--sb-color-red-50: #fef2f2;
+	--sb-color-red-500: #fb2c36;
+	--sb-color-red-600: #e7000b;
+	--sb-color-red-700: #c10007;
+	--sb-color-red-800: #9f0712;
+	--sb-color-white: #fff;
+	--sb-color-wp-blue-300: #86d0f9;
+	--sb-color-wp-blue-50: #e2f5ff;
+	--sb-color-wp-blue-500: #0068a0;
+	--sb-color-wp-blue-600: #005b8c;
+	--sb-color-wp-blue-700: #004d77;
+	--sb-color-wp-blue-800: #004063;
+	--sb-color-wp-light-blue-100: #d6f4ff;
+	--sb-color-wp-light-blue-300: #52d1ff;
+	--sb-color-wp-light-blue-50: #f7fdff;
+	--sb-color-wp-light-blue-500: #0096cc;
+	--sb-color-wp-light-blue-600: #007ca8;
+	--sb-color-wp-light-blue-700: #006285;
+	--sb-color-yellow-100: #fef9c2;
+	--sb-color-yellow-50: #fefce8;
+	--sb-color-yellow-700: #a65f00;
+	--sb-color-yellow-900: #733e0a;
+	--sb-duration-150: 150ms;
+	--sb-ease-out: cubic-bezier(0, 0, 0.2, 1);
+	/* No Inter: the shell ships no Inter file, so it only borrowed one from a theme that prints an Inter @font-face in wp-admin (seen with the ipsum theme).
+	   That file arrives after first paint and rewrapped the page (layout shift). The design renders on the system font too. */
+	--sb-font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+	--sb-font-size-2xs: 0.75rem;
+	--sb-font-size-3xl: 1.875rem;
+	--sb-font-size-base: 1rem;
+	--sb-font-size-lg: 1.125rem;
+	--sb-font-size-sm: 0.875rem;
+	--sb-font-size-xs: 0.8125rem;
+	--sb-font-weight-bold: 700;
+	--sb-font-weight-medium: 500;
+	--sb-font-weight-normal: 400;
+	--sb-font-weight-semibold: 600;
+	--sb-ink: var(--sb-color-fg-default);
+	--sb-line-height-normal: 1.5;
+	--sb-radius-base: 0.25rem;
+	--sb-radius-full: 9999px;
+	--sb-radius-md: 0.375rem;
+	--sb-shadow-base: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+	--sb-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+	--sb-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+	--sb-space-0-5: 0.125rem;
+	--sb-space-1: 0.25rem;
+	--sb-space-1-5: 0.375rem;
+	--sb-space-10: 2.5rem;
+	--sb-space-14: 3.5rem;
+	--sb-space-2: 0.5rem;
+	--sb-space-2-5: 0.625rem;
+	--sb-space-3: 0.75rem;
+	--sb-space-3-5: 0.875rem;
+	--sb-space-4: 1rem;
+	--sb-space-5: 1.25rem;
+	--sb-space-6: 1.5rem;
+	--sb-space-7: 1.75rem;
+	--sb-space-8: 2rem;
+	--sb-space-px: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+	#sb-settings {
+		--sb-duration-150: 0.01ms;
+	}
+	/* Also the plugin notices printed inside the page (their own 0.15s to 0.3s fades). */
+	#sb-settings *,
+	#sb-settings *::before,
+	#sb-settings *::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+	}
+}
+@supports (color: oklch(50% 0.1 200)) {
+	#sb-settings {
+		--sb-color-emerald-100: oklch(95% 0.052 163.051);
+		--sb-color-emerald-500: oklch(69.6% 0.17 162.48);
+		--sb-color-emerald-700: oklch(50.8% 0.118 165.612);
+		--sb-color-emerald-800: oklch(43.2% 0.095 166.913);
+		--sb-color-gray-100: oklch(96.7% 0.003 264.542);
+		--sb-color-gray-200: oklch(92.8% 0.006 264.531);
+		--sb-color-gray-300: oklch(87.2% 0.01 258.338);
+		--sb-color-gray-50: oklch(98.5% 0.002 247.839);
+		--sb-color-gray-600: oklch(44.6% 0.03 256.802);
+		--sb-color-gray-700: oklch(37.3% 0.034 259.733);
+		--sb-color-gray-800: oklch(27.8% 0.033 256.848);
+		--sb-color-gray-900: oklch(21% 0.034 264.665);
+		--sb-color-peach-100: oklch(93.4071% 0.033223 20.048125);
+		--sb-color-peach-700: oklch(57.1913% 0.178586 26.514875);
+		--sb-color-peach-800: oklch(37.0531% 0.140315 20.166964);
+		--sb-color-red-200: oklch(88.5% 0.062 18.334);
+		--sb-color-red-400: oklch(70.4% 0.191 22.216);
+		--sb-color-red-50: oklch(97.1% 0.013 17.38);
+		--sb-color-red-500: oklch(63.7% 0.237 25.331);
+		--sb-color-red-600: oklch(57.7% 0.245 27.325);
+		--sb-color-red-700: oklch(50.5% 0.213 27.518);
+		--sb-color-red-800: oklch(44.4% 0.177 26.899);
+		--sb-color-wp-blue-300: oklch(82.4066% 0.093623 233.800444);
+		--sb-color-wp-blue-50: oklch(95.9122% 0.024163 230.425597);
+		--sb-color-wp-blue-500: oklch(49.6585% 0.119465 242.730878);
+		--sb-color-wp-blue-600: oklch(45.1808% 0.107815 242.300128);
+		--sb-color-wp-blue-700: oklch(40.265% 0.095578 242.015096);
+		--sb-color-wp-blue-800: oklch(35.5296% 0.083227 241.285168);
+		--sb-color-wp-light-blue-100: oklch(94.8861% 0.034657 221.877806);
+		--sb-color-wp-light-blue-300: oklch(80.8686% 0.127557 225.865132);
+		--sb-color-wp-light-blue-50: oklch(99.0113% 0.006898 219.558623);
+		--sb-color-wp-light-blue-500: oklch(63.3296% 0.130913 233.055749);
+		--sb-color-wp-light-blue-600: oklch(55.0867% 0.112652 232.197098);
+		--sb-color-wp-light-blue-700: oklch(46.5769% 0.094631 231.66236);
+		--sb-color-yellow-100: oklch(97.3% 0.071 103.193);
+		--sb-color-yellow-50: oklch(98.7% 0.026 102.212);
+		--sb-color-yellow-700: oklch(55.4% 0.135 66.442);
+		--sb-color-yellow-900: oklch(42.1% 0.095 57.708);
+	}
+}
+#sb-settings {
+	background: var(--sb-color-bg-canvas);
+	color: var(--sb-color-fg-default);
+	font-family: var(--sb-font-sans);
+	font-size: var(--sb-font-size-sm);
+	line-height: var(--sb-line-height-normal);
+	-webkit-font-smoothing: antialiased;
+}
+#sb-settings *,
+#sb-settings *::before,
+#sb-settings *::after {
+	box-sizing: border-box;
+}
+#sb-settings {
+	--sb-row-x:var(--sb-space-6); /* side padding of a card row; license states bleed by the same amount */
+	padding:0 var(--sb-space-14) var(--sb-space-14);
+	flex:1;
+	/* Full bleed over #wpcontent's 20px (10px under 783px) start padding: equal gutters, as the design's .page. */
+	margin-left:-20px;
+}
+.rtl #sb-settings {
+	margin-left:0;
+	margin-right:-20px;
+}
+@media (max-width:782px) {
+	#sb-settings {
+		margin-left:-10px;
+	}
+	.rtl #sb-settings {
+		margin-left:0;
+		margin-right:-10px;
+	}
+}
+/* The canvas continues below short pages (the design's main area is one colour to the bottom). Also on an app's
+   settings route (Social Wall): the app ends with the page content, so a short tab left WordPress grey below it. */
+body:has(#sb-settings:not([data-sb-route] > *)),
+body:has([data-sb-route]:not([hidden]) > #sb-settings) {
+	background:var(--sb-color-gray-100, #f3f4f6);
+}
+/* Inside a plugin app's hash route (Social Wall) the app already spans the content area. */
+[data-sb-route] > #sb-settings {
+	margin-left:0;
+	margin-right:0;
+}
+/* Notices the plugin's old settings screen printed (license, critical errors, review), full width above the title as released. */
+/* The shell gives notice buttons display:inline-flex, which beat the hidden attribute: YouTube's hidden
+   "Learn More" showed on first paint, wrapped the license notice to two rows, then vanished (layout shift). */
+#sb-settings .sb-legacy-notices [hidden] {
+	display:none !important;
+}
+#sb-settings .sb-legacy-notices {
+	overflow-wrap:anywhere; /* a plugin error can quote a long request URL: wrap it inside the card */
+}
+#sb-settings .sb-legacy-notices > * > * {
+	min-width:0; /* a flex column of a notice may shrink below that URL */
+}
+/* The plugins' own notification boxes (review, discount) keep their layout; the frame and buttons follow the other notices. */
+#sb-settings .sb-legacy-notices > [id$="-notifications"] {
+	margin:var(--sb-space-6) 0 0;
+	border-top:0;
+	border-radius:var(--sb-radius-base);
+	box-shadow:0 0 0 1px var(--sb-color-border-subtle),var(--sb-shadow-sm);
+}
+/* Step 1's title sits outside .message, so the plugin's phone rule that clears the dismiss button misses it. */
+@media screen and (max-width:768px) {
+	#sb-settings .sb-legacy-notices > #sbr-notifications .sbr_review_step1_notice .title {
+		padding-right:30px; /* the plugin forces margin:0 !important on it */
+	}
+}
+/* The plugins' coloured top bars (iCal sources, expired licence: cff/ctf/sbi/sby-license-expired-agp) keep their own
+   red or blue bar and white text, as on their builder screens; only the fixed 28px height gives way so a wrapped line is not cut. */
+#sb-settings .sb-legacy-notices > [class*="-license-expired-agp"] {
+	height:auto;
+	min-height:28px;
+	margin:var(--sb-space-6) 0 0; /* the gap the other notices keep from the header and from each other */
+}
+/* Two bars in a row (Facebook expired licence + iCal sources): each its own bar, with its own close button. */
+#sb-settings .sb-legacy-notices > [class*="-license-expired-agp"] + [class*="-license-expired-agp"] {
+	margin-top:var(--sb-space-2);
+}
+#sb-settings .sb-legacy-notices > :not([id$="-notifications"],[class*="-license-expired-agp"]) {
+	position:relative;
+	display:flex;
+	flex-wrap:wrap;
+	align-items:center;
+	justify-content:space-between;
+	gap:var(--sb-space-3) var(--sb-space-6);
+	margin:var(--sb-space-6) 0 0;
+	padding:var(--sb-space-4) var(--sb-space-5);
+	background:var(--sb-color-bg-surface);
+	border:0;
+	border-top:2px solid var(--sb-color-peach-700);
+	border-radius:var(--sb-radius-base);
+	box-shadow:0 0 0 1px var(--sb-color-border-subtle),var(--sb-shadow-sm);
+}
+/* The plugins print the icon either first in the notice or first in .sb-left-content: it sits in the start gutter. */
+#sb-settings .sb-legacy-notices > :has(> .sb-notice-icon, .sb-left-content > :is(svg,.sb-notice-icon)) {
+	padding-left:52px;
+}
+#sb-settings .sb-legacy-notices > * > .sb-notice-icon,
+#sb-settings .sb-legacy-notices .sb-left-content > :is(svg,.sb-notice-icon) {
+	position:absolute;
+	left:var(--sb-space-5);
+	top:calc(var(--sb-space-4) + 2px);
+	width:20px;
+	height:20px;
+}
+#sb-settings .sb-legacy-notices .sb-notice-icon :is(img,svg) {
+	display:block;
+	width:20px;
+	height:20px;
+}
+#sb-settings .sb-legacy-notices > :not([id$="-notifications"],[class*="-license-expired-agp"]) :is(h3,h4) {
+	margin:0 0 var(--sb-space-1);
+	font-size:var(--sb-font-size-base);
+	font-weight:var(--sb-font-weight-semibold);
+	line-height:1.5;
+	color:var(--sb-color-fg-default);
+}
+#sb-settings .sb-legacy-notices > :not([id$="-notifications"],[class*="-license-expired-agp"]) p {
+	margin:0;
+	font-size:var(--sb-font-size-sm);
+	color:var(--sb-color-fg-subtle);
+}
+#sb-settings .sb-legacy-notices :is([class*=buttons],[class*=error-directions],.license-action-btns p) {
+	display:flex;
+	flex-wrap:wrap;
+	gap:var(--sb-space-2);
+}
+#sb-settings .sb-legacy-notices .license-action-btns {
+	margin-top:var(--sb-space-3);
+}
+#sb-settings .sb-legacy-notices :is(.sb-btn,.cff-notice-btn,.sbi-notice-btn),
+#sb-settings .sb-legacy-notices > [id$="-notifications"] :is(.buttons,[class*="-btns"]) > :is(a,button) {
+	display:inline-flex;
+	align-items:center;
+	margin:0;
+	text-decoration:none;
+}
+#sb-settings .section-header {
+	margin-top:var(--sb-space-8);
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+}
+#sb-settings .sb-viewonly {
+	margin:var(--sb-space-4) 0 0;
+	padding:12px 16px;
+	border:1px solid var(--sb-color-border-default);
+	border-radius:var(--sb-radius-md);
+	background:var(--sb-color-feedback-warning-bg);
+	color:var(--sb-color-fg-default);
+	font-size:var(--sb-font-size-sm);
+}
+#sb-settings .section-header h1 {
+	font-size:var(--sb-font-size-3xl);
+	line-height:40px;
+	color:var(--sb-ink);
+	margin:0;
+	font-weight:var(--sb-font-weight-semibold);
+	font-family:var(--font-wp);
+}
+/* Sticky bar: on scroll the tab row stays under the admin bar with Save changes at its end, so both are always reachable.
+   The title scrolls away as usual. Save scrolls up with it until it reaches the bar's line, is held there (settings.js),
+   and the tab row slides in beside it: one continuous move, nothing jumps or fades. */
+#sb-settings .sb-tabs.sb-tabs {
+	position:sticky;
+	top:var(--wp-admin--admin-bar--height, 32px);
+	z-index:5;
+	margin-top:calc(var(--sb-space-7) - var(--sb-space-2)); /* part of the gap above is padding, so the docked bar has room over the tabs */
+	padding-top:var(--sb-space-2);
+	background:var(--sb-color-bg-canvas);
+}
+#sb-settings.sb-save-held .sb-tabs.sb-tabs {
+	padding-inline-end:calc(var(--sb-save-w, 140px) + var(--sb-space-6)); /* tabs end before Save */
+}
+/* Docked: the bar runs edge to edge. One image painted past both sides and 12px below: canvas colour, the 1px rule,
+   then a soft shadow fading out. Painted outside the box, so the row's own sideways scroll does not clip it. */
+#sb-settings.sb-stuck .sb-tabs.sb-tabs,
+#sb-settings.sb-nobar.sb-stuck .section-header {
+	border-image:linear-gradient(var(--sb-color-bg-canvas) calc(100% - 13px), var(--sb-color-border-default) calc(100% - 13px) calc(100% - 12px), rgb(0 0 0 / 0.1) calc(100% - 12px), rgb(0 0 0 / 0) 100%) fill 0 / 0 / 0 100vw 12px;
+}
+#sb-settings.sb-save-held .section-header .hd-actions {
+	position:fixed;
+	top:var(--sb-save-top);
+	inset-inline-end:var(--sb-save-end);
+	z-index:6;
+}
+/* No tab row (Feed Analytics): the title row itself is the bar. */
+#sb-settings.sb-nobar .section-header {
+	position:sticky;
+	top:var(--wp-admin--admin-bar--height, 32px);
+	z-index:5;
+	margin:calc(var(--sb-space-8) - var(--sb-space-2)) 0 calc(-1 * var(--sb-space-2));
+	padding:var(--sb-space-2) 0;
+	background:var(--sb-color-bg-canvas);
+}
+@media (max-width:600px) {
+	#sb-settings .sb-tabs.sb-tabs,
+	#sb-settings.sb-nobar .section-header {
+		top:0; /* the admin bar scrolls away here */
+	}
+}
+#sb-settings .section-header .hd-actions {
+	transition:opacity .15s var(--sb-ease-out), transform .2s var(--sb-ease-out);
+}
+/* Tabs own the bar: the title row above them turns into a clear layer that only carries Save. */
+#sb-settings.sb-stuck-tabs .section-header {
+	background:none;
+	pointer-events:none;
+}
+#sb-settings.sb-stuck-tabs .section-header h1 {
+	opacity:0;
+}
+#sb-settings.sb-stuck-tabs .section-header .hd-actions {
+	pointer-events:auto;
+	transform:translateY(var(--sb-bar-shift, 0px)); /* centred on the tab row (settings.js) */
+}
+#sb-settings.sb-stuck-tabs .sb-tabs {
+	padding-inline-end:calc(var(--sb-save-w, 140px) + var(--sb-space-6)); /* tabs end before Save */
+	box-shadow:inset 0 -1px 0 var(--sb-color-border-default), 0 10px 12px -12px rgb(0 0 0 / 0.3);
+}
+#sb-settings.sb-stuck:not(.sb-stuck-tabs) .section-header {
+	box-shadow:0 10px 12px -12px rgb(0 0 0 / 0.3);
+}
+@media (max-width:600px) {
+	#sb-settings .section-header,
+	#sb-settings .sb-tabs {
+		top:0; /* the admin bar scrolls away here */
+	}
+}
+#sb-settings .section-header .hd-actions {
+	transition:opacity .15s var(--sb-ease-out), transform .2s var(--sb-ease-out);
+}
+/* Tabs own the bar: the title row above them turns into a clear layer that only carries Save. */
+#sb-settings.sb-stuck-tabs .section-header {
+	background:none;
+	pointer-events:none;
+}
+#sb-settings.sb-stuck-tabs .section-header h1 {
+	opacity:0;
+}
+#sb-settings.sb-stuck-tabs .section-header .hd-actions {
+	pointer-events:auto;
+	transform:translateY(var(--sb-bar-shift, 0px)); /* centred on the tab row (settings.js) */
+}
+#sb-settings.sb-stuck-tabs .sb-tabs {
+	padding-inline-end:calc(var(--sb-save-w, 140px) + var(--sb-space-6)); /* tabs end before Save */
+	box-shadow:inset 0 -1px 0 var(--sb-color-border-default), 0 10px 12px -12px rgb(0 0 0 / 0.3);
+}
+#sb-settings.sb-stuck:not(.sb-stuck-tabs) .section-header {
+	box-shadow:0 10px 12px -12px rgb(0 0 0 / 0.3);
+}
+#sb-settings.sb-entering :is(.section-header, .sb-tabs) {
+	animation:sb-save-in .22s var(--sb-ease-out);
+}
+#sb-settings.sb-leaving :is(.section-header, .sb-tabs) {
+	animation:sb-save-in .18s var(--sb-ease-out) reverse forwards;
+}
+@keyframes sb-save-in {
+	from { transform:translateY(-100%); opacity:0; }
+	to { transform:none; opacity:1; }
+}
+@media (max-width:600px) {
+	#sb-settings:is(.sb-dirty, .sb-leaving) .section-header,
+	#sb-settings:is(.sb-dirty, .sb-leaving) .sb-tabs {
+		top:0; /* the admin bar scrolls away here */
+	}
+}
+#sb-settings .section-header .hd-actions {
+	display:flex;
+	gap:var(--sb-space-2);
+}
+#sb-settings .sb-tabs {
+	position:relative;
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-4);
+	margin:var(--sb-space-7) 0 var(--sb-space-1);
+}
+/* One row at every width: tabs never wrap, the bar scrolls sideways when they do not fit. Its rule is an inset shadow so it spans the scrolled width. */
+#sb-settings .sb-tabs {
+	overflow-x:auto;
+	scrollbar-width:none;
+	box-shadow:inset 0 -1px 0 var(--sb-color-border-default);
+}
+#sb-settings .sb-tabs::-webkit-scrollbar {
+	display:none;
+}
+/* The side that has more tabs (settings.js) ends in a fade with a chevron, so a cut label reads as "scroll for more".
+   Sticky inside the scrolling row; the negative margin cancels its width and the gap, so the row's scroll width is unchanged. */
+#sb-settings .sb-tabs.more-e::after,
+#sb-settings .sb-tabs.more-s::before {
+	content:"";
+	position:sticky;
+	z-index:2; /* over the tabs (z-index 1) on both ends */
+	flex:none;
+	align-self:stretch;
+	width:40px;
+	pointer-events:none;
+	background:no-repeat right 4px center / 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 3 5 5-5 5'/%3E%3C/svg%3E"), linear-gradient(to right, transparent, var(--sb-color-bg-canvas) 45%);
+}
+#sb-settings .sb-tabs.more-e::after {
+	inset-inline-end:0;
+	margin-inline-start:calc(-40px - var(--sb-space-4));
+}
+#sb-settings .sb-tabs.more-s::before {
+	inset-inline-start:0;
+	margin-inline-end:calc(-40px - var(--sb-space-4));
+	transform:scaleX(-1); /* the same chevron, pointing back */
+}
+.rtl #sb-settings .sb-tabs.more-e::after {
+	transform:scaleX(-1);
+}
+.rtl #sb-settings .sb-tabs.more-s::before {
+	transform:none;
+}
+#sb-settings .sb-tabs .tab {
+	position:relative;
+	padding:var(--sb-space-2) var(--sb-space-4) var(--sb-space-4);
+	font-weight:var(--sb-font-weight-semibold);
+	font-size:var(--sb-font-size-base);
+	line-height:160%;
+	color:var(--sb-color-fg-subtle);
+	text-decoration:none;
+	cursor:pointer;
+	transition:color .2s linear;
+	z-index:1;
+	white-space:nowrap;
+}
+#sb-settings .sb-tabs .tab:hover {
+	color:var(--sb-color-fg-default);
+}
+#sb-settings .sb-tabs .tab.active {
+	color:var(--sb-blue);
+}
+#sb-settings .sb-tabs .tab.active::after {
+	content:"";
+	position:absolute;
+	left:0;
+	right:0;
+	bottom:0;
+	height:2px;
+	background:var(--sb-blue);
+}
+#sb-settings .view {
+	display:none;
+	max-width:900px;
+}
+#sb-settings .view.active {
+	display:block;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .pagegrid {
+	display:flex;
+	align-items:flex-start;
+	gap:var(--sb-space-7);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .pagemain {
+	flex:1;
+	min-width:0;
+	max-width:900px;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .rail {
+	width:300px;
+	flex:none;
+	position:sticky;
+	top:48px;
+}
+#sb-settings:where([data-plugin=reviews]):not([data-plan=free]) .rail {
+	display:none;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube])[data-plan=pro] [data-plan=free],
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube])[data-plan=free] [data-plan=pro] {
+	display:none!important;
+}
+#sb-settings:where([data-plugin=tiktok]) [hidden] {
+	display:none!important;
+}
+#sb-settings:where([data-plugin=reviews],[data-plugin=tiktok]) .desc .nextcheck {
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-1-5);
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-emerald-700);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railcard {
+	background:var(--sb-color-white);
+	border-radius:var(--sb-radius-base);
+	overflow:hidden;
+	box-shadow:var(--sb-shadow-md);
+	margin-top:var(--sb-space-6);
+	padding:var(--sb-space-5) var(--sb-space-3) var(--sb-space-6);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railhead {
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-4);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railhead img {
+	display:block;
+	flex:none;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railhead .ttl {
+	display:flex;
+	flex-direction:column;
+	min-width:0;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railhead .kicker {
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-semibold);
+	line-height:1.5;
+	color:var(--sb-ink);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railhead b {
+	font-size:var(--sb-font-size-lg);
+	font-weight:var(--sb-font-weight-semibold);
+	line-height:1.3;
+	color:var(--sb-ink);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railtag {
+	display:flex;
+	align-items:flex-start;
+	gap:var(--sb-space-3);
+	margin:var(--sb-space-5) calc(-1*var(--sb-space-3)) 0;
+	padding:var(--sb-space-2-5) var(--sb-space-3);
+	background:var(--sb-color-feedback-warning-bg);
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-yellow-900);
+	line-height:1.6;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railtag img {
+	flex:none;
+	margin-top:var(--sb-space-1);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railtag b {
+	display:block;
+	font-weight:var(--sb-font-weight-semibold);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railtag small {
+	display:block;
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-normal);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railfeat {
+	list-style:none;
+	margin:var(--sb-space-4) 0 0;
+	padding:0;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railfeat li {
+	display:flex;
+	align-items:flex-start;
+	gap:var(--sb-space-2-5);
+	padding:var(--sb-space-0-5) 0;
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-ink);
+	line-height:1.6;
+	margin:0; /* wp-admin gives li a 6px bottom margin */
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railfeat li::before {
+	content:"";
+	flex:none;
+	width:14px;
+	height:14px;
+	margin-top:var(--sb-space-1);
+	background:url("img/check-bold.svg") center/contain no-repeat;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railfeat li.more::before {
+	width:16px;
+	height:16px;
+	margin-top:var(--sb-space-0-5);
+	background-image:url("img/plus-circle-multiple.svg");
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railmore {
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-ink);
+	text-decoration:none;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railmore:hover {
+	text-decoration:underline;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railcta {
+	width:100%;
+	margin-top:var(--sb-space-6);
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	gap:var(--sb-space-2);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railcta img {
+	display:block;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .raildemo {
+	display:block;
+	text-align:center;
+	margin-top:var(--sb-space-0-5);
+	padding:var(--sb-space-2) 0;
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-ink);
+	text-decoration:none;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .raildemo:hover {
+	text-decoration:underline;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railtrust {
+	margin:var(--sb-space-3) calc(-1*var(--sb-space-3)) calc(-1*var(--sb-space-6));
+	padding:var(--sb-space-2) var(--sb-space-3);
+	background:var(--sb-color-gray-50);
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	gap:var(--sb-space-2);
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-emerald-700);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .railtrust img {
+	flex:none;
+}
+@media (max-width:1200px) {
+	#sb-settings .rail {
+		display:none;
+	}
+	/* The tab padding alone spaces the labels, so all five still fit one row down to about 950px. */
+	#sb-settings .sb-tabs {
+		gap:0;
+	}
+}
+#sb-settings .seccard {
+	background:var(--sb-color-bg-surface);
+	border-radius:var(--sb-radius-base);
+	overflow:hidden;
+	box-shadow:0 0 0 1px var(--sb-color-border-subtle),var(--sb-shadow-sm);
+	margin-top:var(--sb-space-6);
+}
+/* `&focus=license` deep link: 2s ring on the license card (settings.js). */
+#sb-settings .seccard.sb-focus {
+	box-shadow:0 0 0 2px var(--sb-color-focus-ring),var(--sb-shadow-sm);
+	transition:box-shadow .3s;
+}
+#sb-settings .sechead {
+	background:var(--sb-color-gray-50);
+	border-bottom:1px solid var(--sb-color-border-subtle);
+	padding:var(--sb-space-4) var(--sb-space-6);
+}
+#sb-settings .sechead b {
+	display:block;
+	font-size:var(--sb-font-size-sm);
+	font-weight:var(--sb-font-weight-semibold);
+}
+#sb-settings .sechead span {
+	display:block;
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-fg-subtle);
+	margin-top:var(--sb-space-px);
+}
+#sb-settings .seccard > .row:first-of-type {
+	border-top:0;
+}
+#sb-settings .row {
+	display:grid;
+	grid-template-columns:1fr auto;
+	align-items:center;
+	gap:var(--sb-space-px) var(--sb-space-10);
+	padding:var(--sb-space-4) var(--sb-space-6);
+}
+#sb-settings .row + .row {
+	border-top:1px solid var(--sb-color-border-subtle);
+}
+#sb-settings:where([data-plugin=youtube]) .row.note {
+	grid-template-columns:1fr;
+	padding-top:var(--sb-space-3);
+	padding-bottom:var(--sb-space-3);
+}
+#sb-settings:where([data-plugin=youtube]) .row.note .desc:has(> .ci) { /* icon + text notes (RSS fallback, empty lists); Data sharing is a note row too, without an icon */
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-1-5);
+	margin-top:0;
+}
+#sb-settings:where([data-plugin=youtube]) .row.note .desc > .ci {
+	width:14px;
+	height:14px;
+	flex:none;
+}
+#sb-settings .row .lbl {
+	font-size:var(--sb-font-size-sm);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-fg-default);
+	line-height:1.4;
+}
+#sb-settings .row .desc {
+	grid-column:1;
+	color:var(--sb-color-fg-subtle);
+	font-size:var(--sb-font-size-xs);
+	margin-top:var(--sb-space-0-5);
+	line-height:1.5;
+	max-width:56ch;
+	text-wrap:pretty;
+}
+#sb-settings .row .ctl {
+	grid-column:2;
+	grid-row:1 / span 2;
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-3);
+	justify-self:end;
+}
+#sb-settings .row.full {
+	grid-template-columns:1fr;
+}
+#sb-settings .row.full .ctl {
+	grid-column:1;
+	grid-row:auto;
+	justify-self:stretch;
+	display:block;
+	margin-top:var(--sb-space-3);
+}
+#sb-settings:where([data-plugin=reviews]) .row.full .ctl input[type=text] {
+	width:100%;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .row.full .ctl input[type=text],
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .row.full .ctl input[type=email] {
+	width:100%;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .reveal {
+	display:grid;
+	grid-template-rows:0fr;
+	transition:grid-template-rows .25s var(--sb-ease-out);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .reveal.open {
+	grid-template-rows:1fr;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .reveal > .rin {
+	overflow:hidden;
+	min-height:0;
+	opacity:0;
+	transition:opacity .15s var(--sb-ease-out);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .reveal.open > .rin {
+	opacity:1;
+	transition-delay:.08s;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .reveal + .row {
+	border-top:1px solid var(--sb-color-border-subtle);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .tintband {
+	margin:0 var(--sb-space-6) var(--sb-space-5);
+	background:var(--sb-color-gray-50);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .tintband .row {
+	padding:var(--sb-space-4) var(--sb-space-5);
+	border-top:1px solid var(--sb-color-border-subtle);
+}
+@media (prefers-reduced-motion: reduce) {
+	#sb-settings .reveal,
+	#sb-settings .reveal > .rin {
+		transition:none;
+	}
+}
+#sb-settings .switch {
+	position:relative;
+	display:inline-block;
+	width:36px;
+	height:20px;
+	flex:none;
+}
+#sb-settings .switch input {
+	position:absolute;
+	opacity:0;
+	width:100%;
+	height:100%;
+	margin:0;
+	cursor:pointer;
+	z-index:1;
+}
+#sb-settings .switch .track {
+	position:absolute;
+	inset:0;
+	background:var(--sb-color-gray-300);
+	border-radius:var(--sb-radius-full);
+	transition:background var(--sb-duration-150) var(--sb-ease-out);
+}
+#sb-settings .switch .track::after {
+	content:"";
+	position:absolute;
+	top:2px;
+	left:2px;
+	width:16px;
+	height:16px;
+	border-radius:50%;
+	background:var(--sb-color-white);
+	box-shadow:0 1px 2px color-mix(in srgb,var(--sb-color-black) 20%,transparent);
+	transition:transform var(--sb-duration-150) var(--sb-ease-out);
+}
+#sb-settings .switch input:checked + .track {
+	background:var(--sb-color-wp-light-blue-500);
+}
+#sb-settings .switch input:checked + .track::after {
+	transform:translateX(16px);
+}
+#sb-settings .switch input:focus-visible + .track {
+	outline:2px solid var(--sb-color-focus-ring); /* the shared ring: a pale halo here was about 1.2:1 on white */
+	outline-offset:2px;
+}
+/* Every plugin's fields (Reviews key fields, Feed Analytics license): the per-plugin rules below only refine this. */
+#sb-settings :where(select, input[type=text], input[type=email], input[type=number], input[type=password], input[type=url]) {
+	font:inherit;
+	font-size:var(--sb-font-size-sm);
+	line-height:1.5;
+	color:var(--sb-color-fg-default);
+	background:var(--sb-color-bg-surface);
+	border:1px solid var(--sb-color-border-default);
+	border-radius:var(--sb-radius-md);
+	padding:var(--sb-space-2) var(--sb-space-3);
+	outline:none;
+	box-shadow:var(--sb-shadow-sm);
+	transition:border-color var(--sb-duration-150) var(--sb-ease-out);
+}
+#sb-settings :where(select, input):focus {
+	border-color:var(--sb-color-focus-ring);
+	box-shadow:0 0 0 2px var(--sb-color-wp-light-blue-100),var(--sb-shadow-sm);
+}
+#sb-settings:where([data-plugin=reviews]) select,
+#sb-settings:where([data-plugin=reviews]) input[type=text] {
+	font:inherit;
+	font-size:var(--sb-font-size-sm);
+	color:var(--sb-color-fg-default);
+	background:var(--sb-color-bg-surface);
+	border:1px solid var(--sb-color-border-default);
+	border-radius:var(--sb-radius-md);
+	padding:var(--sb-space-2) var(--sb-space-3);
+	outline:none;
+	box-shadow:var(--sb-shadow-sm);
+	transition:border-color var(--sb-duration-150) var(--sb-ease-out);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=x]) select,
+#sb-settings:where([data-plugin=facebook],[data-plugin=x]) textarea,
+#sb-settings:where([data-plugin=facebook],[data-plugin=x]) input[type=text],
+#sb-settings:where([data-plugin=facebook],[data-plugin=x]) input[type=email],
+#sb-settings:where([data-plugin=facebook],[data-plugin=x]) input[type=number],
+#sb-settings:where([data-plugin=facebook],[data-plugin=x]) input[type=password] {
+	font:inherit;
+	font-size:var(--sb-font-size-sm);
+	color:var(--sb-color-fg-default);
+	background:var(--sb-color-bg-surface);
+	border:1px solid var(--sb-color-border-default);
+	border-radius:var(--sb-radius-md);
+	padding:var(--sb-space-2) var(--sb-space-3);
+	outline:none;
+	box-shadow:var(--sb-shadow-sm);
+	transition:border-color var(--sb-duration-150) var(--sb-ease-out);
+}
+#sb-settings:where([data-plugin=x]) select:focus,
+#sb-settings:where([data-plugin=x]) textarea:focus,
+#sb-settings:where([data-plugin=x]) input:focus {
+	border-color:var(--sb-color-focus-ring);
+	box-shadow:0 0 0 2px var(--sb-color-wp-light-blue-100),var(--sb-shadow-sm);
+}
+#sb-settings:where([data-plugin=x]) .row.full .ctl textarea {
+	display:block;
+	width:100%;
+	resize:vertical;
+	font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+	font-size:var(--sb-font-size-xs);
+	line-height:1.6;
+	min-height:88px;
+}
+#sb-settings:where([data-plugin=facebook]) select:focus,
+#sb-settings:where([data-plugin=facebook]) input:focus,
+#sb-settings:where([data-plugin=facebook]) textarea:focus {
+	border-color:var(--sb-color-focus-ring);
+	box-shadow:0 0 0 2px var(--sb-color-wp-light-blue-100),var(--sb-shadow-sm);
+}
+#sb-settings:where([data-plugin=facebook]) textarea {
+	display:block;
+	width:100%;
+	resize:vertical;
+	line-height:1.6;
+	font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+	font-size:var(--sb-font-size-xs);
+}
+#sb-settings:where([data-plugin=facebook]) textarea[readonly] {
+	background:var(--sb-color-gray-50);
+	color:var(--sb-color-fg-subtle);
+}
+#sb-settings:where([data-plugin=instagram],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=youtube]) select,
+#sb-settings:where([data-plugin=instagram],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=youtube]) input[type=text],
+#sb-settings:where([data-plugin=instagram],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=youtube]) input[type=email],
+#sb-settings:where([data-plugin=instagram],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=youtube]) input[type=number],
+#sb-settings:where([data-plugin=instagram],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=youtube]) input[type=password] {
+	font:inherit;
+	font-size:var(--sb-font-size-sm);
+	color:var(--sb-color-fg-default);
+	background:var(--sb-color-bg-surface);
+	border:1px solid var(--sb-color-border-default);
+	border-radius:var(--sb-radius-md);
+	padding:var(--sb-space-2) var(--sb-space-3);
+	outline:none;
+	box-shadow:var(--sb-shadow-sm);
+	transition:border-color var(--sb-duration-150) var(--sb-ease-out);
+}
+#sb-settings:where([data-plugin=instagram],[data-plugin=reviews],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=youtube]) select:focus,
+#sb-settings:where([data-plugin=instagram],[data-plugin=reviews],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=youtube]) input:focus {
+	border-color:var(--sb-color-focus-ring);
+	box-shadow:0 0 0 2px var(--sb-color-wp-light-blue-100),var(--sb-shadow-sm);
+}
+#sb-settings select {
+	cursor:pointer;
+	padding-right:var(--sb-space-8);
+	-webkit-appearance:none;
+	appearance:none;
+	background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%2350575e'%3E%3Cpath d='M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E");
+	background-repeat:no-repeat;
+	background-position:right 8px center;
+}
+#sb-settings .ctl select {
+	min-width:190px;
+	max-width:320px;
+	text-overflow:ellipsis;
+	overflow:hidden;
+	white-space:nowrap;
+}
+#sb-settings:where([data-plugin=reviews]) .ctl input[type=text] {
+	width:230px;
+}
+#sb-settings:where([data-plugin=x]) .ctl input[type=text],
+#sb-settings:where([data-plugin=x]) .ctl input[type=email],
+#sb-settings:where([data-plugin=x]) .ctl input[type=password] {
+	width:230px;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=youtube]) .ctl input[type=text],
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=youtube]) .ctl input[type=email] {
+	width:230px;
+}
+#sb-settings .btn,
+#sb-settings .sb-legacy-notices .sb-btn,
+#sb-settings .sb-legacy-notices .cff-notice-btn,
+#sb-settings .sb-legacy-notices .sbi-notice-btn,
+#sb-settings .sb-legacy-notices > [id$="-notifications"] :is(.buttons,[class*="-btns"]) > :is(a,button) {
+	font:inherit;
+	font-size:var(--sb-font-size-sm);
+	font-weight:var(--sb-font-weight-semibold);
+	-webkit-font-smoothing:antialiased;
+	color:var(--sb-color-gray-900);
+	background:var(--sb-color-gray-50);
+	border:1px solid color-mix(in srgb,var(--sb-color-black) 10%,transparent);
+	border-radius:var(--sb-radius-md);
+	padding:var(--sb-space-2) var(--sb-space-3);
+	cursor:pointer;
+	white-space:nowrap;
+	box-shadow:var(--sb-shadow-base),inset 0 1px 0 var(--sb-color-white);
+	transition:all 150ms var(--sb-ease-out);
+}
+#sb-settings .btn:hover,
+#sb-settings .sb-legacy-notices .sb-btn:hover,
+#sb-settings .sb-legacy-notices .cff-notice-btn:hover,
+#sb-settings .sb-legacy-notices .sbi-notice-btn:hover,
+#sb-settings .sb-legacy-notices > [id$="-notifications"] :is(.buttons,[class*="-btns"]) > :is(a,button):hover {
+	transform:scale(1.02);
+	background:var(--sb-color-gray-100);
+}
+#sb-settings .btn:active,
+#sb-settings .sb-legacy-notices .sb-btn:active,
+#sb-settings .sb-legacy-notices .cff-notice-btn:active,
+#sb-settings .sb-legacy-notices .sbi-notice-btn:active,
+#sb-settings .sb-legacy-notices > [id$="-notifications"] :is(.buttons,[class*="-btns"]) > :is(a,button):active {
+	transform:scale(.98);
+	box-shadow:inset 0 1px 2px color-mix(in srgb,var(--sb-color-black) 5%,transparent);
+}
+#sb-settings .btn:focus-visible,
+#sb-settings .sb-legacy-notices .sb-btn:focus-visible,
+#sb-settings .sb-legacy-notices .cff-notice-btn:focus-visible,
+#sb-settings .sb-legacy-notices .sbi-notice-btn:focus-visible,
+#sb-settings .sb-legacy-notices > [id$="-notifications"] :is(.buttons,[class*="-btns"]) > :is(a,button):focus-visible {
+	outline:4px solid color-mix(in srgb,var(--sb-color-wp-blue-300) 40%,transparent);
+	outline-offset:0;
+}
+/* WordPress rings every focused link (a:focus box-shadow), so a mouse click on Test Connection or Recheck left a box
+   around it. The ring stays for keyboard focus only. */
+#sb-settings a:focus:not(:focus-visible) {
+	box-shadow:none;
+}
+/* Quiet secondary actions (Reset storage, Copy code...), as the component kit: no fill, no border. */
+#sb-settings .btn.quiet {
+	border-color:transparent;
+	background:transparent;
+	box-shadow:none;
+	color:var(--sb-color-fg-subtle);
+	font-weight:var(--sb-font-weight-medium);
+}
+#sb-settings .btn.quiet:hover {
+	transform:none;
+	background:var(--sb-color-gray-50);
+	color:var(--sb-color-fg-default);
+}
+#sb-settings .btn.quiet:active {
+	transform:none;
+	box-shadow:none;
+}
+#sb-settings .upstrip {
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	gap:var(--sb-space-1-5);
+	background:color-mix(in srgb, var(--sb-color-wp-light-blue-100) 50%, white);
+	color:var(--sb-color-wp-blue-800);
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-semibold);
+	padding:var(--sb-space-2-5) var(--sb-space-6);
+	cursor:pointer;
+	transition:background var(--sb-duration-150) var(--sb-ease-out);
+}
+#sb-settings .upstrip:hover {
+	background:var(--sb-color-wp-light-blue-100);
+}
+#sb-settings .upstrip .ci {
+	width:16px;
+	height:16px;
+	flex:none;
+}
+#sb-settings .row.xsell {
+	background:color-mix(in srgb,var(--sb-color-wp-blue-50) 45%,var(--sb-color-white));
+	grid-template-columns:auto 1fr auto;
+	column-gap:var(--sb-space-4);
+}
+#sb-settings .row.xsell .xicon {
+	grid-row:1 / span 2;
+	align-self:start;
+	display:flex;
+	padding:var(--sb-space-0-5) 0;
+	color:var(--sb-color-wp-blue-800);
+}
+#sb-settings .row.xsell .xicon svg {
+	width:22px;
+	height:22px;
+}
+#sb-settings .row.xsell .lbl {
+	grid-column:2;
+	color:var(--sb-color-wp-blue-800);
+}
+#sb-settings .row.xsell .desc {
+	grid-column:2;
+	color:var(--sb-color-wp-blue-800);
+	opacity:.75;
+}
+#sb-settings .row.xsell .ctl {
+	grid-column:3;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=x],[data-plugin=youtube]) .seccard.dep .row .lbl {
+	color:var(--sb-color-fg-subtle);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=x],[data-plugin=youtube]) .seccard.dep .switch input:disabled {
+	opacity:0;
+	cursor:not-allowed;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=x],[data-plugin=youtube]) .seccard.dep .switch input:disabled + .track {
+	opacity:.45;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=x],[data-plugin=youtube]) .seccard.dep select:disabled,
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=x],[data-plugin=youtube]) .seccard.dep input:disabled {
+	opacity:.55;
+	cursor:not-allowed;
+	background:var(--sb-color-gray-50);
+	box-shadow:none;
+	color:var(--sb-color-fg-subtle);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=x],[data-plugin=youtube]) .seccard.dep .btn:disabled {
+	opacity:.5;
+	cursor:not-allowed;
+	transform:none;
+	box-shadow:none;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=x])[data-plan=free] .sechead + .row[data-plan=pro] + .row,
+#sb-settings:where([data-plugin=facebook],[data-plugin=x])[data-plan=pro] .sechead + .row[data-plan=free] + .row {
+	border-top:0;
+}
+#sb-settings .btn.primary,
+#sb-settings .sb-legacy-notices .sb-btn-blue,
+#sb-settings .sb-legacy-notices .cff-notice-btn.cff-btn-orange,
+#sb-settings .sb-legacy-notices > [id$="-notifications"] :is([class*="-btn-blue"],[class*="-btn-orange"]) {
+	color:var(--sb-color-white);
+	text-shadow:0 1px 0 color-mix(in srgb,var(--sb-color-black) 15%,transparent);
+	background:var(--sb-color-wp-blue-500);
+	border-color:var(--sb-color-wp-blue-500);
+	box-shadow:0 1px 3px 0 color-mix(in srgb,var(--sb-color-wp-blue-800) 30%,transparent), 0 1px 2px -1px color-mix(in srgb,var(--sb-color-wp-blue-800) 30%,transparent), inset 0 1px 0 color-mix(in srgb,var(--sb-color-white) 20%,transparent);
+}
+#sb-settings .btn.primary:hover,
+#sb-settings .sb-legacy-notices .sb-btn-blue:hover,
+#sb-settings .sb-legacy-notices .cff-notice-btn.cff-btn-orange:hover,
+#sb-settings .sb-legacy-notices > [id$="-notifications"] :is([class*="-btn-blue"],[class*="-btn-orange"]):hover {
+	background:var(--sb-color-wp-blue-600);
+	border-color:var(--sb-color-wp-blue-600);
+	box-shadow:0 1px 3px 0 color-mix(in srgb,var(--sb-color-wp-blue-800) 20%,transparent), 0 1px 2px -1px color-mix(in srgb,var(--sb-color-wp-blue-800) 20%,transparent), inset 0 1px 0 color-mix(in srgb,var(--sb-color-white) 20%,transparent);
+}
+#sb-settings .btn.primary:active,
+#sb-settings .sb-legacy-notices .sb-btn-blue:active,
+#sb-settings .sb-legacy-notices .cff-notice-btn.cff-btn-orange:active,
+#sb-settings .sb-legacy-notices > [id$="-notifications"] :is([class*="-btn-blue"],[class*="-btn-orange"]):active {
+	box-shadow:inset 0 1px 2px color-mix(in srgb,var(--sb-color-black) 30%,transparent);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x]) .btn.danger-solid {
+	color:var(--sb-color-white);
+	text-shadow:0 1px 0 color-mix(in srgb,var(--sb-color-black) 15%,transparent);
+	background:var(--sb-color-red-700);
+	border-color:var(--sb-color-red-700);
+	box-shadow:0 1px 3px 0 color-mix(in srgb,var(--sb-color-red-800) 30%,transparent), 0 1px 2px -1px color-mix(in srgb,var(--sb-color-red-800) 30%,transparent), inset 0 1px 0 color-mix(in srgb,var(--sb-color-white) 20%,transparent);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x]) .btn.danger-solid:hover {
+	background:var(--sb-color-red-800);
+	border-color:var(--sb-color-red-800);
+	box-shadow:0 1px 3px 0 color-mix(in srgb,var(--sb-color-red-800) 20%,transparent), 0 1px 2px -1px color-mix(in srgb,var(--sb-color-red-800) 20%,transparent), inset 0 1px 0 color-mix(in srgb,var(--sb-color-white) 20%,transparent);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x]) .btn.danger-solid:active {
+	box-shadow:inset 0 1px 2px color-mix(in srgb,var(--sb-color-black) 30%,transparent);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .btn .bi {
+	display:inline-block;
+	vertical-align:-2px;
+	margin-right:var(--sb-space-1-5);
+}
+#sb-settings:where([data-plugin=reviews],[data-plugin=youtube],[data-plugin=feed-analytics]) .badge {
+	display:inline-flex;
+	align-items:center;
+	font-size:var(--sb-font-size-2xs);
+	font-weight:var(--sb-font-weight-semibold);
+	line-height:1;
+	padding:var(--sb-space-1) var(--sb-space-2);
+	border-radius:var(--sb-radius-base);
+	vertical-align:1px;
+	margin-left:var(--sb-space-2);
+}
+#sb-settings[data-plugin=feed-analytics] .badge {
+	background:var(--sb-color-gray-100);
+	color:var(--sb-color-gray-700);
+	margin-left:0;
+}
+#sb-settings[data-plugin=feed-analytics] .badge.on {
+	background:var(--sb-color-emerald-100);
+	color:var(--sb-color-emerald-800);
+}
+#sb-settings[data-plugin=feed-analytics] .renews {
+	display:block;
+	margin-top:var(--sb-space-1);
+	font-size:var(--sb-font-size-xs);
+}
+#sb-settings:where([data-plugin=reviews]) .badge.elite {
+	background:var(--sb-color-wp-light-blue-100);
+	color:var(--sb-color-wp-light-blue-700);
+}
+#sb-settings:where([data-plugin=reviews])[data-plan=free] [data-plan=elite] {
+	display:none;
+}
+#sb-settings:where([data-plugin=youtube]) .badge.rec {
+	background:var(--sb-color-emerald-100);
+	color:var(--sb-color-emerald-800);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .igroup {
+	display:inline-flex;
+	align-items:stretch;
+	background:var(--sb-color-bg-surface);
+	border:1px solid var(--sb-color-border-default);
+	border-radius:var(--sb-radius-md);
+	box-shadow:var(--sb-shadow-sm);
+	overflow:hidden;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .igroup:focus-within {
+	border-color:var(--sb-color-focus-ring);
+	box-shadow:0 0 0 2px var(--sb-color-wp-light-blue-100),var(--sb-shadow-sm);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .igroup .pre {
+	display:flex;
+	align-items:center;
+	padding:0 var(--sb-space-2-5);
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-medium);
+	color:var(--sb-color-fg-subtle);
+	background:var(--sb-color-gray-50);
+	border-right:1px solid var(--sb-color-border-subtle);
+}
+#sb-settings:where([data-plugin=x]) .igroup select {
+	border:0;
+	box-shadow:none;
+	border-radius:0;
+}
+#sb-settings:where([data-plugin=facebook]) .igroup input,
+#sb-settings:where([data-plugin=facebook]) .ctl.sched .igroup input {
+	width:72px;
+	border:0;
+	box-shadow:none;
+	border-radius:0;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=x]) .igroup input:focus {
+	box-shadow:none;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=youtube]) .igroup select,
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=youtube]) .sched .igroup select {
+	border:0;
+	box-shadow:none;
+	border-radius:0;
+	min-width:64px;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .igroup select:focus {
+	box-shadow:none;
+}
+#sb-settings:where([data-plugin=x]) .igroup input {
+	width:72px;
+	border:0;
+	box-shadow:none;
+	border-radius:0;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .sched select {
+	min-width:104px;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .sched select.ampm {
+	min-width:76px;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .sched .timeset {
+	display:none;
+	align-items:center;
+	gap:var(--sb-space-3);
+}
+#sb-settings:where([data-plugin=x]) .sched.hastime .timeset,
+#sb-settings:where([data-plugin=x]) .row.hastime .sched .timeset {
+	display:flex;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=youtube]) .sched.hastime .timeset {
+	display:flex;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=x],[data-plugin=youtube]) .desc .nextcheck {
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-1-5);
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-emerald-700);
+	margin-top:var(--sb-space-1);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .desc .nextcheck .ci {
+	width:14px;
+	height:14px;
+	flex:none;
+}
+#sb-settings .lockwhy:not([hidden]) { /* why a locked switch is on (settings.js lockWhy) */
+	display:block;
+	margin-top:var(--sb-space-1);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-gray-700);
+}
+#sb-settings .desc .desclinks {
+	display:block;
+	margin-top:var(--sb-space-2);
+}
+#sb-settings .desc .doclink {
+	color:inherit;
+	text-decoration:underline;
+	text-underline-offset:2px;
+	text-decoration-color:var(--sb-color-gray-300);
+}
+#sb-settings .desc .doclink:hover {
+	color:var(--sb-color-fg-default);
+	text-decoration-color:currentColor;
+}
+#sb-settings .desc .doclink .ci {
+	width:12px;
+	height:12px;
+	vertical-align:-2px;
+}
+#sb-settings:where([data-plugin=youtube]) .desc .doclink.nl {
+	display:table;
+	margin-top:var(--sb-space-1);
+}
+#sb-settings:where([data-plugin=x]) .row .rowstatus {
+	grid-column:1 / -1;
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-1-5);
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-fg-subtle);
+	margin-top:var(--sb-space-2);
+}
+#sb-settings:where([data-plugin=x]) .row .rowstatus .ci {
+	width:14px;
+	height:14px;
+	flex:none;
+}
+#sb-settings .license .lstate {
+	display:none;
+}
+#sb-settings .license .lstate.on {
+	display:block;
+}
+#sb-settings .license .status {
+	font-size:var(--sb-font-size-sm);
+	font-weight:var(--sb-font-weight-normal);
+	margin:0 0 var(--sb-space-0-5);
+}
+#sb-settings .license .status b {
+	font-weight:var(--sb-font-weight-semibold);
+}
+#sb-settings:where([data-plugin=x]) .license .status + .keyrow {
+	margin-top:var(--sb-space-3);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .license .plan {
+	font-size:var(--sb-font-size-sm);
+	color:var(--sb-color-fg-default);
+	margin:var(--sb-space-1) 0 var(--sb-space-4);
+	line-height:1.5;
+}
+#sb-settings:where([data-plugin=facebook]) .license .lstate[data-ls=active],
+#sb-settings:where([data-plugin=facebook]) .license .lstate[data-ls=lite] {
+	margin:calc(-1*var(--sb-space-4)) calc(-1*var(--sb-row-x));
+}
+#sb-settings:where([data-plugin=facebook]) .license .lstate[data-ls=active] .status {
+	margin-bottom:var(--sb-space-3);
+}
+#sb-settings:where([data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .license .lstate[data-ls=active],
+#sb-settings:where([data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .license .lstate[data-ls=lite],
+#sb-settings:where([data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .license .lstate[data-ls=expired] {
+	margin:calc(-1*var(--sb-space-4)) calc(-1*var(--sb-row-x));
+}
+#sb-settings:where([data-plugin=tiktok]) .lrow {
+	padding:var(--sb-space-4) var(--sb-space-6);
+}
+#sb-settings:where([data-plugin=tiktok]) .lrow + .lrow {
+	border-top:1px solid var(--sb-color-border-subtle);
+}
+#sb-settings:where([data-plugin=tiktok]) .acthint {
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-fg-subtle);
+	margin:0 0 var(--sb-space-3);
+}
+#sb-settings:where([data-plugin=instagram],[data-plugin=reviews]) .license .lstate[data-ls=active] .plan {
+	margin-bottom:var(--sb-space-4);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .license .lrow {
+	padding:var(--sb-space-4) var(--sb-space-6);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .license .lrow + .lrow {
+	border-top:1px solid var(--sb-color-border-subtle);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .license .acthint {
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-fg-subtle);
+	margin:0 0 var(--sb-space-3);
+}
+#sb-settings .license .keyrow {
+	display:flex;
+	gap:var(--sb-space-3);
+}
+#sb-settings .license .keywrap {
+	position:relative;
+	flex:1;
+}
+#sb-settings .license .keywrap input {
+	width:100%;
+	padding-inline-end:var(--sb-space-10); /* the check mark side, mirrored in RTL */
+	letter-spacing:.15em;
+}
+#sb-settings .license .keywrap input::placeholder {
+	letter-spacing:normal;
+}
+#sb-settings .license .keywrap:not(:has(.check)) input {
+	padding-inline-end:var(--sb-space-3); /* no check mark to make room for */
+}
+#sb-settings .license .keywrap .check {
+	position:absolute;
+	inset-inline-end:10px;
+	top:50%;
+	transform:translateY(-50%);
+	width:18px;
+	height:18px;
+	border-radius:50%;
+	background:var(--sb-color-emerald-500);
+	color:var(--sb-color-white);
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-size:var(--sb-font-size-2xs);
+	font-weight:var(--sb-font-weight-bold);
+}
+#sb-settings:where([data-plugin=instagram],[data-plugin=reviews],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .license .keywrap .check.bad {
+	background:var(--sb-color-red-500);
+}
+#sb-settings .license .lstate[data-ls=active] .keywrap input {
+	border-color:var(--sb-color-emerald-500);
+}
+#sb-settings .license .lstate[data-ls=expired] .keywrap input {
+	border-color:var(--sb-color-red-400);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .license .err {
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-red-500);
+	margin:var(--sb-space-2) 0 0;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=social-wall],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .license .err a {
+	color:inherit;
+}
+#sb-settings .license .meta {
+	display:flex;
+	gap:var(--sb-space-5);
+	margin-top:var(--sb-space-3);
+	font-size:var(--sb-font-size-xs);
+}
+#sb-settings .license a {
+	color:var(--sb-color-link-default);
+}
+#sb-settings .license .meta a {
+	color:var(--sb-color-fg-subtle);
+	text-decoration:none;
+}
+#sb-settings .license .meta a:hover {
+	color:var(--sb-color-fg-default);
+	text-decoration:underline;
+}
+#sb-settings .license .meta a.up {
+	color:var(--sb-color-link-default);
+	font-weight:var(--sb-font-weight-semibold);
+}
+#sb-settings .license .meta a.up:hover {
+	color:var(--sb-color-link-default);
+	text-decoration:underline;
+}
+#sb-settings:where([data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x]) .st {
+	display:inline-flex;
+	align-items:center;
+	gap:var(--sb-space-1-5);
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-fg-default);
+	white-space:nowrap;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .tblwrap {
+	overflow-x:auto;
+}
+/* At every width: contains the absolutely placed .sb-sr labels in the last column, so a scrolled table cannot widen the page. */
+#sb-settings .tblwrap {
+	position:relative;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .av {
+	border-radius:50%;
+	flex:none;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-weight:var(--sb-font-weight-bold);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .av.g1 {
+	background:var(--sb-color-wp-light-blue-100);
+	color:var(--sb-color-wp-light-blue-700);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .av.g2 {
+	background:var(--sb-color-peach-100);
+	color:var(--sb-color-peach-700);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .av.g3 {
+	background:var(--sb-color-emerald-100);
+	color:var(--sb-color-emerald-700);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .av.g4 {
+	background:var(--sb-color-yellow-100);
+	color:var(--sb-color-yellow-700);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .av.g5 {
+	background:var(--sb-color-gray-100);
+	color:var(--sb-color-gray-700);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .iconbtn {
+	width:29px;
+	height:29px;
+	border:1px solid color-mix(in srgb,var(--sb-color-black) 10%,transparent);
+	background:var(--sb-color-gray-50);
+	border-radius:var(--sb-radius-md);
+	cursor:pointer;
+	color:var(--sb-color-gray-600);
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	flex:none;
+	box-shadow:var(--sb-shadow-base),inset 0 1px 0 var(--sb-color-white);
+	transition:all 150ms var(--sb-ease-out);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .iconbtn:hover {
+	transform:scale(1.02);
+	background:var(--sb-color-gray-100);
+	color:var(--sb-color-fg-default);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .iconbtn:active {
+	transform:scale(.98);
+	box-shadow:inset 0 1px 2px color-mix(in srgb,var(--sb-color-black) 5%,transparent);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=x],[data-plugin=youtube]) .iconbtn:focus-visible {
+	outline:4px solid color-mix(in srgb,var(--sb-color-wp-blue-300) 40%,transparent);
+	outline-offset:0;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .iconbtn.del:hover {
+	color:var(--sb-color-red-600);
+	background:var(--sb-color-red-50);
+	border-color:var(--sb-color-red-200);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .srcgrid {
+	display:grid;
+	grid-template-columns:repeat(2,minmax(0,1fr));
+	gap:var(--sb-space-3);
+	padding:var(--sb-space-4) var(--sb-row-x) var(--sb-space-5); /* the card row inset, 16px at 600 and below */
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .srcadd {
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	gap:var(--sb-space-1-5);
+	min-height:67.5px; /* a source card's height (12px padding, name and type lines, 1px border) */
+	align-self:start; /* never stretched by a taller card beside it (long name, error line) */
+	border:1.5px dashed var(--sb-color-gray-300);
+	border-radius:var(--sb-radius-md);
+	background:var(--sb-color-gray-50);
+	color:var(--sb-color-wp-blue-700);
+	font:inherit;
+	font-size:var(--sb-font-size-sm);
+	font-weight:var(--sb-font-weight-semibold);
+	cursor:pointer;
+	transition:background var(--sb-duration-150) var(--sb-ease-out),border-color var(--sb-duration-150) var(--sb-ease-out);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .srcadd:hover {
+	background:var(--sb-color-wp-light-blue-50);
+	border-color:var(--sb-color-wp-light-blue-300);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .srcadd:focus-visible {
+	outline:4px solid color-mix(in srgb,var(--sb-color-wp-blue-300) 40%,transparent);
+	outline-offset:0;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .srccard {
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-3);
+	min-width:0;
+	padding:var(--sb-space-3) var(--sb-space-3) var(--sb-space-3) var(--sb-space-3-5);
+	border:1px solid var(--sb-color-border-subtle);
+	border-radius:var(--sb-radius-md);
+	background:var(--sb-color-bg-surface);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .srccard .av {
+	width:36px;
+	height:36px;
+	font-size:var(--sb-font-size-xs);
+	display:flex;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .srccard .tx {
+	flex:1;
+	min-width:0;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .srccard .tx b {
+	display:block;
+	font-size:var(--sb-font-size-sm);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-fg-default);
+	white-space:nowrap;
+	overflow:hidden;
+	text-overflow:ellipsis;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .srccard .tx span {
+	display:block;
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-fg-subtle);
+	margin-top:var(--sb-space-px);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=instagram],[data-plugin=reviews],[data-plugin=tiktok],[data-plugin=youtube]) .srccard .acts {
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-1-5);
+	flex:none;
+}
+@media (max-width:720px) {
+	#sb-settings .srcgrid {
+		grid-template-columns:1fr;
+	}
+}
+/* Reflow down to 320px (WCAG 1.4.10): rows stack, controls wrap, tabs scroll inside their bar. */
+@media (max-width:600px) {
+	#sb-settings {
+		padding:0 var(--sb-space-4) var(--sb-space-8);
+	}
+	#sb-settings .license .keyrow,
+	#sb-settings .license .meta {
+		flex-wrap:wrap;
+	}
+	#sb-settings .license .keywrap {
+		flex:1 1 14rem; /* the key field takes the row and the button wraps below, so the placeholder fits */
+	}
+	#sb-settings .license .meta {
+		row-gap:var(--sb-space-2);
+	}
+	#sb-settings .license .lrow,
+	#sb-settings .license .lstate {
+		min-width:0;
+	}
+	#sb-settings .section-header {
+		flex-wrap:wrap;
+		gap:var(--sb-space-3);
+	}
+	/* One 16px inset for every card part (head, rows, license rows, AI hero), no stair-step. */
+	#sb-settings .row,
+	#sb-settings .sechead,
+	#sb-settings .license .lrow {
+		padding-left:var(--sb-space-4);
+		padding-right:var(--sb-space-4);
+	}
+	#sb-settings {
+		--sb-row-x:var(--sb-space-4);
+	}
+	#sb-settings .row {
+		grid-template-columns:minmax(0,1fr);
+	}
+	#sb-settings .row .ctl {
+		grid-column:1;
+		grid-row:auto;
+		justify-self:start;
+		flex-wrap:wrap;
+		max-width:100%;
+		margin-top:var(--sb-space-2);
+	}
+	#sb-settings .row .ctl select,
+	#sb-settings .row .ctl input:not([type=checkbox]):not([type=radio]) {
+		max-width:100%;
+	}
+	#sb-settings .tblwrap {
+		overflow-x:auto;
+	}
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .secfoot {
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-1-5);
+	border-top:1px solid var(--sb-color-border-subtle);
+	padding:var(--sb-space-2-5) var(--sb-space-6);
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-fg-subtle);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .secfoot .linkbtn {
+	font:inherit;
+	font-size:var(--sb-font-size-xs);
+	background:none;
+	border:0;
+	padding:0;
+	cursor:pointer;
+	color:var(--sb-color-link-default);
+	font-weight:var(--sb-font-weight-medium);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .secfoot .linkbtn:hover {
+	text-decoration:underline;
+	color:var(--sb-color-link-hover);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .secfoot.center {
+	justify-content:center;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .secfoot .linkbtn svg {
+	vertical-align:-3px;
+	margin-left:var(--sb-space-1-5);
+	transition:transform var(--sb-duration-150) var(--sb-ease-out);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .seccard.transopen .transtoggle svg {
+	transform:rotate(180deg);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans {
+	width:100%;
+	border-collapse:collapse;
+	font-size:var(--sb-font-size-xs);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans th {
+	text-align:left;
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-fg-default);
+	background:var(--sb-color-gray-50);
+	border-bottom:1px solid var(--sb-color-border-subtle);
+	padding:var(--sb-space-2-5) var(--sb-space-4);
+	white-space:nowrap;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans td {
+	padding:var(--sb-space-2-5) var(--sb-space-4);
+	border-bottom:1px solid var(--sb-color-border-subtle);
+	vertical-align:middle;
+	white-space:nowrap;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans td:first-child,
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans th:first-child {
+	padding-left:var(--sb-space-6);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans td:last-child,
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans th:last-child {
+	padding-right:var(--sb-space-6);
+	text-align:right;
+	width:1%;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans tr.tgroup td {
+	padding:var(--sb-space-5) var(--sb-space-4) var(--sb-space-2) var(--sb-space-6);
+	font-size:var(--sb-font-size-sm);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-fg-default);
+	text-align:left;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .tkey b {
+	display:block;
+	font-weight:var(--sb-font-weight-semibold);
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-fg-default);
+	max-width:34ch;
+	overflow:hidden;
+	text-overflow:ellipsis;
+}
+#sb-settings:where([data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .tkey span {
+	display:block;
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-fg-subtle);
+}
+#sb-settings:where([data-plugin=facebook]) .tkey > span {
+	display:block;
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-fg-subtle);
+}
+/* The hint under a string wraps: a long one (Facebook's "Link text on photo posts on Lite...") made the table wider than its card. */
+#sb-settings table.trans .tkey > span {
+	white-space:normal;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans td.tin {
+	width:46%;
+	min-width:230px;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans .tin input {
+	width:100%;
+	padding:var(--sb-space-1-5) var(--sb-space-2-5);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x]) .tpair {
+	display:flex;
+	gap:var(--sb-space-2);
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x]) .tpair input {
+	flex:1;
+	min-width:0;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans .iconbtn.reset {
+	color:var(--sb-color-gray-800);
+	visibility:hidden;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) table.trans tr.ovr .reset {
+	visibility:visible;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) tbody.transmore {
+	display:none;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .seccard.transopen tbody.transmore {
+	display:table-row-group;
+}
+#sb-settings:where([data-plugin=facebook],[data-plugin=reviews],[data-plugin=x],[data-plugin=youtube]) .seccard[data-sb-card=translations] .secfoot {
+	border-top:0;
+}
+#sb-settings {
+	position:relative;
+}
+#sb-settings .aicard .aistate {
+	display:none;
+}
+#sb-settings .aicard .aistate.on {
+	display:block;
+}
+#sb-settings .aicard .aihero {
+	display:grid;
+	grid-template-columns:minmax(0,1fr) auto;
+	column-gap:var(--sb-space-8);
+	align-items:start;
+	padding:var(--sb-space-5) var(--sb-space-6);
+}
+#sb-settings .aicard .aihero .lbl {
+	display:block;
+	font-size:var(--sb-font-size-base);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-fg-default);
+	line-height:1.35;
+	letter-spacing:-.01em;
+	margin-top:var(--sb-space-4);
+}
+#sb-settings .aicard .aihero .desc {
+	display:block;
+	color:var(--sb-color-fg-subtle);
+	font-size:var(--sb-font-size-sm);
+	line-height:1.6;
+	max-width:64ch;
+	margin-top:var(--sb-space-1);
+	text-wrap:pretty;
+}
+#sb-settings .aicard .aihero .desc a {
+	color:inherit;
+}
+#sb-settings .aicard .aiapps {
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-5);
+}
+#sb-settings .aicard .app {
+	display:flex;
+	flex:none;
+	color:var(--sb-color-gray-900,#1d2327);
+}
+#sb-settings .aicard .app svg {
+	width:30px;
+	height:30px;
+}
+#sb-settings .aicard .app.claude {
+	color:#d97757;
+}
+#sb-settings .aicard .aiapps,
+#sb-settings .aicard .aihero .lbl,
+#sb-settings .aicard .aihero .desc {
+	grid-column:1;
+}
+#sb-settings .aicard .aiact {
+	grid-column:2;
+	grid-row:1 / span 3;
+	align-self:start;
+	display:flex;
+	align-items:center;
+}
+#sb-settings .aicard .aihero .err {
+	grid-column:1 / -1;
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-feedback-error-fg);
+	margin:var(--sb-space-3) 0 0;
+}
+#sb-settings .aicard .aihero .err a {
+	color:inherit;
+}
+#sb-settings .aicard .row .lbl {
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-2-5);
+}
+#sb-settings .aicard .aiwrite {
+	border-top:1px solid var(--sb-color-border-subtle);
+}
+#sb-settings .btn:disabled {
+	opacity:.7;
+	cursor:progress;
+	transform:none;
+}
+/* View only (temporary support login): Add source and the source card buttons read as off, like the other write controls. */
+#sb-settings .srcadd:disabled,
+#sb-settings .srccard button:disabled {
+	opacity:.5;
+	cursor:not-allowed;
+}
+/* Shell adaptations: semantic elements and states the static mockups do not have. */
+#sb-settings {
+	display: flow-root;
+}
+#sb-settings [hidden] {
+	display: none !important;
+}
+#sb-settings .sb-tabs button.tab {
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	font-family: inherit;
+}
+#sb-settings .sb-tabs .tab:focus-visible,
+#sb-settings [role=tabpanel]:focus-visible,
+#sb-settings a:focus-visible,
+#sb-settings .linkbtn:focus-visible,
+#sb-settings .iconbtn:focus-visible,
+#sb-settings .srcadd:focus-visible {
+	outline: 4px solid color-mix(in srgb, var(--sb-color-wp-blue-300) 40%, transparent);
+	outline-offset: 0;
+}
+#sb-settings a.upstrip,
+#sb-settings a.btn {
+	text-decoration: none;
+}
+/* Source in error: the old Manage Sources label + Reconnect, as text, not color only. */
+#sb-settings .srccard.haserr {
+	border-color: var(--sb-color-red-200);
+}
+#sb-settings .srccard .tx .srcerr {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--sb-space-1) var(--sb-space-2);
+	margin-top: var(--sb-space-1);
+}
+#sb-settings .srccard .badge.err {
+	display: inline-flex;
+	align-items: center;
+	font-size: var(--sb-font-size-2xs);
+	font-weight: var(--sb-font-weight-semibold);
+	line-height: 1;
+	padding: var(--sb-space-1) var(--sb-space-2);
+	border-radius: var(--sb-radius-base);
+	background: var(--sb-color-red-50);
+	color: var(--sb-color-red-700);
+}
+#sb-settings .srccard .srcerr a {
+	font-size: var(--sb-font-size-xs);
+	font-weight: var(--sb-font-weight-semibold);
+	color: var(--sb-color-red-700);
+}
+/* WCAG 1.4.3: the mockup's peach-700 initials on peach-100 are under 4.5:1. */
+#sb-settings .av.g2 {
+	color: var(--sb-color-peach-800);
+}
+/* WCAG 1.4.3: the mockup's red-500 error text is 3.8:1 on white. */
+#sb-settings .license .err {
+	color: var(--sb-color-red-700);
+}
+/* Read-only switches (deprecated, or locked by another setting) are not disabled; keep the mockup's frozen look. */
+#sb-settings .switch input[aria-readonly=true] {
+	opacity: 0;
+	cursor: not-allowed;
+}
+#sb-settings .switch input[aria-readonly=true] + .track {
+	opacity: .45;
+}
+/* Deprecated card selects and inputs: disabled (settings.js), gray and not-allowed. No fade: faded text fell to about 2.6:1. */
+#sb-settings .seccard.dep select:disabled,
+#sb-settings .seccard.dep input:disabled,
+#sb-settings .seccard.dep select[aria-readonly=true],
+#sb-settings .seccard.dep input[readonly] {
+	opacity: 1;
+	cursor: not-allowed;
+	background: var(--sb-color-gray-50);
+	box-shadow: none;
+	color: var(--sb-color-fg-subtle);
+}
+/* Masked secrets: show / hide toggle. */
+#sb-settings .sb-mask {
+	display: inline-flex;
+	align-items: center;
+	position: relative;
+}
+/* Show / Hide sits inside the field, so key rows keep one control column whether or not it is shown. */
+#sb-settings :is(.sb-mask, .license .keywrap) > [data-sb-unmask] {
+	position: absolute;
+	inset-inline-end: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+	padding: 2px 8px;
+	font-size: var(--sb-font-size-xs);
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--sb-color-link-default);
+}
+#sb-settings :is(.sb-mask, .license .keywrap) > [data-sb-unmask]:is(:hover, :active) {
+	transform: translateY(-50%);
+	background: transparent;
+	text-decoration: underline;
+}
+#sb-settings .ctl .sb-mask > input {
+	width: 244px; /* fixed, so showing Show / Hide inside it never resizes the field */
+}
+#sb-settings :is(.sb-mask, .license .keywrap):has(> [data-sb-unmask]:not([hidden])) > input {
+	padding-inline-end: 56px;
+}
+#sb-settings .btn:disabled {
+	opacity: .5;
+	cursor: not-allowed;
+	transform: none;
+}
+/* Field errors: red text (beats .row .desc) and a red field border. */
+#sb-settings .row .sb-err,
+#sb-settings .sb-err {
+	color: var(--sb-color-red-700);
+}
+#sb-settings :is(input,select,textarea)[aria-invalid=true],
+#sb-settings :is(input,select,textarea)[aria-invalid=true]:focus {
+	border-color: var(--sb-color-red-500);
+}
+/* Action results (settings.js report()): their own line under the controls, like the design's p.err. */
+#sb-settings .sb-actstatus {
+	grid-column: 1 / -1;
+	margin: var(--sb-space-2) 0 0;
+	font-size: var(--sb-font-size-xs);
+	line-height: 1.5;
+	color: var(--sb-color-fg-subtle);
+}
+#sb-settings .sb-actstatus.bad {
+	color: var(--sb-color-red-700);
+}
+/* Busy button (settings.js busy()): while Save, Activate or any row action waits on the server, a spinner shows
+   before its label ("spinner Activate"). The button's own icon steps aside for it; colours follow the label. */
+#sb-settings .btn[aria-busy=true],
+#sb-settings .btn[aria-busy=true]:disabled,
+#sb-settings [data-sb-license][aria-busy=true],
+#sb-settings .sb-legacy-notices :is(button,a).loading {
+	opacity: 1;
+	cursor: progress;
+}
+#sb-settings .btn[aria-busy=true] > svg {
+	display: none;
+}
+/* The plugins' notice buttons (Fix Usage, Try again) mark themselves .loading and put in a Font Awesome spinner.
+   Its font downloads on first use, so the button stayed blank for about 2 seconds: the shell ring shows instead. */
+#sb-settings .sb-legacy-notices :is(button,a).loading > .fa {
+	display: none;
+}
+#sb-settings .btn[aria-busy=true]::before,
+#sb-settings [data-sb-license][aria-busy=true]::before,
+#sb-settings .sb-legacy-notices :is(button,a).loading::before {
+	content: "";
+	display: inline-block;
+	vertical-align: -3px;
+	width: 14px;
+	height: 14px;
+	margin-inline-end: var(--sb-space-2);
+	box-sizing: border-box;
+	border: 2px solid color-mix(in srgb, currentColor 30%, transparent);
+	border-top-color: currentColor;
+	border-radius: 50%;
+	animation: sb-btn-spin .7s linear infinite;
+}
+@keyframes sb-btn-spin {
+	to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+	#sb-settings .btn[aria-busy=true]::before,
+	#sb-settings .sb-legacy-notices :is(button,a).loading::before {
+		animation-duration: 1.4s !important; /* a still ring reads as stuck: keep it turning, slower */
+		animation-iteration-count: infinite !important;
+	}
+}
+/* Toast (settings.js toast()): every result on the page, at the bottom centre of the content, clear of the help button.
+   Colours are the design's feedback pairs (tokens.css): success emerald-800 on emerald-50, error red-800 on red-50,
+   with the card radius and shadow. A manual popover (settings.js): it lives in the browser's top layer, above every
+   modal <dialog> and its backdrop, the admin bar and the plugins' own overlays, which no z-index can beat. */
+#sb-settings .sb-toast {
+	position:fixed;
+	inset:auto auto var(--sb-space-6) 50%; /* settings.js sets the content's centre as left; the popover UA inset and margin are reset */
+	margin:0;
+	overflow:visible;
+	transform:translateX(-50%);
+	z-index:99999;
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-2-5, 10px);
+	width:max-content; /* left:50% would otherwise shrink it to the space right of the centre */
+	max-width:min(480px, calc(100vw - 2 * var(--sb-space-6)));
+	box-sizing:border-box;
+	padding:var(--sb-space-2-5, 10px) var(--sb-space-3) var(--sb-space-2-5, 10px) var(--sb-space-4);
+	border:1px solid var(--sb-color-emerald-200, #a4f4cf);
+	border-radius:var(--sb-radius-lg, 8px);
+	background:var(--sb-color-feedback-success-bg, var(--sb-color-emerald-50, #ecfdf5));
+	color:var(--sb-color-feedback-success-fg, var(--sb-color-emerald-800));
+	font-size:var(--sb-font-size-sm);
+	font-weight:var(--sb-font-weight-medium, 500);
+	line-height:20px;
+	box-shadow:var(--sb-shadow-lg, 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1));
+	animation:sb-toast-in .22s var(--sb-ease-out);
+}
+#sb-settings .sb-toast[hidden] {
+	display:none;
+}
+#sb-settings .sb-toast.bad {
+	border-color:var(--sb-color-red-200);
+	background:var(--sb-color-feedback-error-bg, var(--sb-color-red-50));
+	color:var(--sb-color-feedback-error-fg, var(--sb-color-red-800));
+}
+#sb-settings .sb-toast .sb-toast-ic {
+	flex:none;
+	color:var(--sb-color-emerald-600, #009966);
+}
+#sb-settings .sb-toast.bad .sb-toast-ic {
+	color:var(--sb-color-red-700);
+}
+#sb-settings .sb-toast .sb-toast-x {
+	flex:none;
+	display:flex;
+	padding:var(--sb-space-1);
+	border:0;
+	border-radius:var(--sb-radius-sm, 4px);
+	background:none;
+	color:inherit;
+	opacity:.7;
+	cursor:pointer;
+}
+#sb-settings .sb-toast .sb-toast-x:hover {
+	background:rgb(0 0 0 / 0.06);
+	opacity:1;
+}
+#sb-settings .sb-toast.out {
+	animation:sb-toast-out .18s var(--sb-ease-out) forwards;
+}
+@keyframes sb-toast-out {
+	to { opacity:0; transform:translate(-50%, 12px) scale(.96); }
+}
+@keyframes sb-toast-in {
+	from { opacity:0; transform:translate(-50%, 16px) scale(.96); }
+}
+}
+}
+#sb-settings .section-header .hd-actions {
+	position: relative;
+}
+/* Left of Save changes, centred in the header row; the button never moves (absolute, out of the flow). */
+#sb-settings .hd-actions > .sb-actstatus {
+	position: absolute;
+	top: 50%;
+	right: calc(100% + var(--sb-space-3));
+	transform: translateY(-50%);
+	white-space: nowrap;
+	margin: 0;
+}
+.rtl #sb-settings .hd-actions > .sb-actstatus {
+	right: auto;
+	left: calc(100% + var(--sb-space-3));
+}
+@media (max-width:600px) {
+	/* No room beside the button: the line sits under the header row, which makes room for it. */
+	#sb-settings .section-header:has(.hd-actions > .sb-actstatus:not([hidden])) {
+		padding-bottom: var(--sb-space-6);
+	}
+	#sb-settings .hd-actions > .sb-actstatus {
+		top: calc(100% + var(--sb-space-1));
+		right: 0;
+		transform: none;
+	}
+}
+#sb-settings .sb-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Legacy custom code (Deprecated card): the saved CSS / JS in full, editable while the plugin still runs it. */
+#sb-settings .row.full .ctl textarea.code {
+	display: block;
+	width: 100%;
+	min-height: 88px;
+	resize: vertical;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: var(--sb-font-size-xs);
+	line-height: 1.6;
+	color: var(--sb-color-fg-default);
+	background: var(--sb-color-bg-surface);
+	border: 1px solid var(--sb-color-border-default);
+	border-radius: var(--sb-radius-md);
+	padding: var(--sb-space-2) var(--sb-space-3);
+	box-sizing: border-box;
+}
+#sb-settings .row.full .ctl textarea.code[readonly] {
+	background: var(--sb-color-gray-50);
+	color: var(--sb-color-fg-subtle);
+}
+#sb-settings .row.full .ctl textarea.code ~ .btn {
+	margin-top: var(--sb-space-2);
+}
+
+/* Key rows (a masked or posted key field with its buttons: YouTube and Reviews API keys, X Site Key and app keys).
+   Beside the label they need about 440px, which squeezed the label and help into a narrow column (title on two lines,
+   Remove on the card edge) whenever the card is under about 800px: up to 1071px wide, and 1201 to 1399px where the
+   upsell rail takes 300px. There the field and buttons drop under the help, the field filling the line. */
+@media (max-width:1071px), (min-width:1201px) and (max-width:1399px) {
+	#sb-settings .row:has(> .ctl > .sb-mask, > .ctl > input[data-sb-param]) {
+		grid-template-columns:minmax(0,1fr);
+	}
+	#sb-settings .row .ctl:has(> .sb-mask, > input[data-sb-param]) {
+		grid-column:1;
+		grid-row:auto;
+		justify-self:stretch;
+		flex-wrap:wrap;
+		max-width:36rem;
+		margin-top:var(--sb-space-3);
+	}
+	#sb-settings .row .ctl > :is(.sb-mask, input[data-sb-param]) {
+		flex:1 1 14rem;
+		min-width:0;
+	}
+	#sb-settings .row .ctl > .sb-mask > input {
+		flex:1;
+		width:auto;
+		min-width:0;
+	}
+}
+
+/* Room under the last card for the floating help button (40px + 16px offset, help-widget.css) plus 40px, so every
+   control can be scrolled clear of it and the page end is never under it. */
+@media (max-width:782px) {
+	#sb-settings {
+		padding-bottom:96px;
+	}
+}
+
+/* After the AI card and translations rules so they win: one 16px inset like the other card parts, the AI action drops
+   under the copy, translations stack. */
+@media (max-width:600px) {
+	/* Translations: each string stacks, label over its field and reset, so no column hides off-screen. */
+	#sb-settings table.trans,
+	#sb-settings table.trans tbody {
+		display:block;
+	}
+	#sb-settings .seccard:not(.transopen) table.trans tbody.transmore,
+	#sb-settings table.trans thead {
+		display:none;
+	}
+	#sb-settings .seccard.transopen table.trans tbody.transmore {
+		display:block;
+	}
+	#sb-settings table.trans tr {
+		display:grid;
+		grid-template-columns:minmax(0,1fr) auto;
+		align-items:center;
+		column-gap:var(--sb-space-2);
+		padding:var(--sb-space-2-5) var(--sb-space-4);
+		border-bottom:1px solid var(--sb-color-border-subtle);
+	}
+	#sb-settings table.trans tr > td,
+	#sb-settings table.trans tr > td:first-child,
+	#sb-settings table.trans tr > td:last-child,
+	#sb-settings table.trans tr.tgroup td {
+		display:block;
+		width:auto;
+		min-width:0;
+		padding:0;
+		border:0;
+		white-space:normal;
+	}
+	#sb-settings table.trans tr > td:first-child {
+		grid-column:1 / -1;
+		padding-bottom:var(--sb-space-1-5);
+	}
+	#sb-settings table.trans tr.tgroup {
+		padding-top:var(--sb-space-5);
+		border-bottom:0;
+	}
+	#sb-settings table.trans .tkey b {
+		max-width:none;
+	}
+	#sb-settings table.trans td.tin {
+		width:auto;
+		min-width:0;
+	}
+	#sb-settings .aicard .aihero {
+		grid-template-columns:minmax(0,1fr);
+		padding-left:var(--sb-space-4);
+		padding-right:var(--sb-space-4);
+	}
+	#sb-settings .aicard .aiact {
+		grid-column:1;
+		grid-row:auto;
+		justify-self:start;
+		margin-top:var(--sb-space-3);
+	}
+	/* Key rows: with two buttons (YouTube Update + Remove, X Connect + Refresh) the field takes its own line and the
+	   buttons go under it, so the field is never squeezed to a few characters. One button stays beside the field. */
+	#sb-settings .row .ctl:has(> .sb-mask, > input[data-sb-param]):has(> .btn ~ .btn) > :is(.sb-mask, input[data-sb-param]) {
+		flex-basis:100%;
+	}
+	/* Install WPConsent / WPCode callouts: the button drops under the copy. */
+	#sb-settings .row.xsell {
+		grid-template-columns:auto minmax(0,1fr);
+	}
+	#sb-settings .row.xsell .ctl {
+		grid-column:2;
+		grid-row:auto;
+	}
+}
+
+/* Confirm dialog (settings.js ask()): shared card look, danger action on the right. */
+#sb-settings dialog.sb-confirm {
+	max-width:min(420px, calc(100vw - 32px));
+	padding:var(--sb-space-6);
+	border:0;
+	border-radius:var(--sb-radius-lg, 8px);
+	background:var(--sb-color-bg-surface);
+	color:var(--sb-color-fg-default);
+	box-shadow:0 10px 30px rgb(0 0 0 / .18);
+}
+#sb-settings dialog.sb-confirm .sb-confirm-x {
+	position:absolute;
+	top:var(--sb-space-2);
+	right:var(--sb-space-2);
+	width:28px;
+	height:28px;
+	padding:0;
+	border:0;
+	border-radius:var(--sb-radius-md, 6px);
+	background:none;
+	color:var(--sb-color-fg-subtle);
+	font-size:20px;
+	line-height:1;
+	cursor:pointer;
+}
+#sb-settings dialog.sb-confirm .sb-confirm-x:hover {
+	background:var(--sb-color-gray-50);
+	color:var(--sb-color-fg-default);
+}
+.rtl #sb-settings dialog.sb-confirm .sb-confirm-x {
+	right:auto;
+	left:var(--sb-space-2);
+}
+#sb-settings dialog.sb-confirm::backdrop {
+	background:rgb(0 0 0 / .4);
+}
+/* Open and close, the deactivation modal's feel (fade 0.2s ease-in-out, scale .95 to 1 in 0.2s ease-out); the close plays out before display:none. Browsers without @starting-style show it instantly. */
+#sb-settings dialog.sb-confirm {
+	opacity:0;
+	transform:scale(.95);
+	transition:opacity .2s ease-in-out, transform .2s ease-out, overlay .2s allow-discrete, display .2s allow-discrete;
+}
+#sb-settings dialog.sb-confirm[open] {
+	opacity:1;
+	transform:scale(1);
+}
+#sb-settings dialog.sb-confirm::backdrop {
+	opacity:0;
+	transition:opacity .2s ease-in-out, overlay .2s allow-discrete, display .2s allow-discrete;
+}
+#sb-settings dialog.sb-confirm[open]::backdrop {
+	opacity:1;
+}
+@starting-style {
+	#sb-settings dialog.sb-confirm[open] { opacity:0; transform:scale(.95); }
+	#sb-settings dialog.sb-confirm[open]::backdrop { opacity:0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	#sb-settings dialog.sb-confirm,
+	#sb-settings dialog.sb-confirm::backdrop { transition:none; }
+}
+/* Every dialog: a long unbroken name (source, feed, account) wraps inside the dialog instead of running past its edge. Inherited by all text inside. */
+#sb-settings dialog {
+	overflow-wrap:anywhere;
+}
+#sb-settings dialog.sb-confirm p {
+	margin:0 0 var(--sb-space-5);
+	padding-inline-end:var(--sb-space-6); /* clear of the close button */
+	font-size:var(--sb-font-size-sm);
+	line-height:1.6;
+}
+/* Wait dialog (Add source): spinner and one line, centred, no close button. After the confirm rules so its spacing wins. */
+#sb-settings dialog.sb-wait {
+	padding:var(--sb-space-5) var(--sb-space-6);
+	animation:sb-wait-in .16s var(--sb-ease-out);
+}
+#sb-settings dialog.sb-wait:focus {
+	outline:0; /* nothing to act on in it; the text is announced through aria-live */
+}
+#sb-settings dialog.sb-wait p {
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-3);
+	margin:0;
+	padding:0;
+	font-size:var(--sb-font-size-sm);
+	font-weight:var(--sb-font-weight-medium, 500);
+	line-height:20px;
+	white-space:nowrap;
+}
+#sb-settings dialog.sb-wait p::before {
+	content:"";
+	flex:none;
+	width:18px;
+	height:18px;
+	border:2px solid var(--sb-color-border-subtle);
+	border-top-color:var(--sb-blue);
+	border-radius:50%;
+	animation:sb-spin .7s linear infinite;
+}
+@keyframes sb-spin {
+	to { transform:rotate(360deg); }
+}
+@keyframes sb-wait-in {
+	from { opacity:0; transform:translateY(4px) scale(.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+	#sb-settings dialog.sb-wait p::before {
+		animation-duration:1.4s !important; /* a still ring reads as stuck: keep it turning, slower */
+		animation-iteration-count:infinite !important;
+	}
+}
+#sb-settings dialog.sb-confirm .sb-confirm-act {
+	display:flex;
+	justify-content:flex-end;
+	gap:var(--sb-space-2);
+}
+#sb-settings .btn.primary.danger {
+	background:var(--sb-color-red-700, #c10007);
+	border-color:var(--sb-color-red-700, #c10007);
+}
+
+/* wp-admin gives fields min-height:40px; the design's controls are 39px (8px padding, 21px line, 1px border), translation fields 35px. */
+#sb-settings :is(select, input:not([type=checkbox]):not([type=radio])) {
+	min-height:0;
+}
+
+/* Every inline icon has width/height attributes (icons.php); these keep any icon at its size wherever it lands. */
+#sb-settings svg.ci {
+	width:14px;
+	height:14px;
+	flex:none;
+	vertical-align:-2px;
+}
+#sb-settings svg:not([width]) {
+	width:1em;
+	height:1em;
+}
+
+/* Why a source fails, under its error badge (Sources::cause()). */
+#sb-settings .srccard .srccause {
+	display:block;
+	margin-top:var(--sb-space-1);
+	font-size:var(--sb-font-size-xs);
+	line-height:1.4;
+	color:var(--sb-color-red-700);
+	white-space:normal;
+}
+
+/* Every link inside help text (Data sharing, GDPR, guides) uses the one doc link style; buttons keep theirs.
+   A link keeps its icon or separator on its line. */
+#sb-settings .row .desc a:not(.doclink):not(.btn):not(.button):not([role=button]) {
+	color:inherit;
+	text-decoration:underline;
+	text-underline-offset:2px;
+	text-decoration-color:var(--sb-color-gray-300);
+	white-space:nowrap;
+}
+#sb-settings .row .desc a:not(.doclink):not(.btn):not(.button):not([role=button]):hover {
+	color:var(--sb-color-fg-default);
+	text-decoration-color:currentColor;
+}
+#sb-settings .desc .doclink .nw {
+	white-space:nowrap;
+}
+#sb-settings .desc .doclink .ci {
+	display:inline-block; /* a block svg would break the line before the chevron */
+}
+/* Source picture over the initials (the initials stay as the fallback when it fails to load). */
+#sb-settings .srccard .av {
+	position: relative;
+	overflow: hidden;
+}
+#sb-settings .srccard .av img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+/* Personal account picture + bio: the old settings modal, on the confirm dialog's look. */
+#sb-settings dialog.sb-personal {
+	width:min(420px, calc(100vw - 32px));
+	box-sizing:border-box;
+}
+#sb-settings dialog.sb-personal h3 {
+	margin:0 0 var(--sb-space-4);
+	font-size:var(--sb-font-size-base);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-fg-default);
+}
+#sb-settings dialog.sb-personal .fld {
+	display:flex;
+	flex-direction:column;
+	gap:var(--sb-space-1-5);
+	margin:0 0 var(--sb-space-4);
+	font-size:var(--sb-font-size-sm);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-fg-default);
+}
+#sb-settings dialog.sb-personal input[type=file],
+#sb-settings dialog.sb-personal textarea {
+	width:100%;
+	box-sizing:border-box;
+	font-size:var(--sb-font-size-sm);
+	font-weight:var(--sb-font-weight-regular, 400);
+}
+#sb-settings dialog.sb-personal textarea {
+	padding:var(--sb-space-2) var(--sb-space-3);
+	border:1px solid var(--sb-color-border-default, var(--sb-color-border-subtle));
+	border-radius:var(--sb-radius-md);
+	resize:vertical;
+}
+#sb-settings dialog.sb-personal .sb-confirm-act {
+	margin-top:var(--sb-space-5);
+}
+/* Source "Used in N feeds": a link-styled button opening the feeds list, on the confirm dialog's look. */
+#sb-settings .sb-linkbtn {
+	padding:0;
+	border:0;
+	background:none;
+	color:inherit;
+	font:inherit;
+	text-decoration:underline;
+	text-underline-offset:2px;
+	cursor:pointer;
+}
+#sb-settings .sb-linkbtn:hover {
+	color:var(--sb-color-fg-default);
+}
+#sb-settings dialog.sb-usedin {
+	width:min(640px, calc(100vw - 32px));
+	max-width:none;
+	box-sizing:border-box;
+}
+#sb-settings dialog.sb-usedin h3 {
+	margin:0 0 var(--sb-space-4);
+	padding-inline-end:var(--sb-space-6);
+	font-size:var(--sb-font-size-base);
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-fg-default);
+}
+#sb-settings dialog.sb-usedin .tblwrap {
+	overflow-x:auto;
+	border:1px solid var(--sb-color-border-subtle);
+	border-radius:var(--sb-radius-md);
+}
+#sb-settings dialog.sb-usedin table {
+	width:100%;
+	border-collapse:collapse;
+	font-size:var(--sb-font-size-xs);
+}
+#sb-settings dialog.sb-usedin th,
+#sb-settings dialog.sb-usedin td {
+	padding:var(--sb-space-2-5) var(--sb-space-4);
+	border-bottom:1px solid var(--sb-color-border-subtle);
+	text-align:start;
+	vertical-align:middle;
+	white-space:nowrap;
+}
+#sb-settings dialog.sb-usedin th {
+	font-weight:var(--sb-font-weight-semibold);
+	background:var(--sb-color-gray-50);
+}
+#sb-settings dialog.sb-usedin tr:last-child td {
+	border-bottom:0;
+}
+#sb-settings dialog.sb-usedin .sb-sc {
+	display:inline-flex;
+	align-items:center;
+	gap:var(--sb-space-2);
+}
+#sb-settings dialog.sb-usedin .sb-confirm-act {
+	margin-top:var(--sb-space-5);
+}
+/* The gear's source details (old Manage Sources: ID + copy): the "Used in" modal, with the card's picture and lines as its title. */
+#sb-settings dialog.sb-srcinfo h3 {
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-3);
+}
+#sb-settings dialog.sb-srcinfo .av {
+	position:relative;
+	overflow:hidden;
+	width:36px;
+	height:36px;
+	font-size:var(--sb-font-size-xs);
+}
+#sb-settings dialog.sb-srcinfo .av img {
+	position:absolute;
+	inset:0;
+	width:100%;
+	height:100%;
+	object-fit:cover;
+}
+#sb-settings dialog.sb-srcinfo .tx {
+	min-width:0;
+}
+#sb-settings dialog.sb-srcinfo .tx b {
+	display:block;
+	overflow-wrap:anywhere;
+}
+#sb-settings dialog.sb-srcinfo .tx span {
+	display:block;
+	margin-top:var(--sb-space-px);
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-regular, 400);
+	color:var(--sb-color-fg-subtle);
+}
+#sb-settings dialog.sb-srcinfo .sb-srcid {
+	display:flex;
+	flex-wrap:wrap;
+	align-items:center;
+	gap:var(--sb-space-2);
+	margin:0;
+	padding:var(--sb-space-2-5) var(--sb-space-4);
+	border:1px solid var(--sb-color-border-subtle);
+	border-radius:var(--sb-radius-md);
+	font-size:var(--sb-font-size-xs);
+}
+#sb-settings dialog.sb-srcinfo .sb-srcid strong {
+	font-weight:var(--sb-font-weight-semibold);
+	color:var(--sb-color-fg-subtle);
+}
+#sb-settings dialog.sb-srcinfo .sb-srcid code {
+	flex:1 1 0;
+	min-width:0;
+	padding:0;
+	background:none;
+	font-size:var(--sb-font-size-xs);
+	overflow-wrap:anywhere;
+}
+#sb-settings dialog.sb-srcinfo .srcerr {
+	display:block;
+	margin-top:var(--sb-space-3);
+	font-size:var(--sb-font-size-xs);
+}
+@media (max-width:600px) {
+	#sb-settings dialog.sb-usedin th,
+	#sb-settings dialog.sb-usedin td {
+		padding:var(--sb-space-2) var(--sb-space-3);
+		white-space:normal;
+	}
+	#sb-settings dialog.sb-usedin .sb-sc {
+		flex-wrap:wrap;
+	}
+	#sb-settings dialog.sb-usedin code {
+		word-break:break-all;
+	}
+}
+/* Instagram's notice button forces its own blue with !important. */
+#sb-settings .sb-legacy-notices .sbi-notice-btn.sbi-btn-blue {
+	text-shadow:0 1px 0 color-mix(in srgb,var(--sb-color-black) 15%,transparent);
+	color:var(--sb-color-white) !important;
+	background:var(--sb-color-wp-blue-500) !important;
+	border-color:var(--sb-color-wp-blue-500);
+	box-shadow:0 1px 3px 0 color-mix(in srgb,var(--sb-color-wp-blue-800) 30%,transparent), 0 1px 2px -1px color-mix(in srgb,var(--sb-color-wp-blue-800) 30%,transparent), inset 0 1px 0 color-mix(in srgb,var(--sb-color-white) 20%,transparent);
+}
+#sb-settings .sb-legacy-notices .sbi-notice-btn.sbi-btn-blue:hover {
+	background:var(--sb-color-wp-blue-600) !important;
+	border-color:var(--sb-color-wp-blue-600);
+}
+/* Fix Usage done (Instagram, Facebook): the plugin removes the button and adds its success line under the warning. The notice turns
+   into a success notice instead (the toast's feedback pair and check icon), and the warning steps aside. */
+#sb-settings .sb-legacy-notices > :has(> * > :is(.sbi-error-directions,.license-action-btns):empty + div) {
+	border-top-color:var(--sb-color-emerald-500);
+}
+#sb-settings .sb-legacy-notices > :has(> * > :is(.sbi-error-directions,.license-action-btns):empty + div) :is(.sb-notice-title,:is(.sbi-notice-body,.cff-notice-body) > :is(p,br),.sb-notice-icon > :is(img,svg)) {
+	display:none;
+}
+#sb-settings .sb-legacy-notices > :has(> * > :is(.sbi-error-directions,.license-action-btns):empty + div) .sb-notice-icon::before {
+	content:"";
+	display:block;
+	width:20px;
+	height:20px;
+	background:var(--sb-color-emerald-600, #009966);
+	-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-1.2 11.4L5.4 10l1.2-1.2 2.2 2.2 4.6-4.6 1.2 1.2-5.8 5.8z'/%3E%3C/svg%3E") center/contain no-repeat;
+	mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm-1.2 11.4L5.4 10l1.2-1.2 2.2 2.2 4.6-4.6 1.2 1.2-5.8 5.8z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#sb-settings .sb-legacy-notices :is(.sbi-error-directions,.license-action-btns):empty + div {
+	margin:0 !important; /* the plugin's inline 10px */
+	font-size:var(--sb-font-size-base);
+	font-weight:var(--sb-font-weight-semibold);
+	line-height:1.5;
+	color:var(--sb-color-feedback-success-fg, var(--sb-color-emerald-800));
+}
+/* Review notices: the plugins space their buttons with margins and force their orange with !important. */
+#sb-settings .sb-legacy-notices > [id$="-notifications"] :is(.buttons,[class*="-btns"]) > :is(a,button) {
+	height:auto;
+	margin:0 !important;
+}
+/* Reviews-style step 1 keeps its Yes / No beside the title. */
+#sb-settings .sb-legacy-notices > [id$="-notifications"] [class*="-btns"] {
+	display:inline-flex;
+	gap:var(--sb-space-2);
+}
+#sb-settings .sb-legacy-notices > [id$="-notifications"] [class*="-btn-orange"] {
+	color:var(--sb-color-white) !important;
+	border-color:var(--sb-color-wp-blue-500) !important;
+	background:var(--sb-color-wp-blue-500) !important;
+}
+#sb-settings .sb-legacy-notices > [id$="-notifications"] [class*="-btn-orange"]:hover {
+	background:var(--sb-color-wp-blue-600) !important;
+}
+
+/* Up to 782px (WordPress's mobile admin): the tabs are a plain row that scrolls with the page, and only Save stays,
+   as a full width bar at the bottom of the screen. The page ends with room for the bar, so it never covers a row. */
+@media (max-width:782px) {
+	#sb-settings .sb-tabs.sb-tabs,
+	#sb-settings.sb-nobar .section-header {
+		position:relative;
+		top:auto;
+		padding-inline-end:0;
+		border-image:none;
+		box-shadow:none;
+	}
+	#sb-settings .section-header .hd-actions:not([hidden]) {
+		position:fixed;
+		top:auto;
+		right:0;
+		bottom:0;
+		left:0;
+		z-index:100;
+		display:flex;
+		padding:var(--sb-space-3) var(--sb-space-4) calc(var(--sb-space-3) + env(safe-area-inset-bottom, 0px));
+		background:var(--sb-color-bg-surface);
+		box-shadow:0 -1px 0 var(--sb-color-border-default), 0 -8px 16px -12px rgb(0 0 0 / 0.3);
+		transform:none;
+		animation:none;
+	}
+	/* The menu opened from the admin bar toggle sits at z-index 100 too: the bar goes under it, not over its last items. */
+	.wp-responsive-open #sb-settings .section-header .hd-actions:not([hidden]) {
+		z-index:99;
+	}
+	#sb-settings .section-header .hd-actions .btn {
+		flex:1;
+		justify-content:center;
+	}
+	#sb-settings:has(.section-header .hd-actions:not([hidden])) {
+		padding-bottom:calc(var(--sb-space-14) + 64px + env(safe-area-inset-bottom, 0px));
+	}
+	#sb-settings:has(.section-header .hd-actions:not([hidden])) .sb-toast {
+		bottom:calc(76px + env(safe-area-inset-bottom, 0px)); /* above the Save bar */
+	}
+	/* A control scrolled into view (Tab, or a click near the screen edge) stops above the bar, never under it. */
+	html:has(#sb-settings .section-header .hd-actions:not([hidden])) {
+		scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px));
+	}
+}
+
+/* Picture and bio dialog: title clear of the close X, picture preview beside a styled picker, bio count on the label line. */
+#sb-settings dialog.sb-personal h3 {
+	padding-inline-end:var(--sb-space-6);
+}
+#sb-settings dialog.sb-personal .sb-upload {
+	display:flex;
+	align-items:center;
+	gap:var(--sb-space-3);
+	font-weight:var(--sb-font-weight-regular, 400);
+}
+#sb-settings dialog.sb-personal .sb-upload .av {
+	position:relative;
+	overflow:hidden;
+	flex:none;
+	display:inline-flex;
+	align-items:center;
+	justify-content:center;
+	width:40px;
+	height:40px;
+	border-radius:50%;
+}
+#sb-settings dialog.sb-personal .sb-upload .av img {
+	position:absolute;
+	inset:0;
+	width:100%;
+	height:100%;
+	object-fit:cover;
+}
+#sb-settings dialog.sb-personal .sb-upload label.btn {
+	position:relative;
+	cursor:pointer;
+}
+#sb-settings dialog.sb-personal .sb-upload label.btn:focus-within {
+	outline:2px solid var(--sb-color-focus, var(--sb-blue));
+	outline-offset:2px;
+}
+#sb-settings dialog.sb-personal .sb-upname {
+	min-width:0;
+	overflow:hidden;
+	text-overflow:ellipsis;
+	white-space:nowrap;
+	font-size:var(--sb-font-size-xs);
+	color:var(--sb-color-fg-subtle);
+}
+#sb-settings dialog.sb-personal .sb-fldhead {
+	display:flex;
+	justify-content:space-between;
+	gap:var(--sb-space-2);
+}
+#sb-settings dialog.sb-personal .sb-count {
+	font-size:var(--sb-font-size-xs);
+	font-weight:var(--sb-font-weight-regular, 400);
+	color:var(--sb-color-fg-subtle);
+	font-variant-numeric:tabular-nums;
+}
+@media (max-width:600px) {
+	#sb-settings dialog.sb-confirm {
+		width:calc(100vw - 32px);
+		max-width:none;
+		box-sizing:border-box;
+	}
+	#sb-settings dialog.sb-confirm .sb-confirm-act {
+		flex-direction:column-reverse;
+	}
+	#sb-settings dialog.sb-confirm .sb-confirm-act .btn {
+		justify-content:center;
+	}
+}
+
+/* Floating help button: the page ends with room for it. Up to 782px the settings page hides it: the mockups have
+   none, and at phone width it covers the cards. */
+#sb-settings {
+	padding-bottom:max(var(--sb-space-14), 96px);
+}
+/* Wider, the sticky upsell rail stays flush with Save Changes, as the mockups, and scrolls inside on a short window. */
+@media (min-width:783px) {
+	body:has(#sb-help-widget-host) #sb-settings .pagegrid > .rail {
+		max-height:calc(100vh - 48px - 96px);
+		overflow-y:auto;
+	}
+}
+/* With the rail shown, the help button sits in the 56px page gutter beside it (40px button, 8px from the screen edge,
+   so 8px clear of the rail's edge), not over it: a bottom lane under the rail only held while the rail was stuck, so at
+   the top of the page the 56px button at 20px covered the rail's last 20px. Other pages keep 56px at 20px. */
+@media (min-width:1201px) {
+	body:has(#sb-settings .pagegrid > .rail) #sb-help-widget-host {
+		--sb-hw-fab-size:40px;
+		--sb-hw-end:8px;
+	}
+}
+@media (max-width:782px) {
+	body:has(#sb-settings) #sb-help-widget-host {
+		display:none;
+	}
+	#sb-settings:has(.section-header .hd-actions:not([hidden])) {
+		padding-bottom:calc(var(--sb-space-14) + 120px + env(safe-area-inset-bottom, 0px));
+	}
+}
+
+/* Refresh feeds now: the "Formerly" note sits on its own italic line, as the mockups (.desc .was). */
+#sb-settings .desc .was {
+	display: block;
+	font-style: italic;
+}
+
+/* A plugin notification box draws its icon as an inline svg with no width
+   attribute; the 1em default for bare svgs above shrank it to 14px. */
+#sb-settings .sb-legacy-notices [id$="-notifications"] :is(.bell,.thumb) svg {
+	width:100%;
+	height:auto;
+}
+
+/* GDPR: the released per-option help and its "What will be limited?" list */
+#sb-settings .row .desc .gdprnote { display: block; margin-bottom: 4px; }
+#sb-settings .row .desc .gdprnote[hidden] { display: none; }
+#sb-settings .row .desc .gdprfound { display: inline; }
+#sb-settings .row .desc .gdprfound > span { color: #59ab46; }
+#sb-settings .row .desc .gdprlimited { display: inline; }
+#sb-settings .row .desc .gdprlimited summary { display: inline; cursor: pointer; font-weight: 600; text-decoration: underline; list-style: none; }
+#sb-settings .row .desc .gdprlimited summary::-webkit-details-marker { display: none; }
+#sb-settings .row .desc .gdprlimited[open] { display: block; }
+#sb-settings .row .desc .gdprlimited .gdprhead { display: block; margin-top: 8px; font-weight: 600; }
+#sb-settings .row .desc .gdprlimited ul { margin: 4px 0 0 18px; list-style: disc; }

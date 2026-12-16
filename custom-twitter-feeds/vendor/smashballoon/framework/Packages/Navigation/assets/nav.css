@@ -1,0 +1,874 @@
+/* Shared Smash Balloon nav. Ported from the unified-nav design source:
+   class names gain an sbn- prefix, tokens resolve to their literal values. */
+:root{
+	--sbn-font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
+	--sbn-bg:#F3F4F5;
+	--sbn-blue:#0068A0;
+	--sbn-border-2:#DCDDE1;
+	--sbn-border-width-1:1px;
+	--sbn-border-width-2:2px;
+	--sbn-box-shadow:0px 1px 2px rgba(0,0,0,.05), 0px 4px 5px rgba(0,0,0,.05);
+	--sbn-color-bg-canvas:#f3f4f6;
+	--sbn-color-bg-surface:#fff;
+	--sbn-color-border-default:#d1d5dc;
+	--sbn-color-border-subtle:#e5e7eb;
+	--sbn-color-feedback-success-bg:#ecfdf5;
+	--sbn-color-feedback-success-fg:#006045;
+	--sbn-color-feedback-warning-bg:#fefce8;
+	--sbn-color-feedback-warning-fg:#894b00;
+	--sbn-color-fg-default:#101828;
+	--sbn-color-fg-inverted:#fff;
+	--sbn-color-fg-muted:#364153;
+	--sbn-color-fg-subtle:#4a5565;
+	--sbn-color-focus-ring:#007ca8;
+	--sbn-color-gray-50:#f9fafb;
+	--sbn-color-overlay-backdrop:rgb(0 0 0 / 0.4);
+	--sbn-duration-150:150ms;
+	--sbn-duration-200:200ms;
+	--sbn-ease-in:cubic-bezier(0.4, 0, 1, 1);
+	--sbn-ease-out:cubic-bezier(0, 0, 0.2, 1);
+	--sbn-font-size-2xs:0.75rem;
+	--sbn-font-size-lg:1.125rem;
+	--sbn-font-size-sm:0.875rem;
+	--sbn-font-size-xs:0.8125rem;
+	--sbn-font-weight-semibold:600;
+	--sbn-hairline:#e5e7eb;
+	--sbn-hairline-soft:#f3f4f6;
+	--sbn-ink:#141B38;
+	--sbn-line-height-normal:1.5;
+	--sbn-line-height-snug:1.375;
+	--sbn-muted:#696D80;
+	--sbn-radius-base:0.25rem;
+	--sbn-radius-full:9999px;
+	--sbn-radius-sm:0.125rem;
+	--sbn-ring-width-2:2px;
+	--sbn-shadow-2xl:0 25px 50px -12px rgb(0 0 0 / 0.25);
+	--sbn-space-0-5:0.125rem;
+	--sbn-space-1:0.25rem;
+	--sbn-space-1-5:0.375rem;
+	--sbn-space-10:2.5rem;
+	--sbn-space-11:2.75rem;
+	--sbn-space-2:0.5rem;
+	--sbn-space-2-5:0.625rem;
+	--sbn-space-24:6rem;
+	--sbn-space-3:0.75rem;
+	--sbn-space-3-5:0.875rem;
+	--sbn-space-4:1rem;
+	--sbn-space-5:1.25rem;
+	--sbn-space-6:1.5rem;
+	--sbn-space-8:2rem;
+	--sbn-space-px:1px;
+	--sbn-text:#434960;
+	--sbn-warn:#894b00;
+	--sbn-wash:#f9fafb;
+}
+
+.sbn-header{ /* keep this the only margin rule on .sbn-header: the old inline style outranked stylesheets, this one does not */
+  background:#fff; display:flex; flex-direction:column;
+  padding:0 40px 0 32px; position:relative; z-index:2;
+  margin-left:calc(-1 * var(--sbn-pad-l, 0px)); margin-right:calc(-1 * var(--sbn-pad-r, 0px)); /* full bleed over #wpcontent's padding, set by the inline script before the header */
+  box-shadow:0 1px 0 rgba(0,0,0,.06);
+  min-width:0; overflow-x:clip; /* safety net: nothing in the header can widen the page (a phone zooms out to fit it) */
+}
+.sbn-header .sbn-hd-brand{
+  display:flex; align-items:center; gap:12px; padding:16px 0 4px;
+}
+.sbn-header.sbn-brand-only .sbn-hd-brand{ padding:18px 0 }
+.sbn-header.sbn-brand-only .sbn-hd-docs{ margin-left:auto }
+.sbn-header.sbn-brand-only .sbn-hd-btn{ flex:none }
+.sbn-header.sbn-brand-only .sbn-hd-docs ~ .sbn-hd-btn{ margin-left:8px }
+.sbn-header .sbn-hd-brand svg{ display:block; flex:none }
+.sbn-header .sbn-brand-title{
+  font-size:18px; font-weight:600; line-height:24px; color:var(--sbn-ink);
+  white-space:nowrap;
+}
+.sbn-header .sbn-brand-by{ color:var(--sbn-muted) }
+.sbn-header .sbn-hd-nav{
+  display:flex; align-items:stretch; gap:24px; height:52px; min-width:0;
+}
+.sbn-header .sbn-tabs{
+  display:flex; align-items:stretch; min-width:0; flex:1;
+}
+.sbn-header .sbn-tabs a, .sbn-header .sbn-tabs .sbn-more-btn{
+  display:flex; align-items:center; padding:0 13px; font-size:14px; font-weight:500; line-height:normal;
+  color:var(--sbn-text); text-decoration:none; cursor:pointer; white-space:nowrap;
+  position:relative; border:0; background:none; font-family:inherit;
+  transition:color .2s linear;
+}
+.sbn-header .sbn-tabs a:hover, .sbn-header .sbn-tabs .sbn-more-btn:hover{ color:var(--sbn-ink) }
+.sbn-header .sbn-tabs .sbn-tab-pro{ display:inline-flex; align-items:center; margin-inline-start:8px; padding:4px 8px; border-radius:4px; background:#ffe1e0; color:#cc3f3a; font-size:12px; font-weight:600; line-height:1; text-transform:uppercase }
+@supports (color:oklch(50% 0.1 200)){ .sbn-header .sbn-tabs .sbn-tab-pro{ background:oklch(93.4071% 0.033223 20.048125); color:oklch(57.1913% 0.178586 26.514875) } }
+.sbn-header .sbn-tabs a.sbn-active{ color:var(--sbn-blue); font-weight:600 }
+.sbn-header .sbn-tabs a.sbn-active::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--sbn-blue);
+}
+.sbn-header .sbn-tabs .sbn-more-btn.sbn-holds-active{ color:var(--sbn-blue); font-weight:600 }
+.sbn-header .sbn-tabs .sbn-more-btn.sbn-holds-active::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--sbn-blue);
+}
+.sbn-header .sbn-hd-right{ display:flex; align-items:center; gap:8px; flex:none }
+.sbn-header .sbn-more{ position:relative; display:none }
+.sbn-header.sbn-overflowing .sbn-more{ display:flex }
+.sbn-header .sbn-more-menu{
+  position:absolute; top:100%; left:0; z-index:9; min-width:180px;
+  background:#fff; border:1px solid var(--sbn-border-2); border-radius:2px;
+  box-shadow:var(--sbn-box-shadow), 0 12px 24px -8px rgba(0,0,0,.15); padding:4px 0; display:none;
+}
+.sbn-header .sbn-more.sbn-open .sbn-more-menu{ display:block }
+.sbn-header:has(.sbn-more.sbn-open){ z-index:7 } /* the open menu lies over the Settings tab row below (sticky, z-index 5), not under it */
+.sbn-header .sbn-more-menu.sbn-more-left{ left:auto; right:0 } /* nav.js: only when a rightward menu would run past the screen */
+.sbn-header .sbn-more-menu a{
+  display:block; padding:9px 16px; font-size:14px; font-weight:500;
+  color:var(--sbn-text); text-decoration:none;
+}
+.sbn-header .sbn-more-menu a:hover{ background:var(--sbn-bg); color:var(--sbn-ink) }
+.sbn-header .sbn-more-menu a.sbn-active{ color:var(--sbn-blue); font-weight:600 }
+.sbn-btn{
+  display:inline-flex; align-items:center; gap:8px; vertical-align:middle;
+  background:#F3F4F5; border:1px solid #DCDDE1; border-radius:2px;
+  padding:7px 20px; font-weight:600; font-size:14px; line-height:22px;
+  color:var(--sbn-ink); letter-spacing:.2px; cursor:pointer; text-decoration:none;
+  transition:all .15s ease-in-out; font-family:inherit;
+}
+.sbn-btn:hover{ background:#fff; border-color:#D0D1D7 }
+.sbn-btn.sbn-btn-blue{ background:var(--sbn-blue); color:#fff; border-color:#096292 }
+.sbn-btn.sbn-btn-blue:hover{ background:#00527e }
+.sbn-btn.sbn-btn-orange{ background:#DC2F2A; color:#fff; border-color:#DC2F2A } 
+.sbn-btn.sbn-btn-orange:hover{ background:#C9231E }
+.sbn-btn.sbn-btn-sm{ padding:4px 12px; font-size:13px; line-height:20px }
+.sbn-btn svg{ width:14px; height:14px; fill:currentColor }
+.sbn-hd-btn{ padding:7px 15px }
+.sbn-modal-overlay{ position:fixed; inset:0; z-index:100000;   
+  background:var(--sbn-color-overlay-backdrop);
+  display:flex; align-items:flex-start; justify-content:center;
+  padding:8vh var(--sbn-space-5) var(--sbn-space-10); overflow-y:auto;
+  animation:sbnOverlayIn var(--sbn-duration-200) var(--sbn-ease-out) }
+.sbn-modal-overlay[hidden]{ display:none }
+.sbn-modal-overlay.sbn-closing,.sbn-tb-overlay.sbn-open.sbn-closing{ animation:sbnOverlayOut var(--sbn-duration-150) var(--sbn-ease-in) forwards } /* the design's modal motion (shell.js PLATFORMS_MODAL_CSS): fade and rise in, fade out */
+@keyframes sbnOverlayIn{ from{ opacity:0 } to{ opacity:1 } }
+@keyframes sbnOverlayOut{ from{ opacity:1 } to{ opacity:0 } }
+.sbn-modal,.sbn-tb-modal{ overflow-wrap:anywhere } /* long unbroken names wrap inside the modal */
+.sbn-modal{ background:var(--sbn-color-bg-surface); width:100%; max-width:640px;
+  border-radius:var(--sbn-radius-base); overflow:hidden; box-shadow:var(--sbn-shadow-2xl);
+  animation:sbnModalIn var(--sbn-duration-200) var(--sbn-ease-out); display:flex; flex-direction:column }
+@keyframes sbnModalIn{ from{ opacity:0; transform:scale(.96) translateY(8px) } to{ opacity:1; transform:scale(1) translateY(0) } }
+.sbn-modal-head{ display:flex; align-items:center; justify-content:space-between; gap:var(--sbn-space-4);
+  padding:var(--sbn-space-5) var(--sbn-space-6);
+  border-bottom:var(--sbn-border-width-1) solid var(--sbn-color-border-subtle) }
+.sbn-modal-head h2{ margin:0; font-size:var(--sbn-font-size-lg); line-height:var(--sbn-line-height-snug);
+  font-weight:var(--sbn-font-weight-semibold); color:var(--sbn-color-fg-default) }
+.sbn-modal-close{ width:var(--sbn-space-8); height:var(--sbn-space-8); display:grid; place-items:center;
+  flex:none; background:transparent; border:0; border-radius:var(--sbn-radius-sm); cursor:pointer;
+  color:var(--sbn-color-fg-subtle); padding:0;
+  transition:background var(--sbn-duration-150) var(--sbn-ease-out), color var(--sbn-duration-150) var(--sbn-ease-out) }
+.sbn-modal-close:hover{ background:var(--sbn-color-bg-canvas); color:var(--sbn-color-fg-default) }
+.sbn-modal-close:focus-visible{ outline:var(--sbn-ring-width-2) solid var(--sbn-color-focus-ring); outline-offset:1px }
+.sbn-modal-close svg{ width:var(--sbn-space-3-5); height:var(--sbn-space-3-5); display:block }
+.sbn-modal-body{ padding:0 var(--sbn-space-6) var(--sbn-space-5) }
+.sbn-pl-install-btn{ min-width:var(--sbn-space-24); justify-content:center;
+  padding:var(--sbn-space-1) var(--sbn-space-3-5); font-size:var(--sbn-font-size-xs);
+  line-height:var(--sbn-line-height-normal) }
+.sbn-pl-install-btn[disabled], .sbn-pl-install-btn[aria-disabled="true"]{ cursor:default; opacity:.85 }
+.sbn-pl-spinner{ width:var(--sbn-space-3); height:var(--sbn-space-3); flex:none; border-radius:var(--sbn-radius-full);
+  border:var(--sbn-border-width-2) solid rgb(255 255 255 / .35);
+  border-top-color:var(--sbn-color-fg-inverted); animation:sbnSpin 700ms linear infinite }
+.sbn-btn:not(.sbn-btn-blue) .sbn-pl-spinner{ border-color:rgb(0 0 0 / .2); border-top-color:var(--sbn-color-fg-default) }
+@keyframes sbnSpin{ to{ transform:rotate(360deg) } }
+.sbn-btn:focus-visible{ outline:var(--sbn-ring-width-2) solid var(--sbn-color-focus-ring); outline-offset:2px }
+.sbn-pl-active{ display:inline-flex; align-items:center; justify-content:center; gap:var(--sbn-space-1-5);
+  min-width:var(--sbn-space-24); padding:var(--sbn-space-1) var(--sbn-space-3-5);
+  font-size:var(--sbn-font-size-xs); line-height:var(--sbn-line-height-normal);
+  font-weight:var(--sbn-font-weight-semibold); letter-spacing:.2px;
+  border:var(--sbn-border-width-1) solid color-mix(in srgb, var(--sbn-color-feedback-success-fg) 15%, transparent);
+  border-radius:var(--sbn-radius-sm); background:var(--sbn-color-feedback-success-bg);
+  color:var(--sbn-color-feedback-success-fg); cursor:default }
+.sbn-pl-active svg{ width:var(--sbn-space-3); height:var(--sbn-space-3); flex:none; fill:currentColor }
+.sbn-act-normal{ display:inline-flex; align-items:center; gap:var(--sbn-space-2-5) }
+.sbn-flow-idle, .sbn-flow-done{ display:inline-flex; align-items:center; gap:var(--sbn-space-2-5) }
+.sbn-flow-done[hidden], .sbn-flow-idle[hidden]{ display:none }
+.sbn-act-locked{ display:inline-flex; align-items:center; gap:var(--sbn-space-1-5);
+  font-size:var(--sbn-font-size-xs); font-weight:var(--sbn-font-weight-semibold);
+  color:var(--sbn-color-fg-subtle) }
+.sbn-act-locked svg{ width:var(--sbn-space-3); height:var(--sbn-space-3); flex:none; fill:currentColor }
+.sbn-pl-notice{ display:none; align-items:flex-start; gap:var(--sbn-space-3);
+  margin:0 calc(var(--sbn-space-6) * -1); padding:var(--sbn-space-3-5) var(--sbn-space-6);
+  background:var(--sbn-color-feedback-warning-bg);
+  border-bottom:var(--sbn-border-width-1) solid color-mix(in srgb, var(--sbn-color-feedback-warning-fg) 15%, transparent) }
+.sbn-restricted .sbn-pl-notice{ display:flex }
+.sbn-restricted .sbn-modal-head{ border-bottom-color:color-mix(in srgb, var(--sbn-color-feedback-warning-fg) 15%, transparent) }
+.sbn-pl-notice svg{ width:var(--sbn-space-4); height:var(--sbn-space-4); flex:none;
+  margin-top:var(--sbn-space-0-5); fill:var(--sbn-color-feedback-warning-fg) }
+.sbn-pl-notice b{ display:block; font-size:var(--sbn-font-size-xs); line-height:var(--sbn-line-height-snug);
+  font-weight:var(--sbn-font-weight-semibold); color:var(--sbn-color-feedback-warning-fg) }
+.sbn-pl-notice span{ display:block; font-size:var(--sbn-font-size-2xs); line-height:var(--sbn-line-height-normal);
+  color:var(--sbn-color-feedback-warning-fg) }
+.sbn-pl3-group > h3{ display:flex; align-items:baseline; gap:var(--sbn-space-2);
+  margin:0 calc(var(--sbn-space-6) * -1); padding:var(--sbn-space-2-5) var(--sbn-space-6);
+  background:var(--sbn-color-gray-50);
+  border-top:var(--sbn-border-width-1) solid var(--sbn-color-border-default);
+  border-bottom:var(--sbn-border-width-1) solid var(--sbn-color-border-default);
+  font-size:var(--sbn-font-size-sm); font-weight:var(--sbn-font-weight-semibold);
+  color:var(--sbn-color-fg-default) }
+.sbn-pl-notice + .sbn-pl3-group > h3{ border-top:0 }
+.sbn-pl3-group + .sbn-pl3-group{ margin-top:var(--sbn-space-5) }
+.sbn-pl3-source{ margin-left:auto; font-weight:var(--sbn-font-weight-semibold);
+  font-size:var(--sbn-font-size-2xs); color:var(--sbn-color-fg-muted) }
+.sbn-pl3-row{ display:flex; align-items:center; gap:var(--sbn-space-3); padding:var(--sbn-space-3) 0 }
+.sbn-pl3-row + .sbn-pl3-row{ border-top:var(--sbn-border-width-1) solid var(--sbn-color-border-subtle) }
+.sbn-pl3-ico{ width:var(--sbn-space-8); height:var(--sbn-space-8); flex:none; display:block }
+.sbn-pl3-info{ flex:1; min-width:0 }
+.sbn-pl3-info b{ display:block; font-size:var(--sbn-font-size-xs); font-weight:var(--sbn-font-weight-semibold);
+  color:var(--sbn-color-fg-default); line-height:var(--sbn-line-height-snug) }
+.sbn-pl3-info > span{ display:block; font-size:var(--sbn-font-size-2xs); color:var(--sbn-color-fg-muted);
+  line-height:var(--sbn-line-height-normal); margin-top:var(--sbn-space-px);
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.sbn-pl3-end{ flex:none; display:flex; align-items:center; gap:var(--sbn-space-2-5); white-space:nowrap }
+.sbn-pl-err{ margin:var(--sbn-space-1) 0 0; font-size:var(--sbn-font-size-2xs); line-height:1.5; color:#b91c1c }
+@keyframes sbnSettle{ from{ background:var(--sbn-color-feedback-success-bg) } to{ background:transparent } }
+.sbn-pl3-row.sbn-just-added{ animation:sbnSettle 1200ms var(--sbn-ease-out) }
+@media (max-width:560px){
+  .sbn-pl3-row{ flex-wrap:wrap }
+  .sbn-pl3-end{ margin-left:var(--sbn-space-11) }
+}
+@media (prefers-reduced-motion: reduce){
+  .sbn-modal-overlay, .sbn-modal, .sbn-tb-overlay, .sbn-tb-modal, .sbn-closing, .sbn-closing > *{ animation:none!important }
+  .sbn-confirm, .sbn-confirm::backdrop{ transition:none!important }
+  .sbn-pl-spinner{ display:none }
+  .sbn-pl3-row.sbn-just-added{ animation:none }
+}
+  .sbn-page{ max-width:1200px; margin:0 auto; width:100% }
+  .sbn-ub-hero{
+    margin:0 -53px; background:transparent;
+    color:var(--sbn-ink); padding:44px 36px 40px; text-align:center; position:relative;
+  }
+  .sbn-ub-hero h1{ margin:0; color:inherit; font-size:32px; font-weight:600; line-height:40px }
+  .sbn-ub-hero p{ margin:8px 0 0; font-size:14px; color:var(--sbn-muted) }
+  .sbn-ub-searchwrap{ max-width:620px; margin:22px auto 0; position:relative; text-align:left }
+  .sbn-ub-search{
+    display:flex; align-items:center; gap:12px; background:#fff; padding:14px 20px;
+    border-radius:8px; box-shadow:0 1px 2px rgba(20,27,56,.06), 0 4px 10px rgba(20,27,56,.08);
+  }
+  .sbn-ub-search:focus-within{ box-shadow:0 1px 2px rgba(20,27,56,.06), 0 4px 14px rgba(20,27,56,.14) }
+  .sbn-ub-search input{
+    border:0; outline:0; flex:1; font-size:14px; color:var(--sbn-ink);
+    font-family:var(--sbn-font-ui);
+  }
+  .sbn-ub-search input::placeholder{ color:var(--sbn-muted) }
+  .sbn-ub-results{
+    display:none; position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:30; /* overlays the topic chips and cards, as the design: no layout shift */
+    background:#fff; border-radius:8px; overflow:hidden;
+    box-shadow:0 2px 4px rgba(20,27,56,.08), 0 12px 24px rgba(20,27,56,.16);
+    max-height:280px; overflow-y:auto;
+  }
+  .sbn-ub-results a:last-child{ border-bottom:0 }
+  .sbn-ub-results.sbn-open{ display:block }
+  .sbn-ub-results a{
+    display:flex; align-items:center; gap:10px; padding:10px 16px; text-decoration:none;
+    color:var(--sbn-text); font-size:14px; border-bottom:1px solid #EDEDF0;
+  }
+  .sbn-ub-results a:hover{ background:var(--sbn-bg) }
+  .sbn-ub-results a img{ width:20px; height:20px; flex:none; display:block }
+  .sbn-ub-results .sbn-empty{ padding:14px 16px; font-size:14px; color:var(--sbn-muted) }
+  .sbn-ub-results a.sbn-all{ color:var(--sbn-blue); font-weight:500 }
+  .sbn-ub-topics{ margin-top:18px; display:flex; gap:8px; flex-wrap:wrap; justify-content:center }
+  .sbn-ub-topics button{
+    color:var(--sbn-blue); text-decoration:none; font-size:14px; padding:6px 14px;
+    border:1px solid #C6DCEC; border-radius:999px; background:#EDF4FA;
+  }
+  .sbn-ub-topics button:hover{ background:#DFEBF5; border-color:#A9CBE3 }
+  .sbn-ub-topics button[aria-pressed="true"]{ background:var(--sbn-blue); border-color:var(--sbn-blue); color:#fff }
+  .sbn-bico{ width:20px; height:20px; flex:none; display:block }
+  .sbn-ub-main{ display:flex; gap:24px; margin-top:32px; align-items:flex-start }
+  /* One column: the docs fill the width and Talk to a human comes first, not after all eight doc cards. */
+  @media (max-width:1180px){ .sbn-ub-main{ flex-direction:column; align-items:stretch } .sbn-ub-side{ width:100% !important; order:-1 } }
+  .sbn-ub-content{ flex:1; min-width:0 }
+  .sbn-ub-side{ width:320px; flex:none; display:flex; flex-direction:column; gap:24px }
+  .sbn-ub-rail{
+    background:#fff; box-shadow:var(--sbn-box-shadow); border-radius:8px;
+    padding:20px 28px; margin-bottom:8px;
+    display:flex; gap:28px; align-items:flex-start;
+  }
+  .sbn-ub-rail .sbn-hd{ width:190px; flex:none; padding-top:2px }
+  .sbn-ub-rail .sbn-hd .sbn-name{ display:flex; align-items:center; gap:9px }
+  .sbn-ub-rail .sbn-hd .sbn-bico{ width:22px; height:22px; position:relative; top:2px }
+  .sbn-ub-rail .sbn-hd h2{ margin:0; font-size:14px; font-weight:600; color:var(--sbn-ink); line-height:18px }
+  .sbn-ub-rail .sbn-hd .sbn-lic{ display:block; font-size:13px; color:var(--sbn-muted); margin:3px 0 0 31px }
+  .sbn-ub-rail ul{ list-style:none; margin:0; padding:0; flex:1; min-width:0 }
+  .sbn-ub-rail li{ border-bottom:1px solid #EDEDF0 }
+  .sbn-ub-rail li:first-child a{ padding-top:0 }
+  .sbn-ub-rail li:last-child{ border-bottom:0 }
+  .sbn-ub-rail li:last-child a{ padding-bottom:0 }
+  .sbn-ub-rail li a{
+    display:flex; align-items:center; gap:10px; padding:9px 0; text-decoration:none;
+    color:var(--sbn-text); font-size:14px; line-height:20px;
+  }
+  .sbn-ub-rail li a::before{
+    content:""; flex:none; width:14px; height:16px; opacity:.6;
+    background:no-repeat center/14px 16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16' fill='none' stroke='%23646A7C' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8.4 1H2.6A1.6 1.6 0 0 0 1 2.6v10.8A1.6 1.6 0 0 0 2.6 15h8.8a1.6 1.6 0 0 0 1.6-1.6V5.6L8.4 1Z'/%3E%3Cpath d='M8.4 1v4.6H13'/%3E%3Cpath d='M4.3 8.9h5.4M4.3 11.5h3.6'/%3E%3C/svg%3E");
+  }
+  .sbn-ub-rail li a:hover{ color:var(--sbn-blue) }
+  .sbn-ub-rail li a:hover::before{ opacity:.9 }
+  .sbn-ub-rail li.sbn-more a{ color:var(--sbn-blue) }
+  .sbn-ub-rail li.sbn-more a::before{
+    width:14px; height:16px; opacity:.9;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16' fill='none' stroke='%232271b1' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 4.5 9 8l-4.5 3.5'/%3E%3C/svg%3E");
+  }
+  .sbn-ub-rail li.sbn-more a:hover{ text-decoration:underline }
+  @media (max-width:960px){
+    .sbn-ub-rail{ flex-direction:column; gap:12px; align-items:stretch }
+    .sbn-ub-rail .sbn-hd{ width:100% }
+  }
+  .sbn-ub-card h2,
+  .sbn-ub-about .sbn-txt h2,
+  .sbn-ub-fam .sbn-fam-hd h3{
+    font-size:16px; line-height:22px; font-weight:600; color:var(--sbn-ink);
+  }
+  .sbn-ub-fam .sbn-fam-hd span,
+  .sbn-ub-card p,
+  .sbn-ub-about .sbn-txt p{
+    font-size:14px; line-height:20px; color:var(--sbn-text); font-weight:400;
+  }
+  .sbn-ub-fam .sbn-fam-hd span{ display:block; margin-top:6px }
+  .sbn-ub-card{ background:#fff; box-shadow:var(--sbn-box-shadow); border-radius:8px; padding:22px 24px }
+  .sbn-ub-card h2{ margin:0 0 6px }
+  .sbn-ub-card p{ margin:0 0 14px }
+  .sbn-ub-card .sbn-members{ display:block; height:44px; width:auto; margin-bottom:12px }
+  .sbn-ub-card .sbn-meta{ font-size:13px; color:var(--sbn-muted); margin-top:10px }
+.sbn-tb{ margin-top:32px; background:#fff; box-shadow:var(--sbn-box-shadow);
+  border-radius:8px; padding:24px 28px }
+.sbn-tb-hd h2{ margin:0; font-size:16px; line-height:22px; font-weight:600; color:var(--sbn-ink) }
+.sbn-tb-hd span{ display:block; margin-top:6px; font-size:14px; line-height:20px; color:var(--sbn-text) }
+.sbn-tb ul{ list-style:none; margin:18px -28px -24px; padding:0;
+  border-top:1px solid var(--sbn-hairline) }
+.sbn-tb li{ padding:18px 28px; border-top:1px solid var(--sbn-hairline) }
+.sbn-tb li:first-child{ border-top:0 }
+.sbn-tb li:last-child{ padding-bottom:24px }
+.sbn-tb-row{ display:flex; align-items:flex-start; gap:14px }
+.sbn-tb-ico{ flex:none; width:16px; height:16px; margin-top:2px; color:var(--sbn-muted) }
+.sbn-tb-ico svg{ width:16px; height:16px; display:block; fill:currentColor; stroke:none }
+.sbn-tb-txt{ flex:1; min-width:0 }
+.sbn-tb-nm{ display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  font-size:14px; font-weight:600; color:var(--sbn-ink) }
+.sbn-tb-sub{ margin-top:2px; font-size:13px; line-height:18px; color:var(--sbn-muted) }
+.sbn-tb-act{ flex:none; display:flex; align-items:center; gap:8px }
+.sbn-tb .sbn-btn{ display:inline-flex; align-items:center; gap:6px }
+.sbn-tb .sbn-btn svg{ width:14px; height:14px; flex:none; fill:none; stroke:currentColor }
+.sbn-tb .sbn-btn:focus-visible{ outline:2px solid var(--sbn-blue); outline-offset:2px }
+.sbn-tb .sbn-btn[disabled], .sbn-tb .sbn-btn[aria-disabled="true"]{ cursor:default; pointer-events:none }
+.sbn-tb .sbn-btn[disabled]:not(.sbn-btn-blue), .sbn-tb .sbn-btn[aria-disabled="true"]:not(.sbn-btn-blue){ opacity:.5 }
+.sbn-tb .sbn-btn.sbn-btn-blue[disabled], .sbn-tb .sbn-btn.sbn-btn-blue[aria-disabled="true"]{ opacity:.85 }
+.sbn-tb .sbn-btn svg.sbn-is-fill{ fill:currentColor; stroke:none }
+.sbn-tb-caret{ transition:transform .15s ease-out }
+[aria-expanded="true"] .sbn-tb-caret{ transform:rotate(180deg) }
+.sbn-tb-panel{ margin:14px 0 0 30px; display:flex; flex-direction:column; gap:10px }
+.sbn-tb-panel[hidden]{ display:none }
+.sbn-tb-tablecard{ border:1px solid var(--sbn-border-2); border-radius:8px; overflow:hidden;
+  background:#fff }
+.sbn-tb-table{ width:100%; border-collapse:collapse; table-layout:fixed }
+.sbn-tb-table th{ padding:7px 10px; text-align:left; background:var(--sbn-wash);
+  border-bottom:1px solid var(--sbn-hairline);
+  font-size:12px; font-weight:600; color:var(--sbn-muted) }
+.sbn-tb-table td{ padding:12px 10px; vertical-align:middle }
+.sbn-tb-table tbody tr + tr td{ border-top:1px solid var(--sbn-hairline-soft) }
+.sbn-tb-table th:first-child, .sbn-tb-table td:first-child{ padding-left:14px; width:172px }
+.sbn-tb-table th:nth-child(3), .sbn-tb-table td:nth-child(3){ width:196px }
+.sbn-tb-table th:last-child, .sbn-tb-table td:last-child{ padding-right:14px; width:212px }
+.sbn-tb-plug{ display:inline-flex; align-items:center; gap:8px; min-width:0;
+  font-size:13px; font-weight:600; color:var(--sbn-ink) }
+.sbn-tb-plug img{ width:18px; height:18px; flex:none; display:block }
+.sbn-tb-url{ display:block; max-width:100%;
+  font-family:"Fira Code",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11.5px; line-height:18px; color:var(--sbn-text);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.sbn-tb-exp{ display:block; font-size:13px; font-weight:600; color:var(--sbn-ink) }
+.sbn-tb-rel{ display:flex; align-items:center; gap:5px; margin-top:3px;
+  font-size:11.5px; color:var(--sbn-muted) }
+.sbn-tb-rel svg{ width:12px; height:12px; flex:none; fill:currentColor }
+.sbn-tb-rel.sbn-is-warn{ color:var(--sbn-warn); font-weight:600 }
+.sbn-tb-rowbtns{ display:flex; justify-content:flex-end; gap:8px }
+.sbn-tb-drop{ position:relative }
+.sbn-tb-menu{ display:none; position:absolute; right:0; top:calc(100% + 6px); z-index:40;
+  min-width:224px; background:#fff; border-radius:8px; overflow:hidden;
+  box-shadow:0 2px 4px rgba(20,27,56,.08), 0 10px 22px rgba(20,27,56,.16) }
+.sbn-tb-menu.sbn-open{ display:block }
+/* System Info sits right above Temporary Login: opening upward keeps Create uncovered and clickable. */
+#sbn-sys-menu{ top:auto; bottom:calc(100% + 6px) }
+.sbn-tb-menu button{ display:flex; align-items:center; gap:10px; width:100%;
+  padding:9px 14px; border:0; background:transparent; text-align:left;
+  font-family:inherit; font-size:13.5px; color:var(--sbn-text); cursor:pointer;
+  border-bottom:1px solid var(--sbn-hairline-soft) }
+.sbn-tb-menu button:last-child{ border-bottom:0 }
+.sbn-tb-menu button:hover:not([disabled]){ background:var(--sbn-bg); color:var(--sbn-ink) }
+.sbn-tb-menu button:focus-visible{ outline:2px solid var(--sbn-blue); outline-offset:-2px }
+.sbn-tb-menu button[disabled]{ cursor:default; color:var(--sbn-muted) }
+.sbn-tb-menu img{ width:18px; height:18px; flex:none; display:block }
+.sbn-tb-menu img[data-off]{ opacity:.45 }
+.sbn-tb-menu .sbn-m-nm{ flex:1; min-width:0 }
+.sbn-tb-menu .sbn-m-tag{ flex:none; font-size:11.5px; color:var(--sbn-muted) }
+.sbn-tb-spin{ width:13px; height:13px; box-sizing:border-box; flex:none; border-radius:50%;
+  border:2px solid rgba(255,255,255,.35); border-top-color:#fff;
+  animation:sbnTbSpin .7s linear infinite }
+@keyframes sbnTbSpin{ to{ transform:rotate(360deg) } }
+@media (prefers-reduced-motion: reduce){
+  .sbn-tb-spin{ animation:none; border-top-color:rgba(255,255,255,.7) }
+  .sbn-tb-caret{ transition:none }
+}
+@media (max-width:640px){
+  .sbn-tb{ margin-top:20px; padding:20px 18px }
+  .sbn-tb ul{ margin:14px -18px -20px }
+  .sbn-tb li{ padding:16px 18px }
+  .sbn-tb li:last-child{ padding-bottom:20px }
+  .sbn-tb-row{ flex-wrap:wrap }
+  .sbn-tb-act{ width:100%; padding-left:30px }
+  .sbn-tb-menu{ right:auto; left:0 }
+  .sbn-tb-panel{ margin-left:0 }
+  .sbn-tb-tablecard{ padding:12px 14px }
+  .sbn-tb-table, .sbn-tb-table tbody, .sbn-tb-table tr, .sbn-tb-table td{ display:block; width:auto }
+  .sbn-tb-table thead{ display:none }
+  .sbn-tb-table td{ padding:4px 0 }
+  .sbn-tb-table tbody tr + tr{ border-top:1px solid var(--sbn-hairline); margin-top:12px; padding-top:12px }
+  .sbn-tb-table tbody tr + tr td{ border-top:0 }
+  .sbn-tb-rowbtns{ justify-content:flex-start; padding-top:6px }
+}
+  .sbn-ub-about{
+    margin-top:40px; background:#fff; box-shadow:var(--sbn-box-shadow); border-radius:8px;
+    padding:28px 36px;
+  }
+  .sbn-ub-about .sbn-intro{ display:flex; gap:24px; align-items:center; flex-wrap:wrap }
+  .sbn-ub-about .sbn-balloon{ flex:none }
+  .sbn-ub-about .sbn-txt{ flex:1; min-width:260px }
+  .sbn-ub-about .sbn-txt h2{ margin:0 0 6px }
+  .sbn-ub-about .sbn-txt p{ margin:0 }
+  .sbn-ub-about .sbn-links{ flex:none; display:flex; gap:16px; font-size:14px }
+  .sbn-ub-about .sbn-links a{ color:var(--sbn-blue); text-decoration:none }
+  .sbn-ub-about .sbn-links a:hover{ text-decoration:underline }
+  .sbn-ub-fam{ margin:24px -36px 0; border-top:1px solid #EDEDF0; padding:20px 36px 0; scroll-margin-top:56px } /* All Feeds footer "Plugins" (#sb-pluginlist-ctn) lands here, clear of the fixed admin bar */
+  .sbn-ub-fam .sbn-fam-hd{ margin-bottom:16px }
+  .sbn-ub-fam .sbn-fam-hd h3{ margin:0 }
+  .sbn-ub-fam ul{
+    list-style:none; margin:0; padding:0;
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px;
+  }
+  .sbn-ub-fam li{
+    background:#fff; border:1px solid #EBECEF; border-radius:8px; padding:13px 15px;
+    box-shadow:0 1px 2px rgba(20,27,56,.05);
+    display:flex; flex-direction:column;
+  }
+  .sbn-ub-fam .sbn-top{ display:flex; align-items:center; gap:10px }
+  .sbn-ub-fam li .sbn-bico{ width:22px; height:22px; position:relative; top:2px }
+  .sbn-ub-fam .sbn-nm{ flex:1; min-width:0; font-size:14px; color:var(--sbn-ink); font-weight:600 }
+  .sbn-ub-fam .sbn-sub{ margin:1px 0 0 32px; font-size:13px; line-height:18px; color:var(--sbn-muted) }
+  .sbn-ub-fam .sbn-act{ margin:12px 0 0 32px; display:flex; justify-content:flex-start }
+  .sbn-ub-fam .sbn-btn{ flex:none; display:inline-flex; align-items:center; gap:6px }
+  .sbn-ub-fam .sbn-btn svg{ width:14px; height:14px; flex:none; fill:none; stroke:currentColor }
+  .sbn-ub-fam .sbn-btn.sbn-is-done{
+    background:#EFEFF2; border-color:#E2E3E7; color:#8A8F9E; cursor:default; pointer-events:none;
+  }
+  .sbn-tb-overlay{ position:fixed; inset:0; z-index:100; display:none; place-items:center;
+    padding:24px; background:rgba(20,27,56,.55) }
+  .sbn-tb-overlay.sbn-open{ display:grid; animation:sbnOverlayIn var(--sbn-duration-200) var(--sbn-ease-out) }
+  .sbn-tb-overlay.sbn-open > .sbn-tb-modal{ animation:sbnModalIn var(--sbn-duration-200) var(--sbn-ease-out) }
+  .sbn-tb-modal{ position:relative; width:100%; max-width:400px; max-height:calc(100vh - 48px);
+    overflow:auto; background:#fff; border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2), 0 25px 60px -12px rgba(20,27,56,.35) }
+  .sbn-tb-modal-cls{ position:absolute; top:12px; right:12px; width:30px; height:30px;
+    display:grid; place-items:center; padding:0; border:0; border-radius:4px;
+    background:transparent; color:var(--sbn-ink); cursor:pointer; z-index:2;
+    transition:background .15s ease-out }
+  .sbn-tb-modal-cls:hover{ background:rgba(20,27,56,.08) }
+  .sbn-tb-modal-cls:focus-visible{ outline:2px solid var(--sbn-blue); outline-offset:1px }
+  .sbn-tb-modal-cls svg{ width:12px; height:12px; display:block; fill:currentColor }
+  .sbn-tb-modal h2{ margin:0; padding:22px 24px 18px; text-align:center;
+    font-size:17px; font-weight:600; color:var(--sbn-ink) }
+  .sbn-tb-keyband{ display:flex; align-items:center; justify-content:center;
+    padding:44px 40px; background:#BFE8FF }
+  .sbn-tb-keyband svg{ width:30px; height:30px; display:block; fill:var(--sbn-blue) }
+  .sbn-tb-qa{ padding:24px 24px 4px; display:flex; flex-direction:column; gap:20px }
+  .sbn-tb-qa-item{ display:flex; gap:13px }
+  .sbn-tb-qa-num{ width:22px; height:22px; flex:none; border-radius:50%; background:var(--sbn-bg);
+    display:grid; place-items:center; font-size:12px; font-weight:700; color:var(--sbn-ink) }
+  .sbn-tb-qa-item strong{ display:block; margin-bottom:4px; font-size:13.5px;
+    font-weight:600; color:var(--sbn-ink) }
+  .sbn-tb-qa-item p{ margin:0; font-size:12.5px; line-height:1.6; color:var(--sbn-muted) }
+  .sbn-tb-modal-foot{ padding:22px 24px 24px }
+  .sbn-tb-modal-foot .sbn-btn{ width:100%; justify-content:center }
+  .sbn-tb-modal-foot .sbn-btn svg{ width:10px; height:10px; fill:currentColor; stroke:none }
+  @media (max-width:782px){
+    .sbn-page{ padding:0 16px 40px }
+    .sbn-ub-hero{ margin:0 -16px; padding:26px 16px 22px }
+    .sbn-ub-hero h1{ font-size:24px; line-height:30px }
+    .sbn-ub-searchwrap{ margin-top:16px }
+    .sbn-ub-search{ padding:11px 14px; gap:9px }
+    .sbn-ub-topics{ margin-top:14px; gap:6px }
+    .sbn-ub-main{ margin-top:20px; gap:16px }
+    .sbn-ub-rail{ padding:16px 18px; margin-bottom:8px }
+    .sbn-ub-rail .sbn-hd .sbn-lic,
+    .sbn-ub-rail .sbn-hd .sbn-all{ margin-left:31px }
+    .sbn-ub-card{ padding:18px 18px }
+    .sbn-ub-about{ margin-top:20px; padding:20px 18px }
+    .sbn-ub-about .sbn-intro{ gap:16px }
+    .sbn-ub-about .sbn-links{ width:100% }
+    .sbn-ub-fam{ margin:20px -18px 0; padding:18px 18px 0 }
+    .sbn-ub-fam ul{ grid-template-columns:1fr }
+  }
+
+/* WordPress admin context: the design ran on a blank page, wp-admin does not. */
+:is(.sbn-header,.sbn-support,.sbn-modal-overlay,.sbn-tb-overlay){font-family:var(--sbn-font-ui);font-size:14px;color:var(--sbn-text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:is(.sbn-header,.sbn-support,.sbn-modal-overlay,.sbn-tb-overlay) *{box-sizing:border-box}
+:where(.sbn-header,.sbn-support,.sbn-modal-overlay,.sbn-tb-overlay) :where(h1,h2,h3,h4,p){line-height:normal}
+/* Same weight as core's a:focus, so this wins by order and the design's own :focus-visible rules still win over it. */
+:where(.sbn-header,.sbn-support,.sbn-modal-overlay,.sbn-tb-overlay) :is(a,button,input):focus{box-shadow:none;outline:0}
+:where(.sbn-header,.sbn-support,.sbn-modal-overlay,.sbn-tb-overlay) :is(a,button):focus-visible{outline:var(--sbn-ring-width-2) solid var(--sbn-color-focus-ring);outline-offset:2px}
+.sbn-header .sbn-tabs a:focus-visible,.sbn-header .sbn-more-btn:focus-visible{outline-offset:-2px} /* the nav ring above, inside the full-height tab */
+.sbn-header .sbn-tabs a[hidden]{display:none}
+.sbn-header.sbn-pending .sbn-tabs{visibility:hidden} /* set by the inline check after the header, cleared by nav.js layout() */
+.sbn-support{margin-left:-20px}
+.rtl .sbn-support{margin-left:0;margin-right:-20px}
+body.sbn-on-support{background:var(--sbn-bg)}
+@media screen and (min-width:783px){body.sbn-screen .sb-analytics-container > section{padding-right:40px}} /* Feed Analytics content ends under the header's Support button */
+body.sbn-screen #wpfooter{display:none} /* the design has no WordPress footer; some plugins hid it on their own screens, some did not */
+.sbn-page{padding:0 53px 60px;max-width:1200px;margin:0 auto;width:100%}
+.sbn-support li{margin:0}
+.sbn-ub-search input{flex:1;border:0;box-shadow:none;border-radius:0;background:transparent;padding:1px 2px;min-height:0;line-height:normal}
+.sbn-ub-search:focus-within{outline:2px solid var(--sbn-blue);outline-offset:2px}
+.sbn-support .sbn-ub-search input:focus{border:0;box-shadow:none;outline:0} /* one ring: ours on the box, not WordPress core's on the input */
+.sbn-ub-topics button{font:inherit;cursor:pointer}
+.sbn-tb-url{background:none;padding:0;margin:0}
+.sbn-tb-table td:nth-child(2){max-width:0;width:100%} /* lets the link cell ellipsize instead of widening the table */
+@media (max-width:640px){.sbn-tb-table td:nth-child(2){max-width:none;width:auto}} /* stacked rows: the link cell takes the row's width */
+.sbn-ub-fam .sbn-btn.sbn-is-done[disabled], .sbn-ub-fam .sbn-btn.sbn-is-done[aria-disabled="true"]{opacity:1}
+@media screen and (max-width:782px){
+.sbn-support{margin-left:-10px}.rtl .sbn-support{margin-right:-10px}
+.sbn-page{padding:0 16px 40px} /* the design's 16px phone gutter; the base rule above comes later than the design block's */
+.sbn-header{padding:0 16px}
+.sbn-header .sbn-brand-title{white-space:normal}
+body.sbn-screen [id$="-license-expired-agp"][class*="-license-expired-agp"]{height:auto;min-height:28px;padding:4px 48px 4px 16px} /* the Pro licence bar is one line tall by height: a phone wraps its sentence and clipped the first line */
+body.sbn-screen [id$="-license-expired-agp"][class*="-license-expired-agp"] > button{right:16px}
+.sbn-ub-about .sbn-txt{min-width:0}
+}
+/* Two top bars in a row on a plugin page (Facebook expired licence + iCal sources) ran together as one block: each its own bar.
+   The first stays flush under the header, as released; the gap the shared Settings page keeps between two bars. */
+body.sbn-screen [id$="-license-expired-agp"][class*="-license-expired-agp"] + [id$="-license-expired-agp"][class*="-license-expired-agp"]{margin-top:var(--sbn-space-2)}
+/* The prototype keeps the labelled Support button; only phones too narrow for it next to the tabs get the icon. */
+@media screen and (max-width:480px){
+.sbn-header .sbn-hd-nav{gap:8px}
+.sbn-header .sbn-hd-btn > svg + span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sbn-header .sbn-hd-btn{padding:7px 10px}
+}
+/* Under 600px WordPress moves the toolbar offset from html onto #wpbody; the header sits above that padding. */
+@media screen and (max-width:600px){body.sbn-screen #wpcontent{padding-top:46px}body.sbn-screen #wpbody{padding-top:0}}
+.sbn-tb-overlay{z-index:100000}
+.sbn-ub-search svg{flex:none}
+.sbn-pl3-info b a{color:inherit;text-decoration:none}.sbn-pl3-info b a:hover,.sbn-pl3-info b a:focus-visible{text-decoration:underline}
+/* Confirm dialog (nav.js ask()): the Support page's card look. */
+.sbn-confirm{max-width:min(420px,calc(100vw - 32px));padding:24px;border:0;border-radius:8px;background:#fff;color:var(--sbn-ink);box-shadow:0 10px 30px rgb(0 0 0 / .18);font-family:var(--sbn-font-ui);font-size:14px}
+.sbn-confirm::backdrop{background:var(--sbn-color-overlay-backdrop)}
+/* Open and close on the native <dialog> with the design's modal motion (shell.js PLATFORMS_MODAL_CSS: fade and rise in 200ms ease-out); the close plays out before display:none (browsers without @starting-style just show it instantly). */
+.sbn-confirm{opacity:0;transform:scale(.96) translateY(8px);transition:opacity var(--sbn-duration-200) var(--sbn-ease-out),transform var(--sbn-duration-200) var(--sbn-ease-out),overlay .2s allow-discrete,display .2s allow-discrete}
+.sbn-confirm[open]{opacity:1;transform:scale(1) translateY(0)}
+.sbn-confirm::backdrop{opacity:0;transition:opacity var(--sbn-duration-200) var(--sbn-ease-out),overlay .2s allow-discrete,display .2s allow-discrete}
+.sbn-confirm[open]::backdrop{opacity:1}
+@starting-style{.sbn-confirm[open]{opacity:0;transform:scale(.96) translateY(8px)}.sbn-confirm[open]::backdrop{opacity:0}}
+.sbn-confirm p{margin:0 0 20px;line-height:1.6}
+.sbn-confirm-act{display:flex;justify-content:flex-end;gap:8px}
+.sbn-copy-box{display:block;box-sizing:border-box;width:100%;height:240px;margin:0 0 20px;font:12px/1.5 Menlo,Consolas,monospace;white-space:pre;resize:vertical}
+/* All Feeds header, every builder (Vue, sb-customizer, feed-framework, Social Wall): the design's .section-header.
+   Title left, blue .sbi-btn.sb-btn-blue Add New at the right of the same row, 33px below the nav, 20px above the list. */
+body.sbn-screen [class*="-full-wrapper"]:has(> :is(.sbi-fb-wlcm-header,.cff-fb-wlcm-header,.ctf-fb-wlcm-header,.sbc-yt-wlcm-header)),
+body:is(.toplevel_page_sbr,.toplevel_page_sbtt) .sb-full-wrapper:has(> .sb-dashboard-heading > h2.sb-h2 + .sb-dashboard-action-btns),
+body.sbn-screen main:has(> div > .sbf\:w-full > div:first-child > h1 + button),
+body.toplevel_page_sbsw .sw-all-feeds-page{padding-top:19px;padding-left:53px;padding-right:53px}
+body.sbn-screen :is(.sbi-fb-wlcm-header,.cff-fb-wlcm-header,.ctf-fb-wlcm-header,.sbc-yt-wlcm-header),
+body:is(.toplevel_page_sbr,.toplevel_page_sbtt) .sb-full-wrapper > .sb-dashboard-heading:has(> h2.sb-h2 + .sb-dashboard-action-btns),
+body.sbn-screen .sbf\:w-full > div:first-child:has(> h1 + button),
+body.toplevel_page_sbsw .sw-all-feeds-page > div:has(> h1 + .sw-add-new-feed-btn){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;margin:14px 0 20px;padding:0;min-height:40px}
+:is(.sbi-fb-wlcm-header,.cff-fb-wlcm-header,.ctf-fb-wlcm-header,.sbc-yt-wlcm-header) > h2,
+body:is(.toplevel_page_sbr,.toplevel_page_sbtt) .sb-full-wrapper > .sb-dashboard-heading > h2.sb-h2,
+body.sbn-screen .sbf\:w-full > div:first-child > h1:has(+ button),
+body.toplevel_page_sbsw .sw-all-feeds-page > div > h1:has(+ .sw-add-new-feed-btn){margin:0;padding:0;flex:0 1 auto;width:auto!important;min-width:0;font-family:var(--sbn-font-ui);font-size:32px!important;line-height:40px!important;font-weight:600;letter-spacing:normal;color:#141B38} /* !important: Facebook sets 26px and YouTube 75% width by id under 782px */
+:is(.sbi-fb-wlcm-header,.cff-fb-wlcm-header,.ctf-fb-wlcm-header,.sbc-yt-wlcm-header) > .sb-positioning-wrap,
+body:is(.toplevel_page_sbr,.toplevel_page_sbtt) .sb-dashboard-heading > .sb-dashboard-action-btns{display:flex;gap:8px;margin:0;width:auto!important} /* the Vue builders size it 432px by id for the onboarding tooltip */
+body.sbn-screen :is(.sbi-fb-wlcm-header,.cff-fb-wlcm-header,.ctf-fb-wlcm-header,.sbc-yt-wlcm-header) :is(.sbi-fb-btn-new,.cff-fb-btn-new,.ctf-fb-btn-new,.sbc-yt-btn-new),
+body:is(.toplevel_page_sbr,.toplevel_page_sbtt) .sb-full-wrapper > .sb-dashboard-heading .sb-dashboard-btn,
+body.sbn-screen .sbf\:w-full > div:first-child > h1 + button,
+body.toplevel_page_sbsw .sw-all-feeds-page .sw-add-new-feed-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;min-height:0;margin:0;width:auto!important;height:auto!important;padding:7px 20px;border:1px solid #096292;border-radius:2px;background:var(--sbn-blue)!important;color:#fff;font-family:var(--sbn-font-ui);font-size:14px;line-height:22px;font-weight:600;letter-spacing:.2px;text-decoration:none;white-space:nowrap;flex-direction:row!important;box-shadow:none;transform:none;cursor:pointer;transition:background-color .15s ease-in-out}
+body.wp-admin :is(.sbi-fb-wlcm-header,.cff-fb-wlcm-header,.ctf-fb-wlcm-header,.sbc-yt-wlcm-header,.sb-dashboard-heading,.sw-all-feeds-page) :is(.sbi-fb-btn-new,.cff-fb-btn-new,.ctf-fb-btn-new,.sbc-yt-btn-new,.sb-dashboard-btn,.sw-add-new-feed-btn):is(:hover,:focus,:active){background:#00527e!important;color:#fff;border-color:#096292;box-shadow:none;transform:none}
+body.sbn-screen .sbf\:w-full > div:first-child > h1 + button:is(:hover,:focus,[data-hovered],[data-pressed]){background:#00527e!important;color:#fff;border-color:#096292;box-shadow:none;transform:none}
+:is(.sbi-fb-btn-new,.cff-fb-btn-new,.ctf-fb-btn-new,.sbc-yt-btn-new,.sb-dashboard-btn,.sw-add-new-feed-btn):focus-visible,
+body.sbn-screen .sbf\:w-full > div:first-child > h1 + button:is(:focus-visible,[data-focus-visible]){outline:var(--sbn-ring-width-2) solid var(--sbn-color-focus-ring);outline-offset:2px}
+:is(.sbi-fb-btn-new,.cff-fb-btn-new,.ctf-fb-btn-new,.sbc-yt-btn-new,.sb-dashboard-btn,.sw-add-new-feed-btn) :is(svg,.sb-btn-icon),
+body.sbn-screen .sbf\:w-full > div:first-child > h1 + button svg{position:static;flex:none;order:-1;width:14px!important;height:14px!important;margin:0!important;fill:currentColor;transform:none} /* !important: the sb-customizer icon span sets its size inline and its margin by icon side; order: the icon leads, as the design */
+.sb-dashboard-btn .sb-btn-icon svg{width:14px!important;height:14px!important}
+.sw-add-new-feed-btn > div{gap:8px;font:inherit;line-height:inherit}
+body.toplevel_page_sbsw .sw-all-feeds-page > div:has(> h1 + .sw-add-new-feed-btn) + div > :first-child{margin-top:0} /* the header owns the 20px above the list */
+@media screen and (max-width:782px){
+body.sbn-screen [class*="-full-wrapper"]:has(> :is(.sbi-fb-wlcm-header,.cff-fb-wlcm-header,.ctf-fb-wlcm-header,.sbc-yt-wlcm-header)),
+body:is(.toplevel_page_sbr,.toplevel_page_sbtt) .sb-full-wrapper:has(> .sb-dashboard-heading > h2.sb-h2 + .sb-dashboard-action-btns),
+body.sbn-screen main:has(> div > .sbf\:w-full > div:first-child > h1 + button),
+body.toplevel_page_sbsw .sw-all-feeds-page{padding-left:16px;padding-right:16px} /* the design's 16px phone gutter */
+body.sbn-screen:has(:is(.sbi-fb-wlcm-header,.cff-fb-wlcm-header,.ctf-fb-wlcm-header,.sbc-yt-wlcm-header)) #wpcontent{padding-left:0!important} /* Instagram Pro zeroes it only under another menu's body class, so its row sat 10px in */
+}
+body.wp-admin :is(.sbi-settings-cta .sbi-cta-title .sbi-cta-discount-label,.cff-settings-cta .cff-cta-title .cff-cta-discount-label,.ctf-settings-cta .ctf-cta-title .ctf-cta-discount-label){height:auto;min-height:35px;padding-top:4px;padding-bottom:4px} /* All Feeds upgrade box: the 50% OFF label grows when its text wraps (plugins fix it at 35px), at any width */
+body.wp-admin :is(.sbi-cta-discount-label,.cff-cta-discount-label,.ctf-cta-discount-label) > svg{flex-shrink:0} /* the tag icon keeps its 20px when the text wraps */
+/* Phones: the plugins' own upsell and notice blocks (sb-customizer bottom banner and Collections / Review Alerts /
+   Trust Badges pages, YouTube's CTA, Facebook and YouTube notice bars) are laid out for desktop and push the page
+   wider than the screen. Stack them: picture, text, buttons, each full width. Layout only, the content stays.
+   body.wp-admin, not .sbn-screen: the feed editors (feed_id=) carry no nav class, and this file loads on SB screens only. */
+@media screen and (max-width:600px){
+body.wp-admin :is(.sb-bottom-banner-top,.sb-bottom-banner-pro-top,.sb-bottom-banner-pro-content,.sb-bottom-banner-content .sb-upsell-modal-content){flex-direction:column;align-items:stretch;row-gap:16px;padding-right:0;min-width:0}
+body.wp-admin :is(.sb-bottom-banner-top-content,.sb-bottom-banner-pro-content){min-width:0;width:auto;max-width:100%}
+body.wp-admin .sb-bottom-banner-top-icon{float:none}
+body.wp-admin .sb-bottom-banner-pro-img{float:none;height:auto;text-align:center}
+body.wp-admin .sb-bottom-banner-pro-content{padding-left:16px;padding-right:16px} /* the All Access card text sat on the card edges */
+body.wp-admin .sb-bottom-banner-pro-img img{float:none;max-width:100%;height:auto;max-height:166px}
+body.wp-admin .sb-bottom-banner-content .sb-upsell-modal-content strong{flex:none}
+body.wp-admin .sb-bottom-banner-action-btns{flex-direction:column;align-items:stretch;gap:8px}
+body.wp-admin :is(.sb-bottom-banner-action-btns,.sb-bottom-banner-pro-top) .sb-btn{width:100%;height:auto;min-height:38px;margin:0;justify-content:center;white-space:normal;text-align:center}
+body.wp-admin .sb-bottom-banner-features-list{grid-template-columns:minmax(0,1fr)}
+body.wp-admin .sb-bottom-banner-features-item{height:auto;border-right:0}
+body.wp-admin .sb-bottom-banner-pro-footer{display:flex;flex-wrap:wrap;row-gap:6px}
+body.wp-admin .sb-single-collection-empty{grid-template-columns:minmax(0,1fr);row-gap:24px;height:auto}
+body.wp-admin .sb-single-collection-icon{height:auto;min-height:0;overflow:hidden;justify-content:center}
+body.wp-admin .sb-single-collection-empty-text{min-width:0}
+body.wp-admin .sb-single-collection-steps{grid-template-columns:minmax(0,1fr);row-gap:12px}
+body.wp-admin .sb-single-collection-step-item-icon{max-width:100%;overflow:hidden}
+body.wp-admin .sbc-builder-footer-free-wrapper{padding-left:16px;padding-right:16px}
+body.wp-admin .sbc-settings-cta :is(.sbc-cta-head-inner,.sbc-cta-title){flex-direction:column;align-items:flex-start;gap:16px}
+body.wp-admin .sbc-settings-cta .sbc-plugin-title{min-width:0;max-width:100%}
+body.wp-admin .sbc-settings-cta .sbc-cta-title .sbc-plugin-logo{margin-right:0}
+body.wp-admin .sbc-settings-cta .sbc-cta-title .sbc-cta-discount-label{width:auto!important;height:auto!important;max-width:100%;margin-right:0}
+body.wp-admin :is(.sbi-settings-cta .sbi-cta-title .sbi-cta-discount-label,.cff-settings-cta .cff-cta-title .cff-cta-discount-label,.ctf-settings-cta .ctf-cta-title .ctf-cta-discount-label){max-width:100%;margin-right:0}
+body.wp-admin .sbc-settings-cta .sbc-cta-boxes{flex-direction:column;margin-left:0}
+body.wp-admin .sbc-settings-cta .sbc-cta-box:not(:last-child){border-right:0;border-bottom:1px solid #E8E8EB}
+body.wp-admin .sbc-settings-cta .sbc-cta-much-more{flex-direction:column}
+body.wp-admin :is(.sb-bottom-banner-action-btns,.sb-bottom-banner-pro-top) .sb-btn{padding-top:8px;padding-bottom:8px;line-height:20px} /* line-height here too: TikTok prints the label as bare text in the button */
+body.wp-admin :is(.sb-bottom-banner-action-btns,.sb-bottom-banner-pro-top) .sb-btn span:not(.sb-btn-icon){line-height:20px;height:auto} /* any depth: TikTok nests the discount label one level below */
+/* The one-line notice bars over the feed editor keep their height (the editor sits under them) and scroll sideways themselves. */
+body.wp-admin :is(.cff-header-notice,.sby-license-expired-agp){box-sizing:border-box!important;width:100%!important;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;justify-content:flex-start} /* !important: their own rules set a fixed width by id */
+body.wp-admin .sby-license-expired-agp-message{flex:none}
+body.wp-admin :is(.cff-header-notice .cff-dismiss,.sby-license-expired-agp .sby-dismiss){background:inherit}
+body.wp-admin .sb-plugins-box .sb-box-bg-image img{max-width:100%;height:auto}
+}
+/* Phones: Reviews Collections (sb-customizer bundle). The heading row and its action buttons wrap instead of pushing
+   the page wider than the screen (they covered each other), and the Add Review side panel takes the full width. */
+@media screen and (max-width:782px){
+body.wp-admin .sb-dashboard-heading:has(> .sb-dashboard-action-btns){flex-wrap:wrap;row-gap:12px}
+body.wp-admin .sb-dashboard-action-btns{flex-wrap:wrap;row-gap:8px;max-width:100%}
+body.wp-admin .sb-scollection-top{flex-wrap:wrap;row-gap:16px}
+body.wp-admin .sb-scollection-heading-ctn{flex:1 1 100%;min-width:0;flex-wrap:wrap}
+body.wp-admin .sb-scollection-top-actions{flex-wrap:wrap;row-gap:8px;margin-left:0;max-width:100%}
+body.wp-admin .sb-collection-form-fs .sb-collection-form-content{width:100%!important} /* !important: the bundle sets 95% with !important */
+body.wp-admin .sb-form-subm-highlight-ctn{flex-wrap:wrap;row-gap:16px}
+body.wp-admin .sb-form-subm-text{flex:1 1 0;min-width:0}
+body.wp-admin .sb-form-subm-actions{flex:1 1 100%;margin-left:0;max-width:100%}
+body.wp-admin .sb-form-subm-actions .sb-btn{max-width:100%;white-space:normal}
+body.wp-admin .sb-moderation-filter-ctn{flex-wrap:wrap;row-gap:8px}
+body.wp-admin .sb-moderation-filter-ctn .sb-input-ctn{flex:1 1 100%}
+body.wp-admin .sb-moderation-pagination{flex-wrap:wrap;row-gap:8px;margin-left:0;max-width:100%}
+}
+/* Phones: a feed editor URL for a feed that no longer exists falls back to the plugin's old All Feeds header
+   (Instagram, Facebook, X): logo stays, the Social Wall links row scrolls sideways inside the header. */
+@media screen and (max-width:782px){
+body.wp-admin :is(.sbi-fb-header,.cff-fb-header,.ctf-fb-header) :is(.sbi-fb-header-left,.cff-fb-header-left,.ctf-fb-header-left){min-width:0;flex:1 1 auto}
+body.wp-admin :is(.sbi-fb-header,.cff-fb-header,.ctf-fb-header) .sb-social-wall-link-wrap{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+body.wp-admin :is(.sbi-fb-header,.cff-fb-header,.ctf-fb-header) :is(.sbi-fb-hd-logo,.cff-fb-hd-logo,.ctf-fb-hd-logo,.sbi-fb-header-right,.cff-fb-header-right,.ctf-fb-header-right){flex:none}
+}
+
+/* Notices stacked above a plugin page's heading: the plugins' own admin_notices (Instagram, Facebook, X, YouTube) and the
+   TikTok and Reviews adminNoticeContent section. WordPress's .notice margin (5px 15px 2px) indented a notice 15px from the
+   review card under it and left the two 2px apart, so they ran together. Page content edges and one gap, as on the Settings page.
+   The first one keeps the place the review card alone had (released); the last one keeps its distance to the heading. */
+#wpbody #wpbody-content :is(.sbi-fb-full-wrapper,.cff-fb-full-wrapper,.ctf-fb-full-wrapper,.sbc-yt-full-wrapper,.sb-full-wrapper > section.sb-fs:first-child) > :is(.notice,div.error,div.updated,[id$="-notifications"]) {
+	margin-left:0;
+	margin-right:0;
+}
+#wpbody #wpbody-content :is(.sbi-fb-full-wrapper,.cff-fb-full-wrapper,.ctf-fb-full-wrapper,.sbc-yt-full-wrapper,.sb-full-wrapper > section.sb-fs:first-child) > :is(.notice,div.error,div.updated):first-child {
+	margin-top:0;
+}
+#wpbody #wpbody-content :is(.sbi-fb-full-wrapper,.cff-fb-full-wrapper,.ctf-fb-full-wrapper,.sbc-yt-full-wrapper,.sb-full-wrapper > section.sb-fs:first-child) > :is(.notice,div.error,div.updated,[id$="-notifications"]):has(+ :is(.notice,div.error,div.updated,[id$="-notifications"])) {
+	margin-bottom:0;
+}
+#wpbody #wpbody-content :is(.sbi-fb-full-wrapper,.cff-fb-full-wrapper,.ctf-fb-full-wrapper,.sbc-yt-full-wrapper,.sb-full-wrapper > section.sb-fs:first-child) > :is(.notice,div.error,div.updated,[id$="-notifications"]) + :is(.notice,div.error,div.updated,[id$="-notifications"]) {
+	margin-top:var(--sbn-space-6);
+}
+
+/* Plugin notification boxes (review prompt, sale, announcements). Each feed plugin ships its own
+   copy of this box with its own button colours, sizes and offsets, so the same notice looked
+   different on every plugin and on every screen. One look for all of them, on every plugin screen:
+   the settings page buttons, one message at a time, pager and close button on one row. */
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) {
+	min-height:74px; /* the 42px icon with 16px above and below: no empty band under a one-line notice */
+	padding-top:16px;
+	padding-bottom:16px;
+	padding-right:56px; /* the close button */
+	border-radius:4px;
+	box-shadow:0 0 0 1px #e5e7eb,0 1px 2px 0 rgb(0 0 0 / .05);
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) .title {
+	margin:0 !important;
+	font-size:16px !important;
+	font-weight:600;
+	line-height:25px;
+	letter-spacing:-.01em;
+	color:#141b38;
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) .content {
+	margin:2px 0 0 !important;
+	font-size:14px;
+	line-height:22px;
+	color:#434960;
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) .buttons {
+	display:flex;
+	flex-wrap:wrap;
+	gap:8px;
+	margin:16px 0 0 !important;
+}
+/* Room for the pager only when it shows: the plugins drop it for a single message. */
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications):has(> .navigation):has(.message.current) {
+	min-height:96px;
+	padding-right:136px;
+}
+/* Instagram prints one box per message, each with its own pager and every message hidden, and merges
+   them in a footer script. Until that runs, show the first box with its first message and no pager,
+   so the page never paints empty boxes that then collapse and move the settings up. */
+#sbi-notifications ~ #sbi-notifications,
+#cff-notifications ~ #cff-notifications,
+#ctf-notifications ~ #ctf-notifications,
+#sby-notifications ~ #sby-notifications,
+#sbtt-notifications ~ #sbtt-notifications,
+#sbr-notifications ~ #sbr-notifications {
+	display:none !important;
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) .messages:not(:has(> .message.current)) > .message:first-child {
+	display:block;
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications):not(:has(.message.current)) .navigation {
+	display:none;
+}
+/* Step 1 of the review prompt keeps its Yes / No beside the question, a gap apart, and wraps them
+   under it on narrow screens. *= not $=: Instagram's class list ends in "current", so $= missed it.
+   Only while step 1 shows (Instagram and TikTok mark it current, the others show it outside the list). */
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) .messages > [class*="_review_step1_notice"]:is(.current,:not(.message)),
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) .messages:not(:has(> .message.current)) > [class*="_review_step1_notice"]:first-child,
+#wpbody [class*="_review_notice_step_1"] {
+	display:flex;
+	flex-wrap:wrap;
+	align-items:center;
+	gap:var(--sbn-space-2) var(--sbn-space-4);
+}
+/* Review Yes / No are the design buttons (.btn, .btn.primary) on every plugin and screen: in the
+   notification box, and in the new-user review notice that Facebook, Instagram, X, YouTube and Reviews
+   print on WordPress screens (.xxx_review_notice_step_1, step 2 .xxx_review_notice). */
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) [class*="-btns"],
+#wpbody [class*="_review_notice_step_1"] [class*="-notice-consent-btns"],
+#wpbody :is(.cff_review_notice,.sbi_review_notice,.ctf_review_notice,.sby_review_notice,.sbr_review_notice) [class*="-notice-links"] {
+	display:inline-flex;
+	gap:var(--sbn-space-2);
+	margin:0 !important;
+	vertical-align:middle;
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) :is(.buttons,[class*="-btns"]) > :is(a,button),
+#wpbody :is([class*="_review_notice_step_1"] [class*="-notice-consent-btns"],:is(.cff_review_notice,.sbi_review_notice,.ctf_review_notice,.sby_review_notice,.sbr_review_notice) [class*="-notice-links"]) > :is(a,button) {
+	display:inline-flex;
+	align-items:center;
+	height:auto;
+	min-width:0;
+	margin:0 !important;
+	padding:8px 12px !important;
+	font:inherit;
+	font-size:14px !important;
+	font-weight:600 !important;
+	line-height:21px !important;
+	letter-spacing:normal;
+	text-decoration:none !important;
+	white-space:nowrap;
+	color:#101828 !important;
+	background:#f9fafb !important;
+	border:1px solid rgb(0 0 0 / .1) !important;
+	border-radius:6px !important;
+	box-shadow:0 1px 3px 0 rgb(0 0 0 / .1),0 1px 2px -1px rgb(0 0 0 / .1),inset 0 1px 0 #fff;
+	cursor:pointer;
+	transition:all 150ms cubic-bezier(0,0,.2,1);
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) :is(.buttons,[class*="-btns"]) > :is(a,button):hover,
+#wpbody :is([class*="_review_notice_step_1"] [class*="-notice-consent-btns"],:is(.cff_review_notice,.sbi_review_notice,.ctf_review_notice,.sby_review_notice,.sbr_review_notice) [class*="-notice-links"]) > :is(a,button):hover {
+	background:#f3f4f6 !important;
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) :is(.buttons,[class*="-btns"]) > :is(a,button):focus-visible,
+#wpbody :is([class*="_review_notice_step_1"] [class*="-notice-consent-btns"],:is(.cff_review_notice,.sbi_review_notice,.ctf_review_notice,.sby_review_notice,.sbr_review_notice) [class*="-notice-links"]) > :is(a,button):focus-visible {
+	outline:4px solid rgb(134 208 249 / .4);
+	outline-offset:0;
+}
+/* Close and pager: the shared ring (the pale halo above was about 1.2:1 on the white card). */
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) :is(.dismiss,.navigation :is(a,button)):focus-visible {
+	outline:var(--sbn-ring-width-2) solid var(--sbn-color-focus-ring);
+	outline-offset:2px;
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) :is(.buttons,[class*="-btns"]) > :is(a,button):is([class*="-btn-blue"],[class*="-btn-orange"],[class*="-btn-green"]),
+#wpbody :is([class*="_review_notice_step_1"] [class*="-notice-consent-btns"],:is(.cff_review_notice,.sbi_review_notice,.ctf_review_notice,.sby_review_notice,.sbr_review_notice) [class*="-notice-links"]) > :is(a,button):is([class*="-btn-blue"],[class*="-btn-orange"],[class*="-btn-green"]) {
+	color:#fff !important;
+	text-shadow:0 1px 0 rgb(0 0 0 / .15);
+	background:#0068a0 !important;
+	border-color:#0068a0 !important;
+	box-shadow:0 1px 3px 0 rgb(0 64 99 / .3),0 1px 2px -1px rgb(0 64 99 / .3),inset 0 1px 0 rgb(255 255 255 / .2);
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) :is(.buttons,[class*="-btns"]) > :is(a,button):is([class*="-btn-blue"],[class*="-btn-orange"],[class*="-btn-green"]):hover,
+#wpbody :is([class*="_review_notice_step_1"] [class*="-notice-consent-btns"],:is(.cff_review_notice,.sbi_review_notice,.ctf_review_notice,.sby_review_notice,.sbr_review_notice) [class*="-notice-links"]) > :is(a,button):is([class*="-btn-blue"],[class*="-btn-orange"],[class*="-btn-green"]):hover {
+	background:#005b8c !important;
+	border-color:#005b8c !important;
+}
+/* The plugins place the close button and the pager with fixed offsets, so on a one-line notice
+   they overlapped. The close button takes the top right corner, the pager the bottom right
+   corner, and the box is tall enough that the two never meet. */
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) .dismiss {
+	top:13px; /* centred on the heading's first line (16px + 25px / 2) */
+	right:10px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	width:32px !important;
+	height:32px !important;
+	margin:0;
+	padding:0;
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) .navigation {
+	top:auto;
+	bottom:12px;
+	right:10px;
+	transform:none;
+}
+/* Step 1 of the review prompt sits outside the pager's .message list, so it stayed on screen
+   above the next message. Hide it while another message shows (TikTok's step 1 is itself the current message, so keep it). */
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) .messages:has(> .message.current:not(.rn_step_2):not([class$="_review_step1_notice"])) > [class$="_review_step1_notice"] {
+	display:none;
+}
+/* A one-line step 1 row (question, Yes, No) is centred on the icon: the X follows it (16px + 42px / 2). */
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications):has(> .messages > [class*="_review_step1_notice"]:is(.current,:not(.message)):not([style*="none"])) .dismiss,
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications):not(:has(.message.current)):has(> .messages > [class*="_review_step1_notice"]:first-child) .dismiss { /* no nested :has(), it would void the rule */
+	top:21px;
+}
+/* Narrow screens: the text takes the full width, with room above the pager for the buttons. */
+@media screen and (max-width:782px) {
+	#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) {
+		padding-right:52px;
+	}
+	/* Room for the pager only when there is one (a single message has none). */
+	#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications):has(> .navigation):has(.message.current) {
+		padding-bottom:56px;
+	}
+}
+/* The icon sits in the same 42px gutter on every plugin, so the text starts at the same place. */
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) :is(.bell,.thumb) {
+	top:16px !important;
+	left:24px;
+	width:42px;
+	height:auto;
+}
+#wpbody :is(#sbi-notifications,#cff-notifications,#ctf-notifications,#sby-notifications,#sbtt-notifications,#sbr-notifications) :is(.bell,.thumb) > :is(img,svg) {
+	display:block;
+	width:100%;
+	height:auto;
+}
+/* All Feeds (Instagram, Facebook, X): before Vue mounts, the raw template (hidden tooltips, the legacy feeds table) is wider than the window for a moment, so the page flashed a horizontal scrollbar while loading. Clip keeps sticky and fixed parts working. */
+body.sbn-screen:is([class*="_page_sbi-feed-builder"],[class*="_page_cff-feed-builder"],[class*="_page_ctf-feed-builder"]) #wpbody-content{overflow-x:clip}

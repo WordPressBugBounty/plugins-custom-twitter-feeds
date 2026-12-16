@@ -64,7 +64,7 @@ class CTF_Connect_Bootstrap
 			CTF_State_Token::consume($state, 'connect');
 			wp_die(
 				esc_html__('AI write access has been disabled since this link was created.', 'custom-twitter-feeds'),
-				esc_html__('Twitter Feed', 'custom-twitter-feeds'),
+				( ctf_should_rebrand_to_x() ? esc_html__('X Feed', 'custom-twitter-feeds') : esc_html__('Twitter Feed', 'custom-twitter-feeds') ),
 				array('response' => 403, 'back_link' => true)
 			);
 		}
@@ -74,7 +74,7 @@ class CTF_Connect_Bootstrap
 					'This connect link is invalid or has expired. Ask your AI assistant for a new one.',
 					'custom-twitter-feeds'
 				),
-				esc_html__('Twitter Feed', 'custom-twitter-feeds'),
+				( ctf_should_rebrand_to_x() ? esc_html__('X Feed', 'custom-twitter-feeds') : esc_html__('Twitter Feed', 'custom-twitter-feeds') ),
 				array('response' => 403, 'back_link' => true)
 			);
 		}

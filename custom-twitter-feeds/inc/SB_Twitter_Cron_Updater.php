@@ -147,16 +147,15 @@ class SB_Twitter_Cron_Updater {
 		if ( $ctf_cache_cron_interval === '12hours' || $ctf_cache_cron_interval === '24hours' ) {
 			$relative_time_now = time() + ctf_get_utc_offset();
 			$base_day = strtotime( date( 'Y-m-d', $relative_time_now ) );
-			$add_time = $ctf_cache_cron_am_pm === 'pm' ? (int)$ctf_cache_cron_time + 12 : (int)$ctf_cache_cron_time;
+			// 12-hour clock to 24-hour: 12 am is 0, 12 pm is 12.
+			$add_time = ((int)$ctf_cache_cron_time % 12) + ($ctf_cache_cron_am_pm === 'pm' ? 12 : 0);
 			$utc_start_time = $base_day + (($add_time * 60 * 60) - ctf_get_utc_offset());
 			$utc_start_time += self::get_cron_start_jitter();
 
-			if ( $utc_start_time < time() ) {
-				if ( $ctf_cache_cron_interval === '12hours' ) {
-					$utc_start_time += 60*60*12;
-				} else {
-					$utc_start_time += 60*60*24;
-				}
+			// Advance until the first run is in the future.
+			$step = $ctf_cache_cron_interval === '12hours' ? 60*60*12 : 60*60*24;
+			while ( $utc_start_time < time() ) {
+				$utc_start_time += $step;
 			}
 
 			if ( $ctf_cache_cron_interval === '12hours' ) {

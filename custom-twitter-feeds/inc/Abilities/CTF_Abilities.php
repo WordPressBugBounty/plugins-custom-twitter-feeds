@@ -223,6 +223,7 @@ class CTF_Abilities
 		if (
 			$this->rebuilding
 			|| !$response instanceof \WP_HTTP_Response
+			|| $response->get_status() >= 400 // errors keep core's {code, message, data} shape
 			|| !$this->is_discovery_route($request)
 			|| CTF_Write_Gate::is_enabled()
 		) {
@@ -236,7 +237,7 @@ class CTF_Abilities
 		}
 
 		$data = $response->get_data();
-		if (!is_array($data)) {
+		if (!is_array($data) || !wp_is_numeric_array($data)) { // only a list of abilities is filtered
 			return $response;
 		}
 		$headers = $response->get_headers();

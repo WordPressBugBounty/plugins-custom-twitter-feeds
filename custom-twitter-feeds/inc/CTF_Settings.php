@@ -266,6 +266,13 @@ class CTF_Settings {
 	 * @return array
 	 */
 	public static function legacy_shortcode_atts( $atts, $db ) {
+		// Settings > Translations says empty fields use the English defaults: a string saved empty falls back,
+		// as builder feeds do (CTF_Feed_Saver::settings_defaults). Only this local copy changes.
+		foreach ( array( 'buttontext', 'retweetedtext', 'inreplytotext', 'mtime', 'htime', 'nowtime' ) as $key ) {
+			if ( isset( $db[ $key ] ) && is_string( $db[ $key ] ) && '' === trim( $db[ $key ] ) ) {
+				unset( $db[ $key ] );
+			}
+		}
 		$s_options = [
 			'author',
 			'avatar',

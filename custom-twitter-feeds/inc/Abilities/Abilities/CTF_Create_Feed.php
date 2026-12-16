@@ -35,7 +35,7 @@ class CTF_Create_Feed extends CTF_Ability
 		unset($writable['feed_name']);
 
 		return array(
-			'label'               => __('Create a Twitter Feed', 'custom-twitter-feeds'),
+			'label'               => ( ctf_should_rebrand_to_x() ? __('Create an X Feed', 'custom-twitter-feeds') : __('Create a Twitter Feed', 'custom-twitter-feeds') ),
 			'description'         => __('Creates a new feed showing the connected account\'s own timeline, like the Feed Builder does: an optional feed template and optional quick settings. Use set-feed-type-and-terms afterwards to point it at a specific handle. Returns the new feed id and its shortcode. The free plugin supports one feed: once a feed exists this is refused (edit it with update-feed-settings). Requires AI write access. A setting that is not in this schema may be a Pro-only feature: call describe-settings-schema (pro_only) or get-pro-features.', 'custom-twitter-feeds'), // phpcs:ignore Generic.Files.LineLength.TooLong -- single literal for make-pot
 			'input_schema'        => array(
 				'type'                 => 'object',

@@ -169,6 +169,15 @@ if (!function_exists('Smashballoon\TwitterFeed\Vendor\Smashballoon\Framework\sb_
         return $active_plugins;
     }
 }
+// Shared "Social Feeds" admin nav. Each bundled copy joins; the newest one owns it.
+// composer post-install scripts load this file outside WordPress, where is_admin() does not exist.
+if (function_exists('is_admin') && is_admin() && class_exists(Packages\Navigation\NavManager::class)) {
+    Packages\Navigation\NavManager::boot();
+}
+// Shared settings page (SBR-83). Each bundled copy joins; the newest one owns it.
+if (function_exists('is_admin') && is_admin() && class_exists(Packages\Settings\Takeover::class)) {
+    Packages\Settings\Takeover::boot();
+}
 if (function_exists('add_action') === \true && function_exists(__NAMESPACE__ . '\sb_stack_frontend_notices') === \false) {
     /**
      * Stack the admin-only floating notices of every Smash Balloon plugin in one

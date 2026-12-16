@@ -4,13 +4,13 @@ Contributors: smashballoon, craig-at-smash-balloon, am, smub
 Support Website: https://smashballoon.com/custom-twitter-feeds/
 Tags: Twitter, Twitter feed, X feed, Twitter widget, Custom Twitter Feed
 Requires at least: 5.3
-Tested up to: 7.1
-Stable tag: 2.12.0
+Tested up to: 7.2
+Stable tag: 2.13.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Display X posts (Twitter tweets) from any public user account in a clean, attractive looking feed that updates weekly.
+Display X posts (Twitter tweets) from any public user account in a clean, attractive looking feed that updates every 3 days.
 
 == Description ==
 Display a **completely customizable**, **responsive** and **search engine crawlable** X feed or Twitter feed on your website. The Custom Twitter Feeds plugin will display any user timeline posts or tweets that completely match the look and feel of your site and includes tons of customization options!
@@ -23,7 +23,7 @@ https://vimeo.com/1166356295
 * X posts (Twitter feed) content is **crawlable by search engines**, adding SEO value to your site
 * **Completely responsive and mobile-optimized** – your Twitter feed looks great on any screen size and on any device
 * Easily display an X Feed (Twitter feed) from any Twitter user – you can quickly connect 1 public Twitter account for absolutely free
-* Using our Site Key and a verified email address, you can **automatically refresh your Twitter feed** once a week so you can showcase fresh Twitter content on your site at zero cost
+* Using our Site Key and a verified email address, you can **automatically refresh your Twitter feed** every 3 days so you can showcase fresh Twitter content on your site at zero cost
 * Post caching means that your Twitter feed loads **lightning fast**.
 * **Load more** of your Tweets with the 'Load More' button
 * Built-in easy to use "Custom Twitter Feeds" Widget makes it easy to display tweets from any public Twitter account
@@ -239,6 +239,28 @@ If you're still having trouble displaying your Tweets after trying the common is
 Sharing anonymous usage data with Smash Balloon and receiving in-plugin notifications are both off until you opt in, either in the one-time data sharing prompt or under Twitter Feeds > Settings > Data Sharing. You can turn them off again at any time on that tab. When off, no usage data is sent, and in-plugin notifications and About Us page content are not loaded from Smash Balloon. See what is shared: https://smashballoon.com/data-sharing-permissions/
 
 == Changelog ==
+= 2.13.0 =
+* New: All your Smash Balloon plugins now share one admin menu, so you can move between them, reach a single Support page and add another platform from one place. The new More Platforms window lets you install or activate other Smash Balloon plugins in one click. [See every platform in the All Access Bundle](https://smashballoon.com/pricing/all-access/?utm_source=changelog&utm_medium=sharedmenu&utm_campaign=twitter-free-readme)
+* Tweak: Settings now live on one shared Smash Balloon Settings page across your Smash Balloon plugins. Your existing settings carry over.
+* Tweak: Older options like Custom CSS and Custom JavaScript are now read-only in Settings. Your code keeps working on your site, and you can reset them with a backup you can restore. To add or change custom code, use WPCode.
+* New: You can give Smash Balloon support a temporary login that expires after 14 days. No login is created until you generate the link.
+* New: Added a "Delete all platform data" action to Settings. It clears cached feeds, link previews, resized images, cached videos and connected accounts, and keeps your settings and feeds.
+* Tweak: The data-sharing prompt no longer opens over the Settings page, the Support page or the admin menu's windows.
+* Tweak: The About Us page now uses content bundled with the plugin.
+* Tweak: The plugin description and Settings now say that feeds update every 3 days, and the daily limit notice says the limit resets within 24 hours.
+* Tweak: "See Demo" and upgrade links now open the X Feed demo pages on smashballoon.com.
+* Tweak: While "Use X branding" is on, admin screens, notices and the Add New wizard now say X and X Feed instead of Twitter, and the review notice shows the X logo.
+* Fix: Importing a file that is not a feed export from this plugin now shows an error instead of creating a broken feed.
+* Fix: Fixed a PHP notice when a feed's saved settings are malformed.
+* Fix: Export Feed Settings no longer fails with an error on hosts that disable some PHP file functions.
+* Fix: With GDPR mode on, the feed builder no longer hangs and every feed on a page loads.
+* Fix: A broken feed left by an earlier import no longer stops All Feeds and the feed builder from loading.
+* Fix: All Feeds now tells you why an action was refused instead of doing nothing.
+* Fix: AI assistants connected through the Abilities API get readable error messages while MCP Write Access is off.
+* Fix: The feed builder no longer shows an error for a feed with no posts.
+* Fix: The All Feeds count now updates right after you duplicate or delete a feed.
+* Fix: Activating the free plugin while X Feed Pro is active no longer causes a fatal error.
+
 = 2.12.0 =
 * New: The Embed Feed popup now uses the shared Embed Feed modal, which can also search your posts, and Add to Page opens the page editor with your X Feed block already inserted. On WordPress versions before 5.8, the Embed button shows your feed shortcode to copy instead.
 * Tweak: If you had opted in to usage tracking before, Data Sharing now stays on after the update.

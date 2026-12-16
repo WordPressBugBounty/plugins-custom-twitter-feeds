@@ -46,6 +46,7 @@ class RecommendedBlocks
                 $installed_plugins[] = $plugin['pro_plugin_path'];
             }
         }
+        SB_Block_Utils::print_x_brand('recommended-blocks');
         wp_localize_script('recommended-blocks', 'recommendedBlocksData', ['siteUrl' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('am_recommended_block_install'), 'plugins' => $active_plugins, 'installedPlugins' => $installed_plugins]);
         wp_enqueue_style('recommended-blocks', plugin_dir_url(__FILE__) . 'dist/recommended.css', [], '1.0.0');
     }

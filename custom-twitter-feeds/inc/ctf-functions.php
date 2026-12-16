@@ -447,3 +447,46 @@ function parse_json_data($data)
 	return is_array($json) ? $json : [];
 }
 
+/**
+ * Deletes any cache or stored data that may contain X platform data: cached and backup feeds,
+ * stored link previews, resized images, cached videos and the connected account tokens.
+ * Used by "Delete all platform data". Settings and feeds stay.
+ */
+function ctf_delete_all_platform_data() {
+	global $wpdb;
+	$options = get_option( 'ctf_options', array() );
+	if ( is_array( $options ) ) {
+		foreach ( array( 'access_token', 'access_token_secret', 'account_handle', 'account_avatar', 'site_access_token', CTF_SITE_ACCESS_TOKEN_KEY ) as $key ) {
+			if ( isset( $options[ $key ] ) ) {
+				$options[ $key ] = '';
+			}
+		}
+		update_option( 'ctf_options', $options );
+	}
+	ctf_clear_cache_sql();
+	$cache_table = $wpdb->prefix . 'ctf_feed_caches';
+	if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $cache_table ) ) === $cache_table ) {
+		$wpdb->query( "DELETE FROM $cache_table" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table name.
+	}
+	if ( class_exists( '\TwitterFeed\Pro\CTF_Twitter_Card_Manager' ) ) {
+		\TwitterFeed\Pro\CTF_Twitter_Card_Manager::clear_all_local();
+	}
+	if ( class_exists( '\TwitterFeed\Pro\CTF_Resizer' ) ) {
+		\TwitterFeed\Pro\CTF_Resizer::delete_resizing_table_and_images( false );
+	} else {
+		// Free stores fetched posts in the same tables; Pro empties them through the resizer above.
+		foreach ( array( CTF_POSTS_TABLE, CTF_FEEDS_POSTS_TABLE ) as $table ) {
+			$table = $wpdb->prefix . $table;
+			if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ) === $table ) {
+				$wpdb->query( "TRUNCATE $table" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- fixed table name.
+			}
+		}
+	}
+	delete_option( 'sb_ctf_cached_usernames' );
+	if ( class_exists( '\TwitterFeed\Pro\CTF_Video_Proxy' ) ) {
+		\TwitterFeed\Pro\CTF_Video_Proxy::delete_all_cached_videos();
+	}
+	if ( function_exists( 'ctf_clear_page_caches' ) ) {
+		ctf_clear_page_caches();
+	}
+}

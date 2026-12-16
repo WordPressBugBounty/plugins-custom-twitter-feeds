@@ -15,7 +15,7 @@
 			"images/team/avatar-11.jpg"
 		],
 		"heading": "At Smash Balloon, we build software that helps you create beautiful responsive social media feeds for your website in minutes.",
-		"description": "<p>We&#8217;re on a mission to make it super simple to add social media feeds in WordPress. No more complicated setup steps, ugly iframe widgets, or negative page speed scores.</p>\n<p>Our plugins aren&#8217;t just easy to use, but completely customizable, reliable, and fast! Which is why over 1.5 million awesome users, just like you, choose to use them on their site.</p>\n"
+		"description": "<p>We&#8217;re on a mission to make it super simple to add social media feeds in WordPress. No more complicated setup steps, ugly iframe widgets, or negative page speed scores.</p>\n<p>Our plugins aren&#8217;t just easy to use, but completely customizable, reliable, and fast! Which is why over 1.75 million awesome users, just like you, choose to use them on their site.</p>\n"
 	},
 	"featured_promo": {
 		"badge_icon": "icons/sparkle.svg",
@@ -60,7 +60,7 @@
 				"title": "YouTube Feed",
 				"description": "Display customizable YouTube feeds in WordPress",
 				"icon": "icons/youtube.svg",
-				"pro": "youtube-feed-pro/youtube-feed.php",
+				"pro": "youtube-feed-pro/youtube-feed-pro.php",
 				"free": "feeds-for-youtube/youtube-feed.php",
 				"download_url": "https://downloads.wordpress.org/plugin/feeds-for-youtube.zip"
 			},
@@ -92,7 +92,7 @@
 				"title": "Feed Analytics",
 				"description": "Get in depth analytics on all your social feeds in a single place",
 				"icon": "icons/analytics.svg",
-				"pro": "sb-feed-analytics/sb-feed-analytics.php",
+				"pro": "sb-analytics/sb-analytics-pro.php",
 				"demo_url": "https://smashballoon.com/demo/feed-analytics/",
 				"featured": true
 			}

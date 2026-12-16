@@ -365,7 +365,7 @@ class CTF_Notifications {
 			// Free and Pro share ctf_notifications, so after a downgrade/upgrade the
 			// cached feed still holds the other edition's cards until the daily
 			// refetch. Re-scope it to this edition on read.
-			if ( class_exists( '\\Smashballoon\\Framework\\Packages\\Consent\\ConsentNotifications' ) ) {
+			if ( class_exists( \Smashballoon\TwitterFeed\Vendor\Smashballoon\Framework\Packages\Consent\ConsentNotifications::class ) ) {
 				$feed = \Smashballoon\TwitterFeed\Vendor\Smashballoon\Framework\Packages\Consent\ConsentNotifications::verify( $feed, self::PLUGIN, ctf_is_pro_version() );
 			}
 		}
@@ -509,9 +509,9 @@ class CTF_Notifications {
 	 */
 	public function replace_merge_fields( $content, $notification ) {
 		$merge_fields = array(
-			'{plugin}' => 'Twitter Feed',
+			'{plugin}' => ( ctf_should_rebrand_to_x() ? 'X Feed' : 'Twitter Feed' ),
 			'{amount}' => isset( $notification['amount'] ) ? $notification['amount'] : '',
-			'{platform}' => 'Twitter',
+			'{platform}' => ( ctf_should_rebrand_to_x() ? 'X' : 'Twitter' ),
 			'{lowerplatform}' => 'twitter',
 			'{review-url}' => 'https://wordpress.org/support/plugin/custom-twitter-feeds/reviews/',
 			'{slug}' => 'custom-twitter-feeds',
@@ -520,7 +520,7 @@ class CTF_Notifications {
 
 		if ( ctf_is_pro_version() ) {
 			$merge_fields['{campaign}'] = 'twitter-pro';
-			$merge_fields['{plugin}'] = 'Twitter Feed Pro';
+			$merge_fields['{plugin}'] = ( ctf_should_rebrand_to_x() ? 'X Feed Pro' : 'Twitter Feed Pro' );
 		}
 
 		foreach ( $merge_fields as $find => $replace ) {
@@ -622,6 +622,11 @@ class CTF_Notifications {
 					$image_html = sprintf(
 						'<div class="bell"><img src="%s" alt="">',
 						CTF_PLUGIN_URL . 'admin/assets/img/balloon.svg' );
+				} else if ( $notification['id'] === 'review' && ctf_should_rebrand_to_x() ) { // Use X branding off keeps the released icon below
+					$image_html = sprintf(
+						'<div class="bell"><img src="%s" alt="">',
+						CTF_PLUGIN_URL . 'admin/assets/img/ctf-x-icon.svg?ver=' . CTF_VERSION
+					);
 				} else if ( $notification['id'] === 'review' || $notification['id'] === 'discount' ) {
 					$image_html = sprintf(
 						'<div class="bell"><img src="%s" alt="">',
@@ -642,7 +647,7 @@ class CTF_Notifications {
 
 			// Check if it's review notice then show step #1
 			if ( $type == 'review' ) {
-				$step1_img = CTF_PLUGIN_URL . 'admin/assets/img/' . sanitize_text_field( str_replace( array( 'sbi', 'png' ), array( 'ctf', 'svg' ), $notification['image'] ) );
+				$step1_img = ctf_should_rebrand_to_x() ? CTF_PLUGIN_URL . 'admin/assets/img/ctf-x-icon.svg?ver=' . CTF_VERSION : CTF_PLUGIN_URL . 'admin/assets/img/' . sanitize_text_field( str_replace( array( 'sbi', 'png' ), array( 'ctf', 'svg' ), $notification['image'] ) );
 				$step1_img_html = sprintf('<div class="bell"><img src="%s" alt=""></div>', $step1_img);
 
 				$review_consent = get_option( 'ctf_review_consent' );
@@ -663,7 +668,7 @@ class CTF_Notifications {
 							<h3 class="title">%1$s</h3>
 							<div class="review-step-1-btns">%2$s</div>
 						</div>',
-						__( 'Are you enjoying the Custom Twitter Feeds Plugin?', 'custom-twitter-feeds' ),
+						( ctf_should_rebrand_to_x() ? __( 'Are you enjoying X Feed?', 'custom-twitter-feeds' ) : __( 'Are you enjoying the Custom Twitter Feeds Plugin?', 'custom-twitter-feeds' ) ),
 						$step1_btns,
 						! empty( $notification['id'] ) ? esc_attr( sanitize_text_field( $notification['id'] ) ) : 0
 					);
@@ -701,7 +706,7 @@ class CTF_Notifications {
 					%3$s
 					</div>',
 					__( 'Exclusive offer - 60% off!', 'custom-twitter-feeds' ),
-					__( 'We don’t run promotions very often, but for a limited time we’re offering 60% Off our Pro version to all users of our free Custom Twitter Feeds.', 'custom-twitter-feeds' ),
+					( ctf_should_rebrand_to_x() ? __( 'We don’t run promotions very often, but for a limited time we’re offering 60% Off our Pro version to all users of our free X Feed.', 'custom-twitter-feeds' ) : __( 'We don’t run promotions very often, but for a limited time we’re offering 60% Off our Pro version to all users of our free Custom Twitter Feeds.', 'custom-twitter-feeds' ) ),
 					$buttons_html,
 					! empty( $notification['id'] ) ? esc_attr( sanitize_text_field( $notification['id'] ) ) : 0,
 					$current_class,

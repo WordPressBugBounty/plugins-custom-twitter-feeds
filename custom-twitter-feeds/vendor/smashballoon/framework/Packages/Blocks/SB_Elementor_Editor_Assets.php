@@ -24,6 +24,7 @@ class SB_Elementor_Editor_Assets
     {
         $editor_asset = self::get_editor_asset($config['plugin_dir'], $config['style_name']);
         wp_register_script($config['script_handle'], $config['script_src'], array_unique(array_merge($editor_asset['dependencies'], array('jquery'))), $editor_asset['version'], \true);
+        SB_Block_Utils::print_x_brand($config['script_handle']);
         wp_localize_script($config['script_handle'], $config['localize_var'], $config['localize_data']);
         wp_register_style($config['style_handle'], trailingslashit($config['plugin_url']) . SB_Block_Utils::get_style_path($config['style_name']) . '.css', array(), $config['version']);
     }

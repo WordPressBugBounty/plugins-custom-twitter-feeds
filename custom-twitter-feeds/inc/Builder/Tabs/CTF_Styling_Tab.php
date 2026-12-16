@@ -165,8 +165,8 @@ class CTF_Styling_Tab{
 			[
 				'type' 				=> 'switcher',
 				'id' 				=> 'linktexttotwitter',
-				'label' 			=> __( 'Link Tweet Text to Twitter', 'custom-twitter-feeds' ),
-				'description' 		=> __( 'If enabled, this links the tweet text to the original tweet on Twitter', 'custom-twitter-feeds' ),
+				'label' 			=> ( ctf_should_rebrand_to_x() ? __( 'Link Tweet Text to X', 'custom-twitter-feeds' ) : __( 'Link Tweet Text to Twitter', 'custom-twitter-feeds' ) ),
+				'description' 		=> ( ctf_should_rebrand_to_x() ? __( 'If enabled, this links the tweet text to the original tweet on X', 'custom-twitter-feeds' ) : __( 'If enabled, this links the tweet text to the original tweet on Twitter', 'custom-twitter-feeds' ) ),
 				'descriptionPosition' => 'bottom',
 				'alignDescription' => true,
 				'reverse'			=> 'true',
@@ -292,8 +292,8 @@ class CTF_Styling_Tab{
 			[
 				'type' 				=> 'switcher',
 				'id' 				=> 'viewtwitterlink',
-				'label' 			=> __( 'View on Twitter link', 'custom-twitter-feeds' ),
-				'description' 		=> __( 'Toggle the “Twitter” link below each tweet', 'custom-twitter-feeds' ),
+				'label' 			=> ( ctf_should_rebrand_to_x() ? __( 'View on X link', 'custom-twitter-feeds' ) : __( 'View on Twitter link', 'custom-twitter-feeds' ) ),
+				'description' 		=> ( ctf_should_rebrand_to_x() ? __( 'Toggle the “X” link below each tweet', 'custom-twitter-feeds' ) : __( 'Toggle the “Twitter” link below each tweet', 'custom-twitter-feeds' ) ),
 				'descriptionPosition' => 'bottom',
 				'reverse'			=> 'true',
 				'stacked'			=> 'true',

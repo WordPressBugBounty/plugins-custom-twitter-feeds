@@ -62,6 +62,7 @@ class SB_Feed_Blocks_Registry
         // singleton with only its own block. wp_localize_script would have each call
         // overwrite the previous one — the last plugin loaded wins and the others
         // vanish from the editor. Merge into the existing global instead.
+        SB_Block_Utils::print_x_brand('sb-feed-blocks');
         $json = wp_json_encode(array_values($this->feed_blocks));
         wp_add_inline_script('sb-feed-blocks', 'window.sbFeedBlocksRegistry = (window.sbFeedBlocksRegistry || []).concat(' . $json . ');', 'before');
     }

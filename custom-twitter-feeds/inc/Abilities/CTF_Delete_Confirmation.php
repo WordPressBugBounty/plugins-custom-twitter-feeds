@@ -49,7 +49,7 @@ class CTF_Delete_Confirmation
 			self::revoke_pending($token, $feed_id);
 			wp_die(
 				esc_html__('AI write access has been disabled since this link was created.', 'custom-twitter-feeds'),
-				esc_html__('Twitter Feed', 'custom-twitter-feeds'),
+				( ctf_should_rebrand_to_x() ? esc_html__('X Feed', 'custom-twitter-feeds') : esc_html__('Twitter Feed', 'custom-twitter-feeds') ),
 				array('response' => 403, 'back_link' => true)
 			);
 		}
@@ -59,7 +59,7 @@ class CTF_Delete_Confirmation
 					'This deletion link is invalid or has expired. Ask your AI assistant for a new one.',
 					'custom-twitter-feeds'
 				),
-				esc_html__('Twitter Feed', 'custom-twitter-feeds'),
+				( ctf_should_rebrand_to_x() ? esc_html__('X Feed', 'custom-twitter-feeds') : esc_html__('Twitter Feed', 'custom-twitter-feeds') ),
 				array('response' => 403, 'back_link' => true)
 			);
 		}
@@ -67,7 +67,7 @@ class CTF_Delete_Confirmation
 		if (empty($rows)) {
 			wp_die(
 				esc_html__('This feed no longer exists.', 'custom-twitter-feeds'),
-				esc_html__('Twitter Feed', 'custom-twitter-feeds'),
+				( ctf_should_rebrand_to_x() ? esc_html__('X Feed', 'custom-twitter-feeds') : esc_html__('Twitter Feed', 'custom-twitter-feeds') ),
 				array('response' => 404, 'back_link' => true)
 			);
 		}
@@ -102,7 +102,7 @@ class CTF_Delete_Confirmation
 		</head>
 		<body>
 			<div class="ctf-confirm">
-				<h1><?php esc_html_e('Delete this Twitter feed?', 'custom-twitter-feeds'); ?></h1>
+				<h1><?php ( ctf_should_rebrand_to_x() ? esc_html_e('Delete this X feed?', 'custom-twitter-feeds') : esc_html_e('Delete this Twitter feed?', 'custom-twitter-feeds') ); ?></h1>
 				<p>
 					<?php
 					printf(

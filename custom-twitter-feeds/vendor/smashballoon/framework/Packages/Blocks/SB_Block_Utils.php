@@ -22,6 +22,26 @@ class SB_Block_Utils
         return do_shortcode(shortcode_unautop('[' . $shortcode_tag . ' feed=' . (int) $feed_id . ']'));
     }
     /**
+     * X's "Use X branding" option, read as ctf_should_rebrand_to_x() does (stored value, default on), without
+     * calling it: that builds X's translated defaults. Off means the released Twitter block title.
+     *
+     * @return bool
+     */
+    public static function x_brand()
+    {
+        $ctf = get_option('ctf_options');
+        return !(is_array($ctf) && isset($ctf['rebranding']) && \true !== $ctf['rebranding']);
+    }
+    /**
+     * The flag the block scripts read (window.sbXBrand), printed before the given script.
+     *
+     * @param string $handle Script handle.
+     */
+    public static function print_x_brand($handle)
+    {
+        wp_add_inline_script($handle, 'window.sbXBrand = ' . (self::x_brand() ? 'true' : 'false') . ';', 'before');
+    }
+    /**
      * Resolve the style directory path with RTL support.
      *
      * @param string $style_name    File basename (without extension).

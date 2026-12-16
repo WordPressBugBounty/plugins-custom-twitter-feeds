@@ -374,6 +374,24 @@ ctfBuilder = new Vue({
 
 
 		self.loadingBar = false;
+		// Settings "Use your own app" (sb-common) lands here with connect_app=1: open the app credentials popup like the old Settings page did.
+		// After created(): activateView/switchScreen call ctfBuilder.$forceUpdate(), and ctfBuilder is only assigned once new Vue() returns.
+		var connectAppUrl = new URL(window.location.href);
+		if (connectAppUrl.searchParams.get('connect_app') === '1' && !self.iscustomizerScreen) {
+			// Drop the param so a refresh does not reopen the popup.
+			connectAppUrl.searchParams.delete('connect_app');
+			window.history.replaceState({}, '', connectAppUrl.toString());
+			// 'smash_twitter' is the relay placeholder, not an own-app token: show it as empty, keep the stored value.
+			self.ownAppRestore = self.appCredentials;
+			self.appCredentials = Object.assign({}, self.appCredentials);
+			['access_token', 'access_token_secret'].forEach(function (k) {
+				if (self.appCredentials[k] === 'smash_twitter') { self.appCredentials[k] = ''; }
+			});
+			self.$nextTick(function () {
+				self.activateView('connectAccountPopup');
+				self.switchScreen('connectAccountStep', 'step_2');
+			});
+		}
         /* Onboarding - move elements so the position is in context */
 		self.positionOnboarding();
 		setTimeout(function(){
@@ -509,7 +527,7 @@ ctfBuilder = new Vue({
 			};
 			self.ajaxPost(updateFeedData, function(_ref){
 				var data = _ref.data;
-			});
+			}, function () {}); // leaving the page cancels or fails this request: nothing to report, and no unhandled rejection
 		},
 
 		/**
@@ -797,10 +815,17 @@ ctfBuilder = new Vue({
 		 *
 		 * @since 2.0
 		 */
-		ajaxPost : function(data, callback){
+		ajaxPost : function(data, callback, onError){
 			var self = this;
 			data['nonce'] = self.nonce;
-			self.$http.post(self.ajaxHandler,data).then(callback);
+			self.$http.post(self.ajaxHandler, data).then(callback, onError || function (response) {
+				// A refused request (403 for a view-only support login) shows the server's message instead of failing silently.
+				var body = response && response.data, refusal = body && body.data;
+				self.processNotification('unkownError');
+				if (refusal && (typeof refusal === 'string' || refusal.message)) {
+					self.notificationElement.text = typeof refusal === 'string' ? refusal : refusal.message;
+				}
+			});
 		},
 
 		/**
@@ -1631,6 +1656,9 @@ ctfBuilder = new Vue({
 			self.ajaxPost(feedsDuplicateData, function(_ref){
 				var data = _ref.data;
 				self.feedsList = Object.values(Object.assign({}, data));
+				// The response is the feed list page, not the total, so move the count by what changed.
+				self.feedPagination.feedsCount = Math.max(0, (Number(self.feedPagination.feedsCount) || 0) + 1);
+				self.feedPagination.pagesNumber = self.feedPagination.itemsPerPage ? Math.max(1, Math.ceil(self.feedPagination.feedsCount / self.feedPagination.itemsPerPage)) : 1;
 				//self.feedsList = data;
 			});
 			ctfBuilder.$forceUpdate();
@@ -1650,6 +1678,9 @@ ctfBuilder = new Vue({
 			self.ajaxPost(feedsDeleteData, function(_ref){
 				var data = _ref.data;
 				self.feedsList = Object.values(Object.assign({}, data));
+				// The response is the feed list page, not the total, so move the count by what changed.
+				self.feedPagination.feedsCount = Math.max(0, (Number(self.feedPagination.feedsCount) || 0) - feeds_ids.length);
+				self.feedPagination.pagesNumber = self.feedPagination.itemsPerPage ? Math.max(1, Math.ceil(self.feedPagination.feedsCount / self.feedPagination.itemsPerPage)) : 1;
 				self.feedsSelected = [];
                 if( goBack === true){
                     window.location = self.builderUrl;
@@ -2926,6 +2957,12 @@ ctfBuilder = new Vue({
 
 		closeConnectAccountPopup : function(){
             var self = this;
+			if (self.ownAppRestore) {
+				self.appCredentials = self.ownAppRestore;
+				self.ownAppRestore = null;
+				self.viewsActive.connectAccountPopup = false;
+				return;
+			}
 			self.appCredentials = {
 				app_name 		: '',
 				consumer_key 	: '',
@@ -2957,6 +2994,7 @@ ctfBuilder = new Vue({
 					var data = _ref.data;
 					 if(data['error'] === undefined){
                         self.accountDetails = data;
+                        self.ownAppRestore = null;
                         self.manualAccountResp = 'success';
                         setTimeout(function(){
                             self.viewsActive['connectAccountPopup'] = false;

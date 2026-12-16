@@ -7,6 +7,7 @@
  */
 namespace Smashballoon\TwitterFeed\Vendor\Smashballoon\Framework\Packages\AboutUs;
 
+use Smashballoon\TwitterFeed\Vendor\Smashballoon\Framework\Packages\Navigation\NavManager;
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -48,6 +49,9 @@ class AboutUsManager
      */
     public static function init(array $config)
     {
+        // Composer loads one copy of Utilities/functions.php per file hash, so a
+        // plugin's own copy may never boot the nav there. Every plugin calls this.
+        NavManager::boot();
         $defaults = ['plugin_slug' => '', 'plugin_name' => '', 'plugin_version' => '', 'plugin_file' => '', 'menu_parent' => '', 'page_slug' => '', 'capability' => 'manage_options', 'menu_position' => 4];
         $config = wp_parse_args($config, $defaults);
         // Validate required fields.
@@ -92,7 +96,13 @@ class AboutUsManager
         // user who has not opted in.
         add_action(ContentProvider::CRON_HOOK, [ContentProvider::class, 'refresh']);
         add_action(ContentProvider::REFRESH_ONCE_HOOK, [ContentProvider::class, 'refresh']);
-        ContentProvider::reconcile_cron();
+        // On init: scheduling runs every plugin's cron_schedules filter, and those
+        // translate their labels, which WP 6.7+ flags as too early before init.
+        if (did_action('init')) {
+            ContentProvider::reconcile_cron();
+        } else {
+            add_action('init', [ContentProvider::class, 'reconcile_cron']);
+        }
         // The moment a user opts in to data sharing (for any Smash Balloon feed
         // plugin), force-fetch the About Us content if the cache is empty or
         // stale — don't wait for the cron or an About Us page view.

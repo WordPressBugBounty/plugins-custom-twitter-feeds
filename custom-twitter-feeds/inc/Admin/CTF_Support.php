@@ -47,7 +47,7 @@ class CTF_Support {
         }
 
         add_action( 'admin_menu', [ $this, 'register_menu' ] );
-        add_action( 'wp_ajax_ctf_export_settings_json', [$this, 'ctf_export_settings_json'] );
+		// SMASH-2912: Export is handled by CTF_Global_Settings::ctf_export_settings_json() only.
     }
 
     /**
@@ -83,7 +83,7 @@ class CTF_Support {
         }
         $screen = get_current_screen();
 
-        if ( ! 'twitter-feed_page_ctf-support' === $screen->id ) {
+        if ( strpos( $screen->id, '_page_ctf-support' ) === false ) {
             return;
         }
 
@@ -208,7 +208,7 @@ class CTF_Support {
             'articles' => array(
                 'gettingStarted' => array(
                     array(
-                        'title' => __( 'Creating Your First Twitter Feed', 'custom-twitter-feeds' ),
+                        'title' => ( ctf_should_rebrand_to_x() ? __( 'Creating Your First X Feed', 'custom-twitter-feeds' ) : __( 'Creating Your First Twitter Feed', 'custom-twitter-feeds' ) ),
                         'link' => 'https://smashballoon.com/doc/setting-up-the-free-custom-twitter-feeds-wordpress-plugin/?twitter&utm_campaign=twitter-free&utm_source=support&utm_medium=docs&utm_content=Creating your first Twitter feed'
                     ),
                     array(
@@ -236,7 +236,7 @@ class CTF_Support {
                 ),
                 'resources' => array(
                     array(
-                        'title' => __( 'How to Create a Twitter Developer App', 'custom-twitter-feeds' ),
+                        'title' => ( ctf_should_rebrand_to_x() ? __( 'How to Create an X Developer App', 'custom-twitter-feeds' ) : __( 'How to Create a Twitter Developer App', 'custom-twitter-feeds' ) ),
                         'link' => 'https://smashballoon.com/doc/create-your-own-twitter-app/?twitter&utm_campaign=twitter-free&utm_source=support&utm_medium=docs&utm_content=How to Create a Twitter Developer App'
                     ),
                     array(
@@ -290,7 +290,7 @@ class CTF_Support {
         $php_ssl = in_array('https', stream_get_wrappers()) ? "Yes" : "No";
 
         $output = '## SITE/SERVER INFO: ##' . "</br>";
-        $output .= 'Plugin Version:' . self::get_whitespace( 11 ) . CTF_PLUGIN_NAME . "</br>";
+        $output .= 'Plugin Version:' . self::get_whitespace( 11 ) . CTF_PLUGIN_NAME . ' ' . CTF_VERSION . "</br>";
         $output .= 'Site URL:' . self::get_whitespace( 17 ) . site_url() . "</br>";
         $output .= 'Home URL:' . self::get_whitespace( 17 ) . home_url() . "</br>";
         $output .= 'WordPress Version:' . self::get_whitespace( 8 ) . get_bloginfo( 'version' ) . "</br>";
@@ -365,25 +365,25 @@ class CTF_Support {
         $output .= isset( $ctf_settings[ 'gdpr' ] ) ? $ctf_settings[ 'gdpr' ] : ' Not setup';
         $output .= "</br>";
         $output .= 'Custom CSS: ';
-        $output .= isset( $ctf_settings['sb_instagram_custom_css'] ) && ! empty( $ctf_settings['sb_instagram_custom_css'] ) ? $ctf_settings['sb_instagram_custom_css'] : 'Empty';
+        $output .= isset( $ctf_settings['custom_css'] ) && ! empty( $ctf_settings['custom_css'] ) ? $ctf_settings['custom_css'] : 'Empty';
         $output .= "</br>";
         $output .= 'Custom JS: ';
-        $output .= isset( $ctf_settings['sb_instagram_custom_js'] ) && ! empty( $ctf_settings['sb_instagram_custom_js'] ) ? $ctf_settings['sb_instagram_custom_js'] : 'Empty';
+        $output .= isset( $ctf_settings['custom_js'] ) && ! empty( $ctf_settings['custom_js'] ) ? $ctf_settings['custom_js'] : 'Empty';
         $output .= "</br>";
         $output .= 'Optimize Images: ';
-        $output .= isset( $ctf_settings[ 'sb_instagram_disable_resize' ] ) && $ctf_settings[ 'sb_instagram_disable_resize' ] == 'on' ? 'Enabled' : 'Disabled';
+        $output .= 'Disabled'; // Free never resizes images.
         $output .= "</br>";
         $output .= 'Usage Tracking: ';
         $output .= isset( $usage_tracking['enabled'] ) && $usage_tracking['enabled'] == true ? 'Enabled' : 'Disabled';
         $output .= "</br>";
         $output .= 'AJAX theme loading fix: ';
-        $output .= isset( $ctf_settings[ 'ctf_ajax' ] ) && $ctf_settings[ 'ctf_ajax' ] == true ? 'Enabled' : 'Disabled';
+        $output .= isset( $ctf_settings[ 'ajax_theme' ] ) && $ctf_settings[ 'ajax_theme' ] == true ? 'Enabled' : 'Disabled';
         $output .= "</br>";
         $output .= 'AJAX Initial: ';
         $output .= isset( $ctf_settings['ctf_ajax_initial'] ) && $ctf_settings['ctf_ajax_initial'] == true ? 'Enabled' : 'Disabled';
         $output .= "</br>";
         $output .= 'Enqueue in Head: ';
-        $output .= isset( $ctf_settings['ctf_enqueue_js_in_head'] ) && $ctf_settings['ctf_enqueue_js_in_head'] == true ? 'Enabled' : 'Disabled';
+        $output .= isset( $ctf_settings['headenqueue'] ) && $ctf_settings['headenqueue'] == true ? 'Enabled' : 'Disabled';
         $output .= "</br>";
         $output .= 'Enqueue in Shortcode: ';
         $output .= isset( $ctf_settings['ctf_enqueue_css_in_shortcode'] ) && $ctf_settings['ctf_enqueue_css_in_shortcode'] == true ? 'Enabled' : 'Disabled';
@@ -495,7 +495,7 @@ class CTF_Support {
 				}
 			}
 
-			$output .= '## Twitter API RESPONSE: ## <br>';
+			$output .= ( ctf_should_rebrand_to_x() ? '## X API RESPONSE: ## <br>' : '## Twitter API RESPONSE: ## <br>' );
 			if ( ! empty( $twitter_api->api_error_no ) ) {
 				$output .= 'Error No:   ' . esc_html( $twitter_api->api_error_no ) . '<br>';
 				$output .= 'Error Message:   ' . esc_html( $twitter_api->api_error_message ) . '<br>';
@@ -740,34 +740,6 @@ class CTF_Support {
         return $url;
     }
 
-    /**
-     * SBI Export Feed Settings JSON
-     *
-     * @since 2.0
-     *
-     * @return CTF_Response
-     */
-    public function ctf_export_settings_json() {
-        \TwitterFeed\Builder\CTF_Feed_Builder::check_privilege();
-
-        if ( ! isset( $_GET['feed_id'] ) ) {
-            return;
-        }
-        $feed_id = filter_var( $_GET['feed_id'], FILTER_SANITIZE_NUMBER_INT );
-        $feed = CTF_Feed_Saver_Manager::get_export_json( $feed_id );
-        $feed_info = CTF_Db::feeds_query( array('id' => $feed_id) );
-        $feed_name = strtolower( $feed_info[0]['feed_name'] );
-        $filename = 'ctf-feed-' . $feed_name . '.json';
-        // Creates a new csv file and store it in tmp directory
-        $file = fopen( '/tmp/' . $filename, 'w' );
-        fwrite($file, $feed);
-        fclose($file);
-        // output headers so that the file is downloaded rather than displayed
-        header( "Content-type: application/json" );
-        header( "Content-disposition: attachment; filename = " . $filename );
-        readfile( "/tmp/" . $filename );
-        exit;
-    }
 
     /**
      * SBI Get Whitespace

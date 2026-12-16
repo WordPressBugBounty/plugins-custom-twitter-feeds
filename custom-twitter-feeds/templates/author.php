@@ -64,7 +64,7 @@ if (isset( $retweeter ) && ctf_show( 'retweeter', $feed_options )) :
 
 			<?php if (ctf_show( 'date', $feed_options )): ?>
 				<div class="ctf-tweet-meta" <?php echo $date_attr ?>>
-					<a href="<?php echo esc_url( 'https://twitter.com/' . $author_screen_name . '/status/' . $post_id ); ?>" class="ctf-tweet-date" target="_blank" rel="noopener noreferrer" <?php echo $date_text_attr; ?>><?php echo ctf_get_formatted_date( $created_at, $feed_options, $utc_offset ) ?></a>
+					<a href="<?php echo esc_url( 'https://twitter.com/' . $author_screen_name . '/status/' . $post_id ); ?>" class="ctf-tweet-date" target="_blank" rel="noopener noreferrer" <?php echo $date_text_attr; ?>><?php echo esc_html( ctf_get_formatted_date( $created_at, $feed_options, $utc_offset ) ) ?></a>
 				</div>
 			<?php endif; ?>
 		</div>

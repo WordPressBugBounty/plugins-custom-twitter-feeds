@@ -900,6 +900,16 @@ class CTF_Feed_Saver_Manager {
 			'message' => ''
 		);
 
+		// Every X export carries an X feed type (the builder saves one of these, 'mixed' for a feed with more than one
+		// source) and usertimeline_includeretweets, which get_feed_settings() merges in from settings_defaults() since 2.0.
+		// Other Smash Balloon exports carry `type` too (Facebook: an array of post types, Instagram: "user", "hashtag" or
+		// "mixed", YouTube: "search"), but no other plugin writes that key, so both together mark an X feed export.
+		$types = is_array( $settings_data ) && ! empty( $settings_data['type'] ) && is_string( $settings_data['type'] ) ? array_map( 'trim', explode( ',', $settings_data['type'] ) ) : array();
+		if ( ! $types || array_diff( $types, array( 'usertimeline', 'hometimeline', 'mentionstimeline', 'hashtag', 'search', 'lists', 'mixed' ) ) || ! array_key_exists( 'usertimeline_includeretweets', $settings_data ) ) {
+			$return['message'] = ( ! ( is_array( get_option( 'ctf_options' ) ) && isset( get_option( 'ctf_options' )['rebranding'] ) && true !== get_option( 'ctf_options' )['rebranding'] ) ? __( 'This file is not an X feed export.', 'custom-twitter-feeds' ) : __( 'This file is not a Twitter feed export.', 'custom-twitter-feeds' ) );
+			return $return;
+		}
+
 		$feed_saver = new CTF_Feed_Saver( false );
 		$feed_saver->set_data( $settings_data );
 
@@ -1040,6 +1050,10 @@ class CTF_Feed_Saver_Manager {
 	* @since 2.1
 	*/
 	public static function check_valid_settings( $settings ) {
+		// A feed id that does not exist has no settings: keep false so the builder shows All Feeds.
+		if ( ! is_array( $settings ) ) {
+			return $settings;
+		}
 		$valid_settings = [
 			'layout' => ['list']
 		];

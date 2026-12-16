@@ -5,7 +5,7 @@ use TwitterFeed\Builder\CTF_Feed_Builder;
 Plugin Name: Smash Balloon X (Twitter) Feed
 Plugin URI: https://smashballoon.com/custom-twitter-feeds
 Description: Customizable X Feeds, formerly known as Twitter feeds, for your website
-Version: 2.12.0
+Version: 2.13.0
 Author: Smash Balloon
 Author URI: https://smashballoon.com/
 Text Domain: custom-twitter-feeds
@@ -31,7 +31,7 @@ if ( ! defined( 'CTF_URL' ) ) {
 	define( 'CTF_DOING_SMASH_TWITTER', empty($ctf_options['consumer_key']) && empty($ctf_options['consumer_secret']));
 
 	define( 'CTF_URL', plugin_dir_path( __FILE__ )  );
-	define( 'CTF_VERSION', '2.12.0' );
+	define( 'CTF_VERSION', '2.13.0' );
 	define( 'CTF_TITLE', 'Custom Twitter Feeds' );
 	define( 'CTF_JS_URL', plugins_url( '/js/ctf-scripts.min.js?ver=' . CTF_VERSION , __FILE__ ) );
 	define( 'CTF_PRODUCT_NAME', 'Custom Twitter Feeds' );
@@ -131,6 +131,10 @@ if ( version_compare( phpversion(), '7.4', '<' ) ) {
 	add_action( 'admin_notices', 'ctf_check_php_notice' );
 	return; //Stop until PHP version is fixed
 }
+
+// Pro already loaded (activated first): skip everything below, it redeclares Pro's functions and would fatal.
+// Pro does the reverse (asks to deactivate Free). Body is not indented to keep the diff small.
+if ( ! function_exists( 'ctf_init' ) ) {
 
 require_once( CTF_URL . '/inc/widget.php' );
 
@@ -1219,3 +1223,5 @@ function ctf_builder() {
 	return \TwitterFeed\Builder\CTF_Feed_Builder::instance();
 }
 ctf_builder();
+
+} // end ! function_exists( 'ctf_init' )

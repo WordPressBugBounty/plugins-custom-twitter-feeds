@@ -285,6 +285,26 @@ class CTF_Feed_Saver {
 	}
 
 	/**
+	 * Decodes a stored feed's settings. X reads type, include and exclude as comma lists, so a row
+	 * that holds an array there (a Facebook export imported before the import checked the type)
+	 * reads as that comma list instead of a fatal error. The stored row is not changed.
+	 *
+	 * @param string $json The feed row's settings column.
+	 *
+	 * @return array
+	 */
+	public static function decode_settings( $json ) {
+		$settings = json_decode( (string) $json, true );
+		$settings = is_array( $settings ) ? $settings : array();
+		foreach ( array( 'type', 'include', 'exclude' ) as $key ) {
+			if ( isset( $settings[ $key ] ) && is_array( $settings[ $key ] ) ) {
+				$settings[ $key ] = implode( ',', array_filter( $settings[ $key ], 'is_scalar' ) );
+			}
+		}
+		return $settings;
+	}
+
+	/**
 	 * Retrieves and organizes feed setting data for easy use in
 	 * the builder
 	 *
@@ -324,7 +344,7 @@ class CTF_Feed_Saver {
 				'last_modified' => $settings_db_data[0]['last_modified'],
 			);
 
-			$return = json_decode( $settings_db_data[0]['settings'], true );
+			$return = self::decode_settings( $settings_db_data[0]['settings'] );
 			$return['feed_name'] = $settings_db_data[0]['feed_name'];
 		}
 		$return = wp_parse_args( $return, CTF_Feed_Saver::settings_defaults() );
@@ -375,6 +395,12 @@ class CTF_Feed_Saver {
 	public static function settings_defaults( $return_array = true ) {
 		{
 			$translations = get_option( 'ctf_options', array() );
+
+			// Settings > Translations promises "Empty fields use the English defaults": a string saved empty
+			// seeds the default, not a blank. Only this local copy changes, ctf_options is untouched.
+			$translations = is_array( $translations ) ? array_filter( $translations, function ( $value ) {
+				return ! is_string( $value ) || trim( $value ) !== '';
+			} ) : array();
 
 			$final_translations = [];
 			$final_translations['retweetedtext'] = isset( $translations['retweetedtext'] ) ? stripslashes( esc_attr( $translations['retweetedtext'] ) ) : __( 'Retweeted', 'custom-twitter-feeds' );

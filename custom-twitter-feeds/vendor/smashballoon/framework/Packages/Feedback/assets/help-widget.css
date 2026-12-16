@@ -6,6 +6,22 @@
  */
 
 /* =========================================================
+   Top layer
+   The host is a manual popover (help-widget.js), so the button and panel sit in the browser's top layer, above
+   any open modal <dialog> and its backdrop. A z-index cannot do that. Reset the popover UA box: it adds none.
+   ========================================================= */
+:host {
+	inset: auto;
+	width: 0;
+	height: 0;
+	margin: 0;
+	padding: 0 !important;
+	border: 0 !important;
+	overflow: visible;
+	background: none;
+}
+
+/* =========================================================
    Design Tokens
    ========================================================= */
 :host {
@@ -63,7 +79,7 @@
 .sb-hw-fab {
 	position: fixed;
 	bottom: 20px;
-	right: 20px;
+	inset-inline-end: var(--sb-hw-end, 20px); /* mirrors in RTL, clear of the admin menu; a page with a side rail sets --sb-hw-end (settings.css) */
 	width: var(--sb-hw-fab-size);
 	height: var(--sb-hw-fab-size);
 	border-radius: 50%;
@@ -83,7 +99,7 @@
 	align-items: center;
 	justify-content: center;
 	box-shadow: var(--sb-hw-shadow-md);
-	transition: transform 200ms, box-shadow 200ms, background 200ms;
+	transition: transform 200ms, box-shadow 200ms, background 200ms, opacity 200ms;
 	outline: none;
 }
 
@@ -139,7 +155,7 @@
 .sb-hw-panel {
 	position: fixed;
 	bottom: 96px;
-	right: 20px;
+	inset-inline-end: 20px;
 	width: var(--sb-hw-panel-w);
 	min-height: 536px;
 	max-height: calc(100vh - 120px);
@@ -166,8 +182,10 @@
 	transform: scale(0.95);
 	filter: blur(2px);
 	pointer-events: none;
+	/* Out of the tab order while closed; hidden only after the close fade ends. */
+	visibility: hidden;
 	transform-origin: bottom right;
-	transition: opacity var(--sb-hw-transition), transform var(--sb-hw-transition), filter var(--sb-hw-transition);
+	transition: opacity var(--sb-hw-transition), transform var(--sb-hw-transition), filter var(--sb-hw-transition), visibility 0s linear var(--sb-hw-transition);
 }
 
 .sb-hw-panel--open {
@@ -175,6 +193,8 @@
 	transform: scale(1);
 	filter: blur(0);
 	pointer-events: auto;
+	visibility: visible;
+	transition: opacity var(--sb-hw-transition), transform var(--sb-hw-transition), filter var(--sb-hw-transition), visibility 0s;
 	/*
 	 * Promote above page content while the panel is visible. 1000000
 	 * deterministically clears the SB Callout side-menu (999999) used by
@@ -973,6 +993,27 @@
 /* =========================================================
    Responsive
    ========================================================= */
+@media (max-width: 782px) {
+	:host {
+		--sb-hw-fab-size: 40px;
+	}
+	.sb-hw-fab {
+		bottom: var(--sb-hw-lift, 16px); /* a page bottom bar (Settings Save) sets the lift */
+		inset-inline-end: 16px;
+	}
+}
+
+@media (max-width: 782px) {
+	/* No clear spot near home (help-widget.js lift): mostly off the edge, so it covers no text. */
+	.sb-hw-fab--tucked {
+		inset-inline-end: -16px;
+	}
+	.sb-hw-fab--tucked:hover,
+	.sb-hw-fab--tucked:focus-visible {
+		inset-inline-end: 16px;
+	}
+}
+
 @media (max-width: 480px) {
 	.sb-hw-panel {
 		left: 10px;

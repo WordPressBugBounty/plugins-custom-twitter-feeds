@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
 class ConsentAssets
 {
     const ASSET_HANDLE = 'sbc-consent';
-    const ASSET_VERSION = '1.0.10';
+    const ASSET_VERSION = '1.0.12';
     /**
      * @var bool
      */
@@ -34,6 +34,10 @@ class ConsentAssets
             return;
         }
         self::$registered = \true;
+        // Every active plugin ships its own copy of this class: remember the newest, which alone prints the template.
+        if (empty($GLOBALS['sbc_consent_template_version']) || version_compare(self::ASSET_VERSION, $GLOBALS['sbc_consent_template_version'], '>')) {
+            $GLOBALS['sbc_consent_template_version'] = self::ASSET_VERSION;
+        }
         add_action('admin_enqueue_scripts', array(__CLASS__, 'enqueue'));
         add_action('admin_footer', array(__CLASS__, 'render_modal_template'));
     }
@@ -125,7 +129,16 @@ class ConsentAssets
         if (ConsentManager::is_dsc_enabled()) {
             return \false;
         }
-        return apply_filters('sbc_consent_show_reprompt_modal', \true);
+        // The shared Settings page carries the same data sharing switch (Privacy & Data), so a modal
+        // over it would only block the page the user opened to change it.
+        $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        if ('' !== $page && class_exists(\Smashballoon\TwitterFeed\Vendor\Smashballoon\Framework\Packages\Settings\Takeover::class) && in_array($page, array_column(\Smashballoon\TwitterFeed\Vendor\Smashballoon\Framework\Packages\Settings\Takeover::active(), 'page'), \true)) {
+            return \false;
+        }
+        // A plugin's own gate (show_reprompt_modal) decides here; screens that must never show it
+        // (the shared Support page, an open nav dialog) answer the second filter, which no gate overrides.
+        return apply_filters('sbc_consent_show_reprompt_modal', \true) && apply_filters('sbc_consent_reprompt_allowed', \true);
     }
     /**
      * admin_footer renderer for the re-prompt modal template. Always
@@ -144,6 +157,11 @@ class ConsentAssets
         if (ConsentManager::is_pro()) {
             return;
         }
+        // One modal per page, from the newest copy (the JS and CSS are already deduplicated by handle).
+        if (self::ASSET_VERSION !== $GLOBALS['sbc_consent_template_version'] || did_action('sbc_consent_template_rendered')) {
+            return;
+        }
+        do_action('sbc_consent_template_rendered');
         $template = __DIR__ . '/templates/consent-reprompt-popup.php';
         if (is_readable($template)) {
             include $template;

@@ -42,8 +42,8 @@ class CtfAdmin
 		}
 
         add_menu_page(
-            __( 'Twitter Feeds', 'custom-twitter-feeds' ),
-            __( 'Twitter Feeds', 'custom-twitter-feeds' ). $notice_bubble . $notice,
+            ( ctf_should_rebrand_to_x() ? __( 'X Feeds', 'custom-twitter-feeds' ) : __( 'Twitter Feeds', 'custom-twitter-feeds' ) ),
+            ( ctf_should_rebrand_to_x() ? __( 'X Feeds', 'custom-twitter-feeds' ) : __( 'Twitter Feeds', 'custom-twitter-feeds' ) ). $notice_bubble . $notice,
             $cap,
             'custom-twitter-feeds',
             'sb_twitter_settings_page',
@@ -109,10 +109,10 @@ class CtfAdmin
         $option_checked = ( isset( $options['have_own_tokens'] ) ) ? $options['have_own_tokens'] : false;
         ?>
         <input name="<?php echo 'ctf_options'.'[have_own_tokens]'; ?>" id="ctf_have_own_tokens" type="checkbox" <?php if ( $option_checked ) echo "checked"; ?> />
-        <label for="ctf_have_own_tokens" class="ctf_checkbox"><?php _e( 'Or, manually enter my own Twitter app information' ); ?></label>
+        <label for="ctf_have_own_tokens" class="ctf_checkbox"><?php ctf_should_rebrand_to_x() ? _e( 'Or, manually enter my own X app information' ) : _e( 'Or, manually enter my own Twitter app information' ); ?></label>
         <span class="ctf-tooltip-wrap">
             <a class="ctf-tooltip-link" href="JavaScript:void(0);" role="button" aria-label="More information"><i class="fa fa-question-circle" aria-hidden="true"></i></a>
-            <p class="ctf-tooltip ctf-more-info"><?php _e( 'Check this box if you would like to manually enter the information from your own <a href="https://smashballoon.com/doc/create-your-own-twitter-app/?utm_campaign=twitter-free&utm_source=settings&utm_medium=createownapp" target="_blank">Twitter app</a>', 'custom-twitter-feeds' ); ?>.</p>
+            <p class="ctf-tooltip ctf-more-info"><?php ( ctf_should_rebrand_to_x() ? _e( 'Check this box if you would like to manually enter the information from your own <a href="https://smashballoon.com/doc/create-your-own-twitter-app/?utm_campaign=twitter-free&utm_source=settings&utm_medium=createownapp" target="_blank">X app</a>', 'custom-twitter-feeds' ) : _e( 'Check this box if you would like to manually enter the information from your own <a href="https://smashballoon.com/doc/create-your-own-twitter-app/?utm_campaign=twitter-free&utm_source=settings&utm_medium=createownapp" target="_blank">Twitter app</a>', 'custom-twitter-feeds' ) ); ?>.</p>
         </span>
         <?php
     }
@@ -158,7 +158,7 @@ function sb_twitter_settings_page() {
     ?>
     <div id="ctf_admin">
         <div class="ctf_notice">
-            <strong><?php esc_html_e( 'The Twitter Feed Settings page has moved!', 'custom-twitter-feeds' ); ?></strong>
+            <strong><?php ( ctf_should_rebrand_to_x() ? esc_html_e( 'The X Feed Settings page has moved!', 'custom-twitter-feeds' ) : esc_html_e( 'The Twitter Feed Settings page has moved!', 'custom-twitter-feeds' ) ); ?></strong>
             <a href="<?php echo esc_url( $link ); ?>"><?php esc_html_e( 'Click here to go to the new page.', 'custom-twitter-feeds' ); ?></a>
         </div>
     </div>

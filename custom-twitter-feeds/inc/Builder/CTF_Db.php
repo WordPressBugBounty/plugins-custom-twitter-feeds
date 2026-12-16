@@ -643,15 +643,15 @@ class CTF_Db {
 		$name = 'Twitter Feed ' . $feed_id;
 		$image = '';
 
-		if ($settings['type'] === 'usertimeline') {
+		if ( ( $settings['type'] ?? '' ) === 'usertimeline' ) {
 			$name = !empty($settings['screenname'])
 				? $settings['screenname']
-				: $settings['usertimeline_text'];
+				: ($settings['usertimeline_text'] ?? $name);
 
 			$image = 'https://unavatar.io/x/' . str_replace("@", "", $name);
 		}
 
-		if ($settings['type'] === 'search') {
+		if ( ( $settings['type'] ?? '' ) === 'search' ) {
 			$name = !empty($settings['feed_term'])
 				? $settings['feed_term']
 				: $name;

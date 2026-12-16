@@ -159,8 +159,9 @@
 		document.body.appendChild(el);
 		el.select();
 		try {
-			document.execCommand('copy');
-			flashCopied(btn);
+			if (document.execCommand('copy')) {
+				flashCopied(btn); // only when it copied: false means nothing reached the clipboard
+			}
 		} catch (e) {
 			// Nothing sensible to do - the field is selectable by hand.
 		}

@@ -7,6 +7,7 @@
  */
 namespace Smashballoon\TwitterFeed\Vendor\Smashballoon\Framework\Packages\AboutUs;
 
+use Smashballoon\TwitterFeed\Vendor\Smashballoon\Framework\Packages\Navigation\NavManager;
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -105,7 +106,17 @@ class PluginDetector
         if (!empty($promo['button_plugin']) && is_string($promo['button_plugin'])) {
             $targets[] = $promo['button_plugin'];
         }
-        return $targets;
+        // The nav's Add a platform modal uses these endpoints for its own,
+        // bundled list, which a remote copy of this content must not narrow.
+        foreach (NavManager::data() as $platform) {
+            $targets = array_merge($targets, $platform['files'], array_filter([$platform['zip']]));
+        }
+        /**
+         * Extra install/activate targets other sb-common packages offer (the Settings AI Agents card offers WPVibe).
+         *
+         * @param string[] $targets Download URLs and plugin basenames.
+         */
+        return (array) apply_filters('sbc_about_us_allowed_targets', $targets);
     }
     /**
      * Get list of installed plugins (cached).

@@ -50,7 +50,7 @@ class ConsentCron
     public static function add_schedule($schedules)
     {
         if (!isset($schedules[ConsentManager::CRON_RECUR])) {
-            $schedules[ConsentManager::CRON_RECUR] = array('interval' => \WEEK_IN_SECONDS, 'display' => __('Once Weekly (SBC)', 'sb-common'));
+            $schedules[ConsentManager::CRON_RECUR] = array('interval' => \WEEK_IN_SECONDS, 'display' => did_action('init') ? __('Once Weekly (SBC)', 'sb-common') : 'Once Weekly (SBC)');
         }
         return $schedules;
     }

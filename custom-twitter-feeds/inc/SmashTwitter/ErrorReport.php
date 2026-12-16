@@ -104,18 +104,18 @@ class ErrorReport {
 			if ( $error['code'] === 429 ) {
 				$error_array = array(
 					'message' => sprintf( __( 'It looks like you\'ve exceeded your daily feed update limit for this site as of %s. You will not see new tweets in your feed until the limit resets.', 'custom-twitter-feeds' ), date( 'Y-m-d H:i:s' ) ),
-					'directions' => __( 'This limit will automatically reset within the next week. No action required.', 'custom-twitter-feeds'   ) . ' ' . sprintf( __( 'For more information on limitations due to the Twitter API changes effective April 2023, %svisit this page%s.', 'custom-twitter-feeds' ), '<a href="https://smashballoon.com/doc/smash-balloon-twitter-changes/?twitter&utm_source=feed-error&utm_medium=error-notice&utm_campaign=twitter-free&utm_content=ThisPage" target="_blank" rel="noopener">','</a>' )
+					'directions' => __( 'This limit will automatically reset within 24 hours. No action required.', 'custom-twitter-feeds'   ) . ' ' . sprintf( ( ctf_should_rebrand_to_x() ? __( 'For more information on limitations due to the X API changes effective April 2023, %svisit this page%s.', 'custom-twitter-feeds' ) : __( 'For more information on limitations due to the Twitter API changes effective April 2023, %svisit this page%s.', 'custom-twitter-feeds' ) ), '<a href="https://smashballoon.com/doc/smash-balloon-twitter-changes/?twitter&utm_source=feed-error&utm_medium=error-notice&utm_campaign=twitter-free&utm_content=ThisPage#free-version" target="_blank" rel="noopener">','</a>' )
 				);
 				$added = $this->maybe_add_critical_error( $error_array );
 			} elseif ( $error['code'] === 401 ) {
 				$error_array = array(
-					'message' => __( 'Unable to complete update of your feeds. It seems your site key is not authorized to make requests to the Twitter API', 'custom-twitter-feeds' ),
+					'message' => ( ctf_should_rebrand_to_x() ? __( 'Unable to complete update of your feeds. It seems your site key is not authorized to make requests to the X API', 'custom-twitter-feeds' ) : __( 'Unable to complete update of your feeds. It seems your site key is not authorized to make requests to the Twitter API', 'custom-twitter-feeds' ) ),
 					'directions' => sprintf(  __( 'Try going to the %ssettings page%s to refresh your site key.', 'custom-twitter-feeds' ), '<a href="'.esc_url( $settings_page_url ).'" target="_blank" rel="noopener">','</a>' )
 					);
 				$added = $this->maybe_add_critical_error( $error_array );
 			} elseif ( $error['code'] === 400 ) {
 				$error_array = array(
-					'message' => __( 'There may be an issue with your credentials for using the Smash Twitter API', 'custom-twitter-feeds' ),
+					'message' => ( ctf_should_rebrand_to_x() ? __( 'There may be an issue with your credentials for using the Smash Balloon X API', 'custom-twitter-feeds' ) : __( 'There may be an issue with your credentials for using the Smash Twitter API', 'custom-twitter-feeds' ) ),
 					'directions' => sprintf(  __( 'Try going to the %ssettings page%s to refresh your site key.', 'custom-twitter-feeds' ), '<a href="'.esc_url( $settings_page_url ).'" target="_blank" rel="noopener">','</a>' )
 				);
 				$added = $this->maybe_add_critical_error( $error_array );
@@ -152,7 +152,7 @@ class ErrorReport {
 			} elseif ( $error === 'no_tweets_found_cache' ) {
 				$error_array = array(
 					'message' => __( 'No tweets found for your selected feed sources.', 'custom-twitter-feeds' ),
-					'directions' => __( 'Make sure there are tweets available on Twitter that fit your settings and then clear your cache using the button found on the Settings page. It\'s also possible that you\'re encountering a limitation of our new system for updating feeds.', 'custom-twitter-feeds' ). ' ' . sprintf( __( 'For more information on limitations due to the Twitter API changes effective April 2023, %svisit this page%s.', 'custom-twitter-feeds' ), '<a href="https://smashballoon.com/doc/smash-balloon-twitter-changes-free-version/?twitter&utm_source=feed-error&utm_medium=error-notice&utm_campaign=twitter-free&utm_content=ThisPage" target="_blank" rel="noopener">','</a>' )
+					'directions' => ( ctf_should_rebrand_to_x() ? __( 'Make sure there are tweets available on X that fit your settings and then clear your cache using the button found on the Settings page. It\'s also possible that you\'re encountering a limitation of our new system for updating feeds.', 'custom-twitter-feeds' ) : __( 'Make sure there are tweets available on Twitter that fit your settings and then clear your cache using the button found on the Settings page. It\'s also possible that you\'re encountering a limitation of our new system for updating feeds.', 'custom-twitter-feeds' ) ). ' ' . sprintf( ( ctf_should_rebrand_to_x() ? __( 'For more information on limitations due to the X API changes effective April 2023, %svisit this page%s.', 'custom-twitter-feeds' ) : __( 'For more information on limitations due to the Twitter API changes effective April 2023, %svisit this page%s.', 'custom-twitter-feeds' ) ), '<a href="https://smashballoon.com/doc/smash-balloon-twitter-changes/?twitter&utm_source=feed-error&utm_medium=error-notice&utm_campaign=twitter-free&utm_content=ThisPage#free-version" target="_blank" rel="noopener">','</a>' )
 				);
 				$added = $this->maybe_add_critical_error( $error_array );
 			} elseif ( $error === 'too_many_requests' ) {

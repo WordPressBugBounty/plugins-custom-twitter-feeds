@@ -54,7 +54,8 @@
     }
 
     function activateModal() {
-        if (!overlay) {
+        // One dialog at a time: never over an open nav dialog (More Platforms, Temporary Login).
+        if (!overlay || document.body.classList.contains('sbn-dialog-open')) {
             return;
         }
         overlay.hidden = false;

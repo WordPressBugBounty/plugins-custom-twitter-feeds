@@ -1885,7 +1885,8 @@ return $ctf_feed_html;
 	    $feed_id                = $this->feedID();
 	    $tweet_set          = isset( $this->tweet_set['statuses'] ) ? $this->tweet_set['statuses'] : $this->tweet_set;
         $options            = ctf_get_database_settings();
-        $len                = min( $this->feed_options['num'] + $is_pagination, count( $tweet_set ) );
+        // No tweets (a failed or empty fetch) leaves tweet_set false: count() of a bool fatals on PHP 8, as Pro already guards.
+        $len                = min( $this->feed_options['num'] + $is_pagination, is_array( $tweet_set ) ? count( $tweet_set ) : 0 );
         $i                  = $is_pagination; // starts at index "1" to offset duplicate tweet
         $feed_options       = $this->feed_options;
         $tweet_html         = $this->feed_html;
@@ -1959,7 +1960,7 @@ return $ctf_feed_html;
           if ($this->missing_credentials) {
             $error_html .= 'There is a problem with your access token, access token secret, consumer token, or consumer secret<br />';
         }
-          $error_html .= '<a href="https://smashballoon.com/doc/smash-balloon-twitter-changes-free-version/?utm_source=feed-error&utm_medium=error-notice&utm_campaign=twitter-free&utm_content=CustomTwitterFeedChanges" target="_blank" rel="noopener noreferrer">Custom Twitter Feed Changes</a></p>';
+          $error_html .= '<a href="https://smashballoon.com/doc/smash-balloon-twitter-changes/?utm_source=feed-error&utm_medium=error-notice&utm_campaign=twitter-free&utm_content=CustomTwitterFeedChanges#free-version" target="_blank" rel="noopener noreferrer">Custom Twitter Feed Changes</a></p>';
 
 		      $error_html .= '</div>';
 		  } else {

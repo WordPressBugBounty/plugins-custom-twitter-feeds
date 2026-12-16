@@ -10,8 +10,8 @@ class CtfWidget extends WP_Widget
     function __construct() {
         parent::__construct(
             'custom-twitter-feeds-widget',
-            __( 'Custom Twitter Feeds', 'custom-twitter-feeds' ),
-            array( 'description' => __( 'Display your Twitter feed', 'custom-twitter-feeds' ), )
+            ( ctf_should_rebrand_to_x() ? __( 'X Feed', 'custom-twitter-feeds' ) : __( 'Custom Twitter Feeds', 'custom-twitter-feeds' ) ),
+            array( 'description' => ( ctf_should_rebrand_to_x() ? __( 'Display your X feed', 'custom-twitter-feeds' ) : __( 'Display your Twitter feed', 'custom-twitter-feeds' ) ), )
         );
     }
 

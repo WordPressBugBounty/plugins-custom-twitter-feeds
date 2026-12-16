@@ -260,7 +260,8 @@ class TwitterFreeReporter implements ReporterInterface {
 
 		$out = array();
 		foreach ( $rows as $row ) {
-			$decoded = ! empty( $row['settings'] ) ? json_decode( $row['settings'], true ) : array();
+			// A row imported from another plugin's export holds arrays where X reads strings (type, include, exclude).
+			$decoded = \TwitterFeed\Builder\CTF_Feed_Saver::decode_settings( $row['settings'] );
 			$out[]   = array(
 				'feed_name' => isset( $row['feed_name'] ) ? sanitize_text_field( (string) $row['feed_name'] ) : '',
 				'settings'  => is_array( $decoded ) ? $decoded : array(),

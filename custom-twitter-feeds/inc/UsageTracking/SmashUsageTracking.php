@@ -145,7 +145,7 @@ class SmashUsageTracking {
 	 * Record active day and optionally settings_page_viewed when on a CTF admin page.
 	 */
 	public function maybe_record_active_day( $screen ) {
-		if ( ! $screen || strpos( $screen->id, 'twitter-feed' ) === false ) {
+		if ( ! $screen || ( strpos( $screen->id, 'twitter-feed' ) === false && strpos( $screen->id, '_page_ctf-' ) === false ) ) {
 			return;
 		}
 		if ( ! Config::is_enabled() ) {
@@ -196,11 +196,16 @@ class SmashUsageTracking {
 	 * Enqueue session-duration and record-event script on CTF admin pages.
 	 */
 	public function enqueue_session_script() {
+		// A temporary support login can change nothing: sb-common TempLogin answers its writes with a 403.
+		$login = \Smashballoon\TwitterFeed\Vendor\Smashballoon\Framework\Packages\Navigation\TempLogin::class;
+		if (class_exists($login) && $login::is_temp(wp_get_current_user())) {
+			return;
+		}
 		if ( ! function_exists( 'get_current_screen' ) ) {
 			return;
 		}
 		$screen = get_current_screen();
-		if ( ! $screen || strpos( $screen->id, 'twitter-feed' ) === false ) {
+		if ( ! $screen || ( strpos( $screen->id, 'twitter-feed' ) === false && strpos( $screen->id, '_page_ctf-' ) === false ) ) {
 			return;
 		}
 		$script_path = 'admin/assets/js/smash-usage-session.js';

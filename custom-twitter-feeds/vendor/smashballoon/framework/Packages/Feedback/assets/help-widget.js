@@ -44,6 +44,22 @@
 	var shadow = host.attachShadow( { mode: 'open' } );
 	shadow.appendChild( template.content.cloneNode( true ) );
 
+	// Top layer: above any open modal <dialog> and its backdrop (no z-index beats a showModal() dialog).
+	// A dialog opened later lands above, so re-raise whenever one opens.
+	function raise() {
+		if ( ! host.showPopover ) return;
+		if ( host.matches( ':popover-open' ) ) host.hidePopover();
+		host.showPopover();
+	}
+	host.popover = 'manual';
+	host.style.cssText = 'border:0;padding:0;margin:0;background:none;overflow:visible;inset:auto;width:0;height:0'; // drop the popover UA box
+	raise();
+	new MutationObserver( function ( list ) {
+		for ( var m of list ) {
+			if ( m.target.open && m.target.localName === 'dialog' ) { raise(); return; }
+		}
+	} ).observe( document.body, { attributes: true, attributeFilter: [ 'open' ], subtree: true } );
+
 	// =========================================================
 	// Element References
 	// =========================================================
@@ -174,6 +190,79 @@
 				openPanel();
 			}
 		});
+		// A page's own fixed bottom bar (a builder or onboarding flow with Next / Save): sit 16px above it, never on it.
+		// Once scrolling rests, move up to a spot clear of every control, at every width (a side panel's
+		// Upgrade button sits in the corner at 1440 too).
+		var ctl = 'a, button, input, select, textarea, [role=button], [role=switch]'; // not [tabindex]: tab panels carry one
+		// Text too: a card's copy under the button is as unreadable as a covered control (375px license card).
+		var text = 'p, div, label, li, td, th, dt, dd, h1, h2, h3, h4, b, strong, em, small, span';
+		var lift = function() {
+			// An open modal <dialog> (and its fixed backdrop) is not a page bar to sit above: measuring against it
+			// threw the button to the top of the screen until the next click re-measured.
+			if ( document.querySelector( 'dialog[open]' ) ) return;
+			fab.style.bottom = '';
+			fab.classList.remove( 'sb-hw-fab--tucked' );
+			host.style.visibility = 'hidden';
+			var r = fab.getBoundingClientRect();
+			var el = document.elementFromPoint( r.left + r.width / 2, r.top + r.height / 2 );
+			for ( ; el && el !== document.body; el = el.parentElement ) {
+				var pos = getComputedStyle( el ).position;
+				if ( 'fixed' === pos || 'sticky' === pos ) {
+					fab.style.bottom = ( window.innerHeight - el.getBoundingClientRect().top + 16 ) + 'px';
+					break;
+				}
+			}
+			// Step up 8px at a time, at most 200px, to the first spot clear of every control.
+			var base = parseFloat( getComputedStyle( fab ).bottom );
+			// Any visible control or line of text that meets the button's box (a side panel's Upgrade to Pro, a CTA,
+			// a card's description), not only what sits under a few sample points.
+			var mine = function( el ) {
+				return host.contains( el ) || ( host.shadowRoot && host.shadowRoot.contains( el ) );
+			};
+			var seen = function( el ) {
+				return ! mine( el ) && 'hidden' !== getComputedStyle( el ).visibility;
+			};
+			// Measured once per rest: controls by their box, text by its line boxes, so a short line's empty end is free.
+			var boxes = Array.prototype.filter.call( document.querySelectorAll( ctl ), seen ).map( function( el ) {
+				return el.getBoundingClientRect();
+			} );
+			var range = document.createRange();
+			Array.prototype.forEach.call( document.querySelectorAll( text ), function( el ) {
+				Array.prototype.forEach.call( el.childNodes, function( n ) {
+					if ( 3 === n.nodeType && n.nodeValue.trim() && seen( el ) ) {
+						range.selectNodeContents( n );
+						boxes.push.apply( boxes, range.getClientRects() );
+					}
+				} );
+			} );
+			var covers = function() {
+				var r = fab.getBoundingClientRect();
+				return boxes.some( function( b ) {
+					return b.width > 0 && b.height > 0 && b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top;
+				} );
+			};
+			for ( var up = 0; up <= 200 && covers(); up += 8 ) {
+				fab.style.bottom = ( base + up + 8 ) + 'px';
+			}
+			if ( covers() ) {
+				fab.style.bottom = base + 'px'; // no clear spot nearby (a dense list): stay home rather than wander
+				// On a phone the content runs edge to edge: tuck the button into the right edge instead of over it.
+				if ( ! isOpen && window.matchMedia( '(max-width: 782px)' ).matches ) {
+					fab.classList.add( 'sb-hw-fab--tucked' );
+				}
+			}
+			host.style.visibility = '';
+		};
+		var rest;
+		window.addEventListener( 'scroll', function() {
+			clearTimeout( rest );
+			rest = setTimeout( lift, 120 );
+		}, { passive: true } );
+		window.addEventListener( 'resize', lift );
+		document.addEventListener( 'click', function() {
+			setTimeout( lift, 400 ); // flows swap screens on click
+		} );
+		setTimeout( lift, 800 );
 	}
 
 	function bindCloseButton() {
@@ -490,11 +579,12 @@
 
 		var xhr = new XMLHttpRequest();
 		xhr.open( 'POST', data.ajaxUrl, true );
-		// Match the server-side timeout in HelpWidget::handle_ajax (15s,
-		// filterable via sb_feature_request_timeout). A shorter client
-		// timeout would surface an error to the user on a request the
-		// server may still complete successfully.
-		xhr.timeout = 15000;
+		// Above the server-side timeout in HelpWidget::handle_ajax (15s,
+		// filterable via sb_feature_request_timeout), which only starts once
+		// WordPress has loaded: an equal client timeout fires first and
+		// surfaces an error on a request the server still completes. The
+		// server sends its filtered value plus 10 s (at least 30 s).
+		xhr.timeout = ( data.requestTimeout > 0 ? data.requestTimeout : 30 ) * 1000;
 
 		var handled = false;
 		function handleResponse() {

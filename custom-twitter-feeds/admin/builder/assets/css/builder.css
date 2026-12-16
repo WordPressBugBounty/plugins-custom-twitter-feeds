@@ -448,9 +448,7 @@ Social Links
 .sb-btn:focus{
     outline: none;
 }
-#wpcontent,
-.twitter-feeds_page_ctf-feed-builder #wpcontent,
-.twitter-feeds-1_page_ctf-feed-builder #wpcontent {
+body #wpcontent{
     padding-left: 0px;
 }
 #wpfooter{
@@ -5493,3 +5491,26 @@ color: #fff!important;
     margin-left: 2px;
 }
 
+
+/* Phones: the disabled-feed tooltip spans the feed list instead of centring on the icon, so it never runs off screen. */
+@media (max-width: 600px) {
+    .ctf-fd-lst-item td:has(.ctf-fd-lst-item-notice),
+    .ctf-fd-lst-item-notice {
+        position: static;
+    }
+    .ctf-fd-lst-item-notice-tltp {
+        left: 0;
+        top: auto;
+        width: 100%;
+        margin-top: -28px;
+        -webkit-transform: translate(0, -100%);
+        transform: translate(0, -100%);
+    }
+    .ctf-fd-lst-item-notice:hover .ctf-fd-lst-item-notice-tltp {
+        margin-top: -8px;
+    }
+    .ctf-fd-lst-item-notice-tltp:before,
+    .ctf-fd-lst-item-notice-tltp:after {
+        display: none;
+    }
+}

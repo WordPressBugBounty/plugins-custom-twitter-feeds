@@ -509,7 +509,7 @@ if(!ctf_js_exists){
                 window.ctfObject.consentGiven = Cookiebot.consented;
             } else if (typeof window.BorlabsCookie !== 'undefined') { // Borlabs Cookie by Borlabs
                 window.ctfObject.consentGiven = typeof window.BorlabsCookie.Consents !== 'undefined' ? window.BorlabsCookie.Consents.hasConsent('twitter') : window.BorlabsCookie.checkCookieConsent('twitter');
-            } else if (cffCmplzGetCookie('moove_gdpr_popup')) { // Moove GDPR Popup
+            } else if (ctfCmplzGetCookie('moove_gdpr_popup')) { // Moove GDPR Popup
                 var moove_gdpr_popup = JSON.parse(decodeURIComponent(ctfCmplzGetCookie('moove_gdpr_popup')));
                 window.ctfObject.consentGiven = typeof moove_gdpr_popup.thirdparty !== "undefined" && moove_gdpr_popup.thirdparty === "1";
             }
@@ -523,7 +523,8 @@ if(!ctf_js_exists){
 
         function ctfApplyPrivacyFeatures($ctf) {
             if (!$ctf.find('.ctf-hide-avatar').length || $ctf.find('.ctf-hide-avatar.ctf-no-consent').length) {
-                $ctf.find('.ctf-item').addClass('ctf-hide-avatar ctf-no-consent');
+                // Only tweets still waiting on consent (the Avatar span): an avatar the server already printed stays, as released 2.12.0 showed it.
+                $ctf.find('.ctf-item').has('.ctf-author-avatar span[data-avatar]').addClass('ctf-hide-avatar ctf-no-consent');
             }
             if ($('.ctf-header-img span').length) {
                 $('.ctf-header-img').addClass('ctf-no-consent');

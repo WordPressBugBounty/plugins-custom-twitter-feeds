@@ -174,8 +174,8 @@ class CTF_New_User extends CTF_Notifications {
             if ( $feeds_count > 0 ) {
 	            $notifications = array(
 		            array(
-			            'title' => 'Twitter API Changes',
-			            'content' => 'Using Custom Twitter Feeds now requires that you connect with Smash Balloon and create a site key. Click the button below to visit our website and verify an email address to get started.',
+			            'title' => ( ctf_should_rebrand_to_x() ? 'X API Changes' : 'Twitter API Changes' ),
+			            'content' => ( ctf_should_rebrand_to_x() ? 'Using X Feed now requires that you connect with Smash Balloon and create a site key. Click the button below to visit our website and verify an email address to get started.' : 'Using Custom Twitter Feeds now requires that you connect with Smash Balloon and create a site key. Click the button below to visit our website and verify an email address to get started.' ),
 			            'image' => 'balloon',
 			            'type' => array( 'free' ),
 			            'id' => 'freeconnect',
@@ -349,6 +349,9 @@ class CTF_New_User extends CTF_Notifications {
 		foreach ( $notifications as $notification ) {
 			$img_src = CTF_PLUGIN_URL . 'admin/assets/img/' . sanitize_text_field( $notification['image'] );
 			$type = sanitize_text_field( $notification['id'] );
+			if ( $type == 'review' && ctf_should_rebrand_to_x() ) { // Use X branding off keeps the released icon
+				$img_src = CTF_PLUGIN_URL . 'admin/assets/img/ctf-x-icon.svg?ver=' . CTF_VERSION;
+			}
 			// check if this is a review notice
 			if( $type == 'review' ) {
 				$review_consent = get_option( 'ctf_review_consent' );
@@ -361,7 +364,7 @@ class CTF_New_User extends CTF_Notifications {
 							<img src="<?php echo esc_url( str_replace( array( 'sbi', 'png' ), array( 'ctf', 'svg' ), $img_src ) ); ?>" alt="">
 						</div>
 						<div class="ctf-notice-text">
-							<p class="ctf-notice-text-p"><?php echo __( 'Are you enjoying the Twitter Feed Plugin?', 'custom-twitter-feeds' ); ?></p>
+							<p class="ctf-notice-text-p"><?php echo ( ctf_should_rebrand_to_x() ? __( 'Are you enjoying X Feed?', 'custom-twitter-feeds' ) : __( 'Are you enjoying the Twitter Feed Plugin?', 'custom-twitter-feeds' ) ); ?></p>
 						</div>
 						<div class="ctf-notice-consent-btns">
 							<?php
@@ -501,7 +504,7 @@ class CTF_New_User extends CTF_Notifications {
 		if ( $type == 'review' ) {
 			$content = __( 'It really helps to support the plugin and help others to discover it too!', 'custom-twitter-feeds' );
 		} else if ( $type == 'discount' ) {
-			$content =  __( 'We don’t run promotions very often, but for a limited time we’re offering 60% Off our Pro version to all users of our free Twitter Feed.', 'custom-twitter-feeds' );
+			$content =  ( ctf_should_rebrand_to_x() ? __( 'We don’t run promotions very often, but for a limited time we’re offering 60% Off our Pro version to all users of our free X Feed.', 'custom-twitter-feeds' ) : __( 'We don’t run promotions very often, but for a limited time we’re offering 60% Off our Pro version to all users of our free Twitter Feed.', 'custom-twitter-feeds' ) );
 		} else {
 			if ( ! empty( $notification['content'] ) ) {
 				$content = wp_kses( $this->replace_merge_fields( $notification['content'], $notification ), $content_allowed_tags );

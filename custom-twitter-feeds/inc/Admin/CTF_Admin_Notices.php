@@ -69,13 +69,8 @@ class CTF_Admin_Notices
      */
     public function remove_admin_notices() {
         $current_screen = get_current_screen();
-        $not_allowed_screens = array(
-            'twitter-feed_page_ctf-feed-builder',
-            'twitter-feed_page_ctf-settings',
-            'twitter-feed_page_ctf-about-us',
-            'twitter-feed_page_ctf-support',
-        );
-        if ( in_array( $current_screen->base, $not_allowed_screens )  || strpos( $current_screen->base, 'ctf-' ) !== false ) {
+        // Match by page slug (any ctf- page): the screen id prefix follows the menu title (twitter-feed_, x-feed_, x-feed-1_ ...).
+        if ( strpos( $current_screen->base, 'ctf-' ) !== false ) {
             remove_all_actions('admin_notices');
             remove_all_actions('all_admin_notices');
         }
@@ -137,7 +132,7 @@ class CTF_Admin_Notices
             ) );
         } else {
             $content = $this->get_expired_license_notice_content();
-            $content = str_replace( 'Your Custom Twitter Feeds Pro license key has expired', 'We rechecked but your license key is still expired', $content );
+            $content = str_replace( ( ctf_should_rebrand_to_x() ? 'Your X Feed Pro license key has expired' : 'Your Custom Twitter Feeds Pro license key has expired' ), 'We rechecked but your license key is still expired', $content );
             new CTF_Response( false, array(
                 'msg' => 'License Not Renewed',
                 'content' => $content
@@ -168,13 +163,6 @@ class CTF_Admin_Notices
         global $current_user;
         $current_screen = get_current_screen();
 
-	    $allowed_screens = array(
-            'dashboard',
-            'twitter-feed_page_ctf-feed-builder',
-            'twitter-feed_page_ctf-settings',
-            'twitter-feed_page_ctf-about-us',
-            'twitter-feed_page_ctf-support',
-        );
 	    $cap = ctf_get_manage_options_cap();
 
 	    //Only display notice to admins
@@ -185,7 +173,8 @@ class CTF_Admin_Notices
         $ignored_on_dashboard_page = get_user_meta( $user_id, 'ctf_ignore_dashboard_license_notice', true );
 
         // We will display the license notice only on those allowed screens
-        if ( !in_array( $current_screen->base, $allowed_screens )  ) {
+        // Match by page slug: the screen id prefix follows the menu title (twitter-feed_, x-feed_, x-feed-1_ ...).
+        if ( $current_screen->base !== 'dashboard' && ! preg_match( '/_page_ctf-(feed-builder|settings|about-us|support)$/', $current_screen->base ) ) {
             return;
         }
         // Return if we are on dashboard page and user ignored notice
@@ -345,7 +334,7 @@ class CTF_Admin_Notices
             </span>
             <div class="sb-notice-body">
                 <div class="sb-notice-body-content">
-                    <h3 class="sb-notice-title">Your Custom Twitter Feeds Pro license key has expired!</h3>
+                    <h3 class="sb-notice-title">Your ' . ( ctf_should_rebrand_to_x() ? 'X Feed' : 'Custom Twitter Feeds' ) . ' Pro license key has expired!</h3>
                     <p>You are no longer receiving updates that protect you against upcoming Instagram changes</p>
                 </div>
                 <div class="license-action-btns">
@@ -427,7 +416,7 @@ class CTF_Admin_Notices
                             </div>
                             <div class="sb-list-item">
                                 <h4>Protected Against All Upcoming Instagram Platform Updates and API Changes</h4>
-                                <p>Don\'t worry about your Twitters feeds breaking due to constant changes in the Twitter platform. Stay protected with access to continual plugin updates, giving you peace of mind that the software will always be up to date.</p>
+                                <p>Don\'t worry about your ' . ( ctf_should_rebrand_to_x() ? 'X feeds breaking due to constant changes in the X' : 'Twitters feeds breaking due to constant changes in the Twitter' ) . ' platform. Stay protected with access to continual plugin updates, giving you peace of mind that the software will always be up to date.</p>
                             </div>
                         </div>
                         <div class="sb-why-renew-list">
@@ -438,7 +427,7 @@ class CTF_Admin_Notices
                             </div>
                             <div class="sb-list-item">
                                 <h4>Expert Technical Support</h4>
-                                <p>Without a valid license key you will no longer be able to receive updates or support for the Custom Twitter Feeds plugin. A renewed license key grants you access to our top-notch, quick and effective support for another full year.</p>
+                                <p>Without a valid license key you will no longer be able to receive updates or support for the ' . ( ctf_should_rebrand_to_x() ? 'X Feed' : 'Custom Twitter Feeds' ) . ' plugin. A renewed license key grants you access to our top-notch, quick and effective support for another full year.</p>
                             </div>
                         </div>
                         <div class="sb-why-renew-list">
@@ -461,8 +450,8 @@ class CTF_Admin_Notices
                             </svg>
                             </div>
                             <div class="sb-list-item">
-                                <h4>All Pro Custom Twitter Feeds Features</h4>
-                                <p>Photos, Videos, Search Feeds, Lists, Twitter Cards, Lightbox, Masonry and Carousel Layouts, Background Caching, Tweet filtering and more!</p>
+                                <h4>All ' . ( ctf_should_rebrand_to_x() ? 'X Feed Pro' : 'Pro Custom Twitter Feeds' ) . ' Features</h4>
+                                <p>Photos, Videos, Search Feeds, Lists, ' . ( ctf_should_rebrand_to_x() ? 'X' : 'Twitter' ) . ' Cards, Lightbox, Masonry and Carousel Layouts, Background Caching, Tweet filtering and more!</p>
                             </div>
                         </div>
                     </div>

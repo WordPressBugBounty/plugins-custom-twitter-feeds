@@ -3271,3 +3271,35 @@ body[class*="_page_ctf-about-us"] *:focus-visible,
 .sb-email-box {
 	display: none;
 }
+/* Own app credentials (Settings "Use your own app"): the settings dialog look, sb-common settings.css dialog.sb-confirm. */
+.ctf-fb-connectaccount-popup.ctf-own-app{
+	box-sizing:border-box;
+	width:min(640px, calc(100vw - 32px));
+	min-height:0;
+	left:auto;
+	padding:24px;
+	border-radius:8px;
+	box-shadow:0 10px 30px rgb(0 0 0 / .18);
+}
+.ctf-own-app .ctf-fb-types{ padding:0; }
+.ctf-own-app h3{ margin:0 0 20px !important; padding-inline-end:24px; font-size:18px; line-height:26px; font-weight:600; }
+.ctf-own-app .ctf-fb-src-back-top{ text-transform:none; letter-spacing:0; font-weight:500; }
+.ctf-own-app .ctf-fb-source-inp-half{ grid-template-columns:1fr 1fr; grid-column-gap:12px; }
+.ctf-own-app .ctf-fb-source-inp{ box-sizing:border-box; width:100%; border-radius:6px; }
+.ctf-own-app-help{ display:block; margin:-14px 0 20px; } /* under the API Key input, which keeps its 20px bottom margin */
+button.ctf-fb-popup-cls.ctf-own-app-x{
+	top:8px; right:8px; width:28px; height:28px; padding:0;
+	border:0; border-radius:6px; background:none;
+	color:#696d80; font-size:20px; line-height:1; cursor:pointer;
+}
+button.ctf-fb-popup-cls.ctf-own-app-x:hover{ background:#f3f4f5; color:#141b38; }
+button.ctf-fb-popup-cls.ctf-own-app-x:focus-visible{ outline:2px solid #0068a0; outline-offset:1px; }
+.rtl button.ctf-fb-popup-cls.ctf-own-app-x{ right:auto; left:8px; }
+.ctf-own-app .ctf-own-app-act{ display:flex; float:left; clear:both; box-sizing:border-box; width:100%; justify-content:flex-end; gap:8px; margin-top:8px; }
+.ctf-own-app .ctf-own-app-act button{ width:auto; margin:0 !important; padding:8px 16px; border-radius:6px; font-size:14px; font-weight:600; line-height:21px; cursor:pointer; }
+.ctf-own-app .ctf-own-app-cancel{ border:1px solid #d0d1d7; }
+@media (max-width:600px){
+	.ctf-own-app .ctf-fb-source-inp-half{ grid-template-columns:1fr; }
+	.ctf-own-app .ctf-own-app-act{ flex-direction:column-reverse; }
+	.ctf-own-app .ctf-own-app-act button{ width:100%; }
+}

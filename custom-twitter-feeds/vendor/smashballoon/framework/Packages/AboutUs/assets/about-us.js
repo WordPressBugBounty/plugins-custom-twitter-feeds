@@ -44,16 +44,20 @@
 		switch (action) {
 			case 'install':
 				ajaxAction = 'sb_about_install_plugin';
-				loadingText = i18n.installing || 'Installing...';
+				loadingText = i18n.installing || 'Installing…';
 				break;
 			case 'activate':
 				ajaxAction = 'sb_about_activate_plugin';
-				loadingText = i18n.activating || 'Activating...';
+				loadingText = i18n.activating || 'Activating…';
 				break;
 			default:
 				return;
 		}
 
+		if (undefined === btn.sbIdle) {
+			btn.sbIdle = btn.innerHTML; // icon + label, put back when the action fails
+		}
+		showError(btn, '');
 		setButtonState(btn, 'loading', loadingText);
 
 		var formData = new FormData();
@@ -90,20 +94,50 @@
 						(typeof data.data === 'string' ? data.data : '') ||
 						i18n.failed ||
 						'Failed';
-					setButtonState(btn, 'error', errorMsg);
-
-					// Reset to original state after 3 seconds.
-					setTimeout(function () {
-						resetButton(btn, action);
-					}, 3000);
+					failed(btn, errorMsg);
 				}
 			})
 			.catch(function () {
-				setButtonState(btn, 'error', i18n.failed || 'Failed');
-				setTimeout(function () {
-					resetButton(btn, action);
-				}, 3000);
+				failed(btn, i18n.failed || 'Failed');
 			});
+	}
+
+	/**
+	 * A failed action: the button returns as it was (icon and label) so it can be clicked again, and the
+	 * reason shows on the card.
+	 *
+	 * @param {HTMLElement} btn Button element.
+	 * @param {string}      msg Error message.
+	 */
+	function failed(btn, msg) {
+		btn.classList.remove('sbc-about-us-btn-loading');
+		btn.disabled = false;
+		btn.innerHTML = btn.sbIdle;
+		showError(btn, msg);
+	}
+
+	/**
+	 * Show (or with an empty message, remove) the error line under the button.
+	 *
+	 * @param {HTMLElement} btn Button element.
+	 * @param {string}      msg Error message.
+	 */
+	function showError(btn, msg) {
+		var host = btn.parentNode;
+		var err = host.querySelector('.sbc-about-us-err');
+		if (!msg) {
+			if (err) {
+				err.remove();
+			}
+			return;
+		}
+		if (!err) {
+			err = document.createElement('p');
+			err.className = 'sbc-about-us-err';
+			err.setAttribute('role', 'alert');
+			host.appendChild(err);
+		}
+		err.textContent = msg;
 	}
 
 	/**
@@ -141,22 +175,6 @@
 				btn.disabled = false;
 				btn.textContent = text;
 				break;
-		}
-	}
-
-	/**
-	 * Reset button to its original state.
-	 *
-	 * @param {HTMLElement} btn    Button element.
-	 * @param {string}      action Original action.
-	 */
-	function resetButton(btn, action) {
-		btn.classList.remove('sbc-about-us-btn-error');
-
-		if (action === 'install') {
-			setButtonState(btn, 'idle', i18n.install || 'Install');
-		} else if (action === 'activate') {
-			setButtonState(btn, 'idle', i18n.activate || 'Activate');
 		}
 	}
 

@@ -53,7 +53,7 @@
                             </div>
                         </div>
                     </span>
-					<span class="ctf-fd-lst-type sb-caption sb-lighter">{{ checkNotEmpty(feed.settings.type) ? feed.settings.type : 'Mixed' }}</span>
+					<span class="ctf-fd-lst-type sb-caption sb-lighter">{{ checkNotEmpty(feed.settings.type) ? feed.settings.type.replace(/timeline$/i, ' timeline') : 'Mixed' }}</span>
 				</td>
 				<td>
                     <div class="sb-flex-center">

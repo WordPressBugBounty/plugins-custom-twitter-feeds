@@ -65,7 +65,26 @@ class ContentProvider
      */
     public static function get_content()
     {
-        return self::load();
+        return self::x_brand(self::load());
+    }
+    /**
+     * The X plugin as the menu and Support page name it (X Feed, X icon) while X branding is on, whatever name the content file uses.
+     *
+     * @param array $data Page content.
+     *
+     * @return array
+     */
+    private static function x_brand($data)
+    {
+        // X's own global, called by name: a literal call makes php-scoper prefix it and add a global alias that fatals
+        // while X is off and then blocks X's own declaration ("Cannot redeclare").
+        $ctf = 'ctf_should_rebrand_to_x';
+        $rebrand = !function_exists($ctf) || $ctf();
+        // X branding off keeps the Twitter name, as the X settings page does
+        if ($rebrand && isset($data['our_plugins']['plugins']['twitter']) && is_array($data['our_plugins']['plugins']['twitter'])) {
+            $data['our_plugins']['plugins']['twitter'] = array_merge($data['our_plugins']['plugins']['twitter'], ['title' => __('X Feed', 'sb-common'), 'description' => __('Display customizable X feeds in WordPress', 'sb-common'), 'icon' => 'icons/x.svg']);
+        }
+        return $data;
     }
     /**
      * Get a single section of content.
@@ -76,7 +95,7 @@ class ContentProvider
      */
     public static function get_section($section)
     {
-        $data = self::load();
+        $data = self::x_brand(self::load());
         return isset($data[$section]) ? $data[$section] : [];
     }
     /**
@@ -220,7 +239,10 @@ class ContentProvider
                 wp_clear_scheduled_hook(self::CRON_HOOK);
                 wp_schedule_event(time(), 'twicedaily', self::CRON_HOOK);
             }
-        } else {
+        } elseif (!class_exists(ConsentManager::class) || !ConsentManager::is_dsc_enabled()) {
+            // Only a real opt-out clears the event. In static mode with consent on, released
+            // copies of this package in other plugins still schedule it; clearing it here made
+            // them re-schedule it on every request (early cron_schedules, cron option writes).
             if (\true === $scheduled) {
                 wp_clear_scheduled_hook(self::CRON_HOOK);
             }
@@ -355,6 +377,8 @@ class ContentProvider
      */
     private static function remote_allowed()
     {
+        return \false;
+        // Static for now: always the bundled file, no remote fetch. Remove this line to turn the remote copy back on.
         if (class_exists(ConsentManager::class)) {
             $allowed = ConsentManager::is_dsc_enabled();
         } else {

@@ -1,10 +1,10 @@
 {
   "apiVersion": 3,
   "name": "smashballoon/twitter-feed",
-  "title": "Twitter Feed",
+  "title": "X Feed",
   "category": "smashballoon",
   "icon": "twitter",
-  "description": "Select and display any of your Twitter feeds",
+  "description": "Select and display any of your X feeds",
   "supports": {
     "html": false
   },

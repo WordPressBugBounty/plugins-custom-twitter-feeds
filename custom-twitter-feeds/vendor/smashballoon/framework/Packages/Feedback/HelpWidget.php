@@ -218,6 +218,7 @@ class HelpWidget
              * @param string $url Default URL with UTM params.
              */
             'allAccessUrl' => apply_filters('sb_help_widget_all_access_url', self::ALL_ACCESS_URL),
+            'requestTimeout' => self::client_timeout(),
             'i18n' => [
                 'descriptionTooShort' => __('Too short. Try adding at least a sentence.', 'sb-common'),
                 'rateLimitTitle' => __('Too many requests', 'sb-common'),
@@ -242,7 +243,14 @@ class HelpWidget
             ],
         ];
         $asset_url = $this->get_asset_url();
-        wp_enqueue_script('sb-help-widget', $asset_url . 'help-widget.js', [], $this->get_version(), \true);
+        wp_enqueue_script(
+            'sb-help-widget',
+            $asset_url . 'help-widget.js',
+            [],
+            $this->get_version() . '.' . (int) @filemtime(__DIR__ . '/assets/help-widget.js'),
+            // phpcs:ignore WordPress.PHP.NoSilencedErrors -- the file time keeps caches from serving an older copy
+            \true
+        );
         // JSON_HEX_* flags ensure any "</script>" or quote chars in plugin
         // names / user email can't break out of the inline script context.
         $data_inline = sprintf('window.sbHelpWidgetData = %s;', wp_json_encode($data, \JSON_HEX_TAG | \JSON_HEX_AMP | \JSON_HEX_APOS | \JSON_HEX_QUOT));
@@ -566,6 +574,25 @@ class HelpWidget
 		<?php 
     }
     /**
+     * Seconds the feature request may take on the server. Filterable, at most 110 s.
+     *
+     * @return int
+     */
+    private static function request_timeout()
+    {
+        return min(110, (int) apply_filters('sb_feature_request_timeout', 15));
+    }
+    /**
+     * Seconds help-widget.js waits (xhr.timeout): the server's own timeout plus 10 s for WordPress to load,
+     * at least 30 s and at most 120 s, so a huge filtered value never overflows the timer.
+     *
+     * @return int
+     */
+    public static function client_timeout()
+    {
+        return max(30, self::request_timeout() + 10);
+    }
+    /**
      * Handle AJAX feature suggestion submission.
      *
      * @return void
@@ -592,8 +619,13 @@ class HelpWidget
         }
         // Find config for context.
         $config = FeedbackManager::get_config($slug);
+        if (!$config && '' !== $slug) {
+            // Not a slug this plugin's copy registered: another active Smash Balloon plugin's copy
+            // of this handler owns it (as DeactivationSurvey does). Bail without ending the request.
+            return;
+        }
         if (!$config) {
-            // Use first available config if slug doesn't match.
+            // No slug sent: use the first config this copy has.
             $all_configs = FeedbackManager::get_all_configs();
             $config = reset($all_configs);
             $slug = $config ? key($all_configs) : 'unknown';
@@ -607,7 +639,7 @@ class HelpWidget
         // so use a longer timeout than the shared ApiClient::TIMEOUT (5s,
         // fine for fire-and-forget deactivation but tight for an interactive
         // submit hitting an API potentially fronted by a CDN). Filterable.
-        $timeout = (int) apply_filters('sb_feature_request_timeout', 15);
+        $timeout = self::request_timeout();
         $response = wp_remote_post($endpoint, ['timeout' => $timeout, 'blocking' => \true, 'headers' => ['Content-Type' => 'application/json', 'Accept' => 'application/json'], 'body' => wp_json_encode($api_data), 'sslverify' => \true]);
         $hook_data = array_merge($api_data, ['locale' => get_locale(), 'timestamp' => current_time('mysql', \true)]);
         /**
@@ -667,13 +699,9 @@ class HelpWidget
         if (is_multisite()) {
             $active_plugin_files = array_merge($active_plugin_files, array_keys((array) get_site_option('active_sitewide_plugins', [])));
         }
-        $known_sb_slugs = array_keys(self::$slug_to_screen_prefixes);
+        // The active plugin's folder name: the slugs below list the shipped folders too.
         foreach ($active_plugin_files as $plugin_file) {
-            foreach ($known_sb_slugs as $slug) {
-                if (strpos($plugin_file, $slug . '/') === 0) {
-                    $exclude_slugs[] = $slug;
-                }
-            }
+            $exclude_slugs[] = dirname($plugin_file);
         }
         $exclude_slugs = array_unique($exclude_slugs);
         // Map plugin slugs to friendly campaign names for UTM tracking.
@@ -687,7 +715,7 @@ class HelpWidget
             }
         }
         $utm_base = 'utm_source=balloon&utm_medium=help-widget&utm_campaign=' . $utm_campaign;
-        $all_plugins = [['key' => 'instagram', 'name' => 'Instagram Feed', 'tagline' => 'Display posts from Instagram', 'color' => '#E4405F', 'url' => "https://smashballoon.com/instagram-feed/?{$utm_base}&utm_content=instagram", 'slugs' => ['instagram-feed', 'instagram-feed-pro'], 'icon' => 'instagram'], ['key' => 'facebook', 'name' => 'Facebook Feed', 'tagline' => 'Embed Facebook pages & groups', 'color' => '#1877F2', 'url' => "https://smashballoon.com/custom-facebook-feed/?{$utm_base}&utm_content=facebook", 'slugs' => ['custom-facebook-feed', 'custom-facebook-feed-pro'], 'icon' => 'facebook'], ['key' => 'twitter', 'name' => 'Twitter / X Feed', 'tagline' => 'Pull in tweets and timelines', 'color' => '#0F1419', 'url' => "https://smashballoon.com/custom-twitter-feeds/?{$utm_base}&utm_content=twitter", 'slugs' => ['custom-twitter-feeds', 'custom-twitter-feeds-pro'], 'icon' => 'twitter'], ['key' => 'youtube', 'name' => 'YouTube Feed', 'tagline' => 'Show channel videos & playlists', 'color' => '#FF0000', 'url' => "https://smashballoon.com/youtube-feed/?{$utm_base}&utm_content=youtube", 'slugs' => ['feeds-for-youtube', 'feeds-for-youtube-pro'], 'icon' => 'youtube'], ['key' => 'reviews', 'name' => 'Reviews Feed', 'tagline' => 'Google, Yelp & Facebook reviews', 'color' => '#FF611E', 'url' => "https://smashballoon.com/reviews-feed/?{$utm_base}&utm_content=reviews", 'slugs' => ['reviews-feed', 'reviews-feed-pro'], 'icon' => 'reviews'], ['key' => 'tiktok', 'name' => 'TikTok Feed', 'tagline' => 'Embed TikTok videos on your site', 'color' => '#000000', 'url' => "https://smashballoon.com/tiktok-feeds/?{$utm_base}&utm_content=tiktok", 'slugs' => ['sb-tiktok-feeds', 'sb-tiktok-feeds-pro'], 'icon' => 'tiktok'], ['key' => 'wpchat', 'name' => 'WPChat', 'tagline' => 'AI chat for WordPress sites', 'color' => '#F53C5E', 'url' => "https://wpchat.com?{$utm_base}&utm_content=wpchat", 'slugs' => ['wpchat'], 'icon' => 'wpchat', 'includedInAllAccess' => \false]];
+        $all_plugins = [['key' => 'instagram', 'name' => 'Instagram Feed', 'tagline' => 'Display posts from Instagram', 'color' => '#E4405F', 'url' => "https://smashballoon.com/instagram-feed/?{$utm_base}&utm_content=instagram", 'slugs' => ['instagram-feed', 'instagram-feed-pro'], 'icon' => 'instagram'], ['key' => 'facebook', 'name' => 'Facebook Feed', 'tagline' => 'Embed Facebook pages & groups', 'color' => '#1877F2', 'url' => "https://smashballoon.com/custom-facebook-feed/?{$utm_base}&utm_content=facebook", 'slugs' => ['custom-facebook-feed', 'custom-facebook-feed-pro'], 'icon' => 'facebook'], ['key' => 'twitter', 'name' => 'Twitter / X Feed', 'tagline' => 'Pull in tweets and timelines', 'color' => '#0F1419', 'url' => "https://smashballoon.com/custom-twitter-feeds/?{$utm_base}&utm_content=twitter", 'slugs' => ['custom-twitter-feeds', 'custom-twitter-feeds-pro'], 'icon' => 'twitter'], ['key' => 'youtube', 'name' => 'YouTube Feed', 'tagline' => 'Show channel videos & playlists', 'color' => '#FF0000', 'url' => "https://smashballoon.com/youtube-feed/?{$utm_base}&utm_content=youtube", 'slugs' => ['feeds-for-youtube', 'feeds-for-youtube-pro', 'youtube-feed-pro'], 'icon' => 'youtube'], ['key' => 'reviews', 'name' => 'Reviews Feed', 'tagline' => 'Google, Yelp & Facebook reviews', 'color' => '#FF611E', 'url' => "https://smashballoon.com/reviews-feed/?{$utm_base}&utm_content=reviews", 'slugs' => ['reviews-feed', 'reviews-feed-pro'], 'icon' => 'reviews'], ['key' => 'tiktok', 'name' => 'TikTok Feeds', 'tagline' => 'Embed TikTok videos on your site', 'color' => '#000000', 'url' => "https://smashballoon.com/tiktok-feeds/?{$utm_base}&utm_content=tiktok", 'slugs' => ['sb-tiktok-feeds', 'sb-tiktok-feeds-pro', 'feeds-for-tiktok', 'tiktok-feeds-pro'], 'icon' => 'tiktok'], ['key' => 'wpchat', 'name' => 'WPChat', 'tagline' => 'AI chat for WordPress sites', 'color' => '#F53C5E', 'url' => "https://wpchat.com?{$utm_base}&utm_content=wpchat", 'slugs' => ['wpchat'], 'icon' => 'wpchat', 'includedInAllAccess' => \false]];
         // Filter out plugins matching any of the exclude slugs.
         return array_values(array_filter($all_plugins, function ($plugin) use ($exclude_slugs) {
             return empty(array_intersect($plugin['slugs'], $exclude_slugs));

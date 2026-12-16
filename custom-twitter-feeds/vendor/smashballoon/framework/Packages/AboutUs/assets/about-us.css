@@ -570,6 +570,7 @@
 .sbc-about-us-plugin-action {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
 	gap: 8px;
 	margin-top: 16px;
 }
@@ -635,4 +636,12 @@
 		flex: 1 0 100%;
 		min-width: 0;
 	}
+}
+
+.sbc-about-us-err {
+	flex-basis: 100%;
+	margin: 8px 0 0;
+	font-size: 13px;
+	line-height: 1.4;
+	color: #C62828;
 }

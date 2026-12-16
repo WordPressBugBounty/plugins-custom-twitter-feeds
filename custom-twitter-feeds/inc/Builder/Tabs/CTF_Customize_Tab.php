@@ -890,7 +890,7 @@ class CTF_Customize_Tab{
 					'id' 				=> 'post_styling_tweet_actions',
 					'separator'			=> 'none',
 					'heading' 			=> __( 'Tweet Actions', 'custom-twitter-feeds' ),
-					'description' 		=> __( 'The "View on Twitter" and icons for like, reply and retweet at the bottom of each tweet', 'custom-twitter-feeds' ),
+					'description' 		=> ( ctf_should_rebrand_to_x() ? __( 'The "View on X" and icons for like, reply and retweet at the bottom of each tweet', 'custom-twitter-feeds' ) : __( 'The "View on Twitter" and icons for like, reply and retweet at the bottom of each tweet', 'custom-twitter-feeds' ) ),
 					'controls'			=> CTF_Styling_Tab::post_styling_tweet_actions(),
 				]
 			],
@@ -918,7 +918,7 @@ class CTF_Customize_Tab{
 				'id'		=> 'include_logo',
 				'value'		=> 'include_logo',
 				'checkBoxAction' => true,
-				'label' 	=> __( 'Twitter Logo', 'custom-twitter-feeds' ),
+				'label' 	=> ( ctf_should_rebrand_to_x() ? __( 'X Logo', 'custom-twitter-feeds' ) : __( 'Twitter Logo', 'custom-twitter-feeds' ) ),
 				'separator'			=> 'bottom',
 				'options'			=> [
 					'enabled'	=> true,
@@ -927,8 +927,8 @@ class CTF_Customize_Tab{
 				'section' 	=> [
 					'id' 				=> 'post_styling_logos',
 					'separator'			=> 'none',
-					'heading' 			=> __( 'Twitter Logo', 'custom-twitter-feeds' ),
-					'description' 		=> __( 'Twitter Logo', 'custom-twitter-feeds' ),
+					'heading' 			=> ( ctf_should_rebrand_to_x() ? __( 'X Logo', 'custom-twitter-feeds' ) : __( 'Twitter Logo', 'custom-twitter-feeds' ) ),
+					'description' 		=> ( ctf_should_rebrand_to_x() ? __( 'X Logo', 'custom-twitter-feeds' ) : __( 'Twitter Logo', 'custom-twitter-feeds' ) ),
 					'controls'			=> CTF_Styling_Tab::post_styling_twitter_logo(),
 				]
 			],
@@ -995,7 +995,7 @@ class CTF_Customize_Tab{
 				'checkExtensionPopup' => 'mediaExtension',
 				'disabledInput'		=> true,
 				'checkBoxAction' => true,
-				'label' 	=> __( 'Twitter Cards (Link previews)', 'custom-twitter-feeds' ),
+				'label' 	=> ( ctf_should_rebrand_to_x() ? __( 'X Cards (Link previews)', 'custom-twitter-feeds' ) : __( 'Twitter Cards (Link previews)', 'custom-twitter-feeds' ) ),
 				'labelStrong'		=> 'true',
 				'separator'			=> 'bottom',
 				'options'			=> [
@@ -1005,8 +1005,8 @@ class CTF_Customize_Tab{
 				'section' 	=> [
 					'id' 				=> 'post_styling_twitter_cards',
 					'separator'			=> 'none',
-					'heading' 			=> __( 'Twitter Cards (Link Previews)', 'custom-twitter-feeds' ),
-					'description' 		=> __( 'Twitter Cards are rich visual previews of the link in your Tweet', 'custom-twitter-feeds' ),
+					'heading' 			=> ( ctf_should_rebrand_to_x() ? __( 'X Cards (Link Previews)', 'custom-twitter-feeds' ) : __( 'Twitter Cards (Link Previews)', 'custom-twitter-feeds' ) ),
+					'description' 		=> ( ctf_should_rebrand_to_x() ? __( 'X Cards are rich visual previews of the link in your Tweet', 'custom-twitter-feeds' ) : __( 'Twitter Cards are rich visual previews of the link in your Tweet', 'custom-twitter-feeds' ) ),
 					'controls'			=> CTF_Styling_Tab::post_styling_twitter_cards(),
 				]
 			],

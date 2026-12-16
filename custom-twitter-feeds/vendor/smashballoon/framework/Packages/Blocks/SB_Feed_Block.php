@@ -65,7 +65,13 @@ abstract class SB_Feed_Block
     }
     public function register_block()
     {
-        register_block_type($this->get_block_dir(), array('render_callback' => array($this, 'render_block')));
+        $args = array('render_callback' => array($this, 'render_block'));
+        if ('smashballoon/twitter-feed' === $this->get_block_name() && !SB_Block_Utils::x_brand()) {
+            // Use X branding off: the released Twitter title and description over block.json's X copy.
+            $args['title'] = __('Twitter Feed', 'custom-twitter-feeds');
+            $args['description'] = __('Select and display any of your Twitter feeds', 'custom-twitter-feeds');
+        }
+        register_block_type($this->get_block_dir(), $args);
     }
     public function render_block($attributes)
     {
