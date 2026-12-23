@@ -438,14 +438,16 @@ class CTF_New_User extends CTF_Notifications {
 						<?php
 						foreach ( $buttons as $type => $button ) :
 							$btn_classes = array('ctf-btn');
-							$btn_classes[] = esc_attr( $button['class'] );
+							$btn_classes[] = $button['class'];
 							if ( $type == 'primary' ) {
 								$btn_classes[] = 'ctf-btn-blue';
 							} else {
 								$btn_classes[] = 'ctf-btn-grey';
 							}
 							?>
-							<a class="<?php echo implode(' ', $btn_classes); ?>" href="<?php echo esc_attr( str_replace( 'sbi_', 'ctf_', $button['url'] ) ); ?>"<?php echo $button['attr']; ?>><?php echo $button['text']; ?></a>
+							<a class="<?php echo esc_attr(implode(' ', $btn_classes)); ?>"
+								href="<?php echo esc_url(str_replace('sbi_', 'ctf_', $button['url'])); ?>"
+								<?php echo '' !== $button['attr'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo wp_kses($button['text'], $content_allowed_tags); ?></a>
 						<?php endforeach; ?>
 					</p>
 				</div>
@@ -480,7 +482,8 @@ class CTF_New_User extends CTF_Notifications {
 		} else if ( $type == 'discount' ) {
 			$title =  __( 'Exclusive Offer! 60% OFF', 'custom-twitter-feeds' );
 		} else {
-			$title = $this->replace_merge_fields( $notification['title'], $notification );
+			// Remote feed text: echoed raw by output(), so strip markup here (SMASH-3133).
+			$title = sanitize_text_field($this->replace_merge_fields($notification['title'], $notification));
 		}
 
 		return $title;

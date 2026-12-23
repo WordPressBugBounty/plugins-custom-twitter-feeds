@@ -5,7 +5,7 @@ Support Website: https://smashballoon.com/custom-twitter-feeds/
 Tags: Twitter, Twitter feed, X feed, Twitter widget, Custom Twitter Feed
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 2.13.0
+Stable tag: 2.14.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -239,6 +239,9 @@ If you're still having trouble displaying your Tweets after trying the common is
 Sharing anonymous usage data with Smash Balloon and receiving in-plugin notifications are both off until you opt in, either in the one-time data sharing prompt or under Twitter Feeds > Settings > Data Sharing. You can turn them off again at any time on that tab. When off, no usage data is sent, and in-plugin notifications and About Us page content are not loaded from Smash Balloon. See what is shared: https://smashballoon.com/data-sharing-permissions/
 
 == Changelog ==
+= 2.14.0 =
+* Fix: Plugin security hardening.
+
 = 2.13.0 =
 * New: All your Smash Balloon plugins now share one admin menu, so you can move between them, reach a single Support page and add another platform from one place. The new More Platforms window lets you install or activate other Smash Balloon plugins in one click. [See every platform in the All Access Bundle](https://smashballoon.com/pricing/all-access/?utm_source=changelog&utm_medium=sharedmenu&utm_campaign=twitter-free-readme)
 * Tweak: Settings now live on one shared Smash Balloon Settings page across your Smash Balloon plugins. Your existing settings carry over.

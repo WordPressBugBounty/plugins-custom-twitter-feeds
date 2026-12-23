@@ -510,7 +510,8 @@ class CTF_Notifications {
 	public function replace_merge_fields( $content, $notification ) {
 		$merge_fields = array(
 			'{plugin}' => ( ctf_should_rebrand_to_x() ? 'X Feed' : 'Twitter Feed' ),
-			'{amount}' => isset( $notification['amount'] ) ? $notification['amount'] : '',
+			// Remote value, merged after the title is sanitized (SMASH-3133).
+			'{amount}' => isset($notification['amount']) ? sanitize_text_field($notification['amount']) : '',
 			'{platform}' => ( ctf_should_rebrand_to_x() ? 'X' : 'Twitter' ),
 			'{lowerplatform}' => 'twitter',
 			'{review-url}' => 'https://wordpress.org/support/plugin/custom-twitter-feeds/reviews/',
@@ -630,7 +631,10 @@ class CTF_Notifications {
 				} else if ( $notification['id'] === 'review' || $notification['id'] === 'discount' ) {
 					$image_html = sprintf(
 						'<div class="bell"><img src="%s" alt="">',
-						CTF_PLUGIN_URL . 'admin/assets/img/' . sanitize_text_field( str_replace( array( 'sbi', '.png' ), array( 'ctf', '.svg' ), $notification['image'] ) )
+						esc_url(
+							CTF_PLUGIN_URL . 'admin/assets/img/'
+							. sanitize_text_field(str_replace(array( 'sbi', '.png' ), array( 'ctf', '.svg' ), $notification['image']))
+						)
 					);
 				} else {
 					$image_html = '<div class="thumb">';
@@ -638,7 +642,8 @@ class CTF_Notifications {
 					$image_html .= '<img src="'.esc_url( $img_src ).'" alt="">';
 
 					if ( isset( $notification['image_overlay'] ) ) {
-						$image_html .= '<div class="img-overlay">'. esc_html( str_replace( '%', '%%', $notification['image_overlay'] ) ).'</div>';
+						$overlay     = esc_html($notification['image_overlay']);
+						$image_html .= '<div class="img-overlay">' . $overlay . '</div>';
 					}
 				}
 				$image_html .= '</div>';
@@ -648,7 +653,7 @@ class CTF_Notifications {
 			// Check if it's review notice then show step #1
 			if ( $type == 'review' ) {
 				$step1_img = ctf_should_rebrand_to_x() ? CTF_PLUGIN_URL . 'admin/assets/img/ctf-x-icon.svg?ver=' . CTF_VERSION : CTF_PLUGIN_URL . 'admin/assets/img/' . sanitize_text_field( str_replace( array( 'sbi', 'png' ), array( 'ctf', 'svg' ), $notification['image'] ) );
-				$step1_img_html = sprintf('<div class="bell"><img src="%s" alt=""></div>', $step1_img);
+				$step1_img_html = sprintf('<div class="bell"><img src="%s" alt=""></div>', esc_url($step1_img));
 
 				$review_consent = get_option( 'ctf_review_consent' );
 				$ctf_open_feedback_url = 'https://smashballoon.com/feedback/?plugin=twitter-free&utm_campaign=twitter-free&utm_source=notifications&utm_medium=feedback';
@@ -664,13 +669,14 @@ class CTF_Notifications {
 						__( 'No', 'custom-twitter-feeds' )
 					);
 					$notifications_html .= sprintf(
-						'<div class="ctf_review_step1_notice" data-message-id="%3$s">' . $step1_img_html . '
+						'<div class="ctf_review_step1_notice" data-message-id="%3$s">%4$s
 							<h3 class="title">%1$s</h3>
 							<div class="review-step-1-btns">%2$s</div>
 						</div>',
 						( ctf_should_rebrand_to_x() ? __( 'Are you enjoying X Feed?', 'custom-twitter-feeds' ) : __( 'Are you enjoying the Custom Twitter Feeds Plugin?', 'custom-twitter-feeds' ) ),
 						$step1_btns,
-						! empty( $notification['id'] ) ? esc_attr( sanitize_text_field( $notification['id'] ) ) : 0
+						! empty($notification['id']) ? esc_attr(sanitize_text_field($notification['id'])) : 0,
+						$step1_img_html
 					);
 				}
 			}
@@ -681,10 +687,11 @@ class CTF_Notifications {
 				$review_step2_style = 'style="display: none;"';
 			}
 
+			// Built markup goes into sprintf() as an argument, never as format text: esc_url() emits %20.
 			// Build the notification HTML for review notice
 			if ( $type == 'review' ) {
 				$notifications_html .= sprintf(
-					'<div class="message%5$s %7$s" data-message-id="%4$s" %6$s>' . $image_html . '
+					'<div class="message%5$s %7$s" data-message-id="%4$s" %6$s>%8$s
 						<h3 class="title">%1$s</h3>
 						<p class="content">%2$s</p>
 						%3$s
@@ -695,12 +702,13 @@ class CTF_Notifications {
 					! empty( $notification['id'] ) ? esc_attr( sanitize_text_field( $notification['id'] ) ) : 0,
 					$current_class,
 					( $notification['id'] == 'review' && ! empty( $review_step2_style ) ) ? $review_step2_style : '',
-					( $type == 'review' ) ? 'rn_step_2' : ''
+					( $type == 'review' ) ? 'rn_step_2' : '',
+					$image_html
 				);
 			} else if ( $type == 'discount' ) {
 				// Build the notification HTML for discount notice
 				$notifications_html .= sprintf(
-					'<div class="message%5$s %7$s" data-message-id="%4$s" %6$s>' . $image_html . '
+					'<div class="message%5$s %7$s" data-message-id="%4$s" %6$s>%8$s
 					<h3 class="title">%1$s</h3>
 					<p class="content">%2$s</p>
 					%3$s
@@ -711,12 +719,13 @@ class CTF_Notifications {
 					! empty( $notification['id'] ) ? esc_attr( sanitize_text_field( $notification['id'] ) ) : 0,
 					$current_class,
 					( $notification['id'] == 'review' && ! empty( $review_step2_style ) ) ? $review_step2_style : '',
-					( $type == 'review' && ! $review_consent ) ? 'rn_step_2' : ''
+					( $type == 'review' && ! $review_consent ) ? 'rn_step_2' : '',
+					$image_html
 				);
 			} else {
 				// Notification HTML for other notices
 				$notifications_html .= sprintf(
-					'<div class="message%5$s" data-message-id="%4$s" %6$s>' . $image_html . '
+					'<div class="message%5$s" data-message-id="%4$s" %6$s>%7$s
 						<h3 class="title">%1$s</h3>
 						<p class="content">%2$s</p>
 						%3$s
@@ -726,7 +735,8 @@ class CTF_Notifications {
 					$buttons_html,
 					! empty( $notification['id'] ) ? esc_attr( sanitize_text_field( $notification['id'] ) ) : 0,
 					$current_class,
-					( $notification['id'] == 'review' && ! empty( $review_step2_style ) ) ? $review_step2_style : ''
+					( $notification['id'] == 'review' && ! empty($review_step2_style) ) ? $review_step2_style : '',
+					$image_html
 				);
 			}
 
@@ -742,7 +752,8 @@ class CTF_Notifications {
 
 		?>
 
-		<div id="ctf-notifications" class="<?php echo esc_attr( $type_class ); ?>">
+		<?php // v-pre: inside a Vue root, so remote notice text must not compile as a template (SMASH-3133). ?>
+		<div id="ctf-notifications" class="<?php echo esc_attr($type_class); ?>" v-pre>
 			<a
 				class="dismiss"
 				title="<?php echo esc_attr__( 'Dismiss this message', 'custom-twitter-feeds' ); ?>"
